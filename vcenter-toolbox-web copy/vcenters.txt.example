@@ -1,3 +1,0 @@
-# Ein vCenter pro Zeile (FQDN). Das ERSTE vCenter entscheidet über Benutzername/Kennwort.
-vcenter01.example.local
-vcenter02.example.local

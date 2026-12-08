@@ -1,5 +1,7 @@
 CHANGELOG
 =========
+1.4.3  Cluster-Art 'SAP-Zertifiziert' (HANA im Namen), Typ bleibt MAX 1:1; neue Spalte Standort (LEV/DUS/LPZ/TAU aus Clustername oder Hostgruppen)
+
 1.4.2  Cluster mit HANA im Namen: Typ 'SAP-Zertifiziert' (Ratio 1:1); MAX bleibt eigener Typ 'MAX'
 
 1.4.1  Ratio-Erkennung ohne Groß-/Kleinschreibung; manuelle Ratio nur ganzzahlig

@@ -61,9 +61,7 @@ def cap_rule(vc: str, name: str, overrides: dict[str, float]) -> dict[str, Any]:
     k = f"{vc}|{name}"
     if k in overrides:
         return {"typ": "MANUELL", "ratio": float(overrides[k])}
-    if re.search(r"HANA", name, re.I):
-        return {"typ": "SAP-Zertifiziert", "ratio": 1.0}
-    if re.search(r"MAX", name, re.I):
+    if re.search(r"HANA|MAX", name, re.I):
         return {"typ": "MAX", "ratio": 1.0}
     if re.search(r"PERF", name, re.I):
         return {"typ": "PERF", "ratio": 2.0}
@@ -83,10 +81,20 @@ def _has_token(name: str, token: str) -> bool:
 
 def cluster_kind(name: str) -> str | None:
     """WIN / UNIX / VDI aus dem Clusternamen (None = neutral, dort darf ggf. alles laufen)."""
-    for k in ("WIN", "UNIX", "VDI"):
+    for k in ("WIN", "UNIX", "VDI", "HANA"):
         if _has_token(name, k):
             return k
     return None
+
+
+KIND_LABEL = {"WIN": "WIN", "UNIX": "UNIX", "VDI": "VDI", "HANA": "SAP-Zertifiziert"}
+SITES = ("LEV", "DUS", "LPZ", "TAU")
+
+
+def sites_of(raw: dict) -> list[str]:
+    """Standorte (LEV/DUS/LPZ/TAU) aus Clustername oder Hostgruppen-Namen."""
+    texts = [raw["cluster"]] + list(raw.get("grp_names") or []) + [g["name"] for g in (raw.get("rz") or [])]
+    return [x for x in SITES if any(_has_token(t, x) for t in texts)]
 
 
 def is_mirror(name: str) -> bool:
@@ -218,7 +226,7 @@ def cap_rows(raws: list[dict], overrides: dict[str, float], ht: bool, off: bool,
             "ram_total": _py_round(r["ram_tot"]), "ram_n1": int(c["ram_cap"]), "ram_used": int(c["used_ram"]),
             "ram_free": int(c["free_ram"]), "vms": int(c["used_vms"]),
             "max_vms": int(fit), "hosts_ram_ok": hosts_ok, "fits": fits,
-            "kind": cluster_kind(r["cluster"]) or "", "mirror": is_mirror(r["cluster"]),
+            "kind": KIND_LABEL.get(cluster_kind(r["cluster"]) or "", ""), "site": "/".join(sites_of(r)), "mirror": is_mirror(r["cluster"]),
             "rz": [g["name"] for g in rz_list(r)], "rz_missing": is_mirror(r["cluster"]) and len(rz_list(r)) < 2,
             "place": placement(r["cluster"], wl),
         })

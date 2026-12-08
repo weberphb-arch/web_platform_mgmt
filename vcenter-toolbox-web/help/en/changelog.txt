@@ -1,5 +1,7 @@
 CHANGELOG
 =========
+1.4.3  Cluster kind 'SAP-Zertifiziert' (HANA in name), type stays MAX 1:1; new column Site (LEV/DUS/LPZ/TAU from cluster name or host groups)
+
 1.4.2  HANA in cluster name: type 'SAP-Zertifiziert' (ratio 1:1); MAX stays its own type 'MAX'
 
 1.4.1  Ratio detection case-insensitive; manual ratio whole numbers only

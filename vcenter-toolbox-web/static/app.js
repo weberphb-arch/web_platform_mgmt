@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var JS_VERSION = "1.4.2";
+  var JS_VERSION = "1.4.3";
   var $ = function (id) { return document.getElementById(id); };
   var D = { ov: null, opts: null, busy: false };
   var S = { lang: "de", tab: "conn", meta: null, sess: null, cap: null, vms: [], vm: null, roles: null, sort: {}, logs: [], selRow: null, selRole: null };
@@ -239,7 +239,7 @@
   /* ---------- Platzierungsregeln (Spiegel der Server-Logik in core.py) ---------- */
   var WANT = { windows: "WIN", linux: "UNIX", vdi: "VDI" };
   function hasTok(name, tok) { return new RegExp("(^|[^A-Z])" + tok + "($|[^A-Z])").test(String(name).toUpperCase()); }
-  function clusterKind(name) { return ["WIN", "UNIX", "VDI"].filter(function (k) { return hasTok(name, k); })[0] || ""; }
+  function clusterKind(name) { return ["WIN", "UNIX", "VDI", "HANA"].filter(function (k) { return hasTok(name, k); })[0] || ""; }
   function placeOf(name, wl) {
     var want = WANT[wl], kind = clusterKind(name);
     if (!want) return "possible";
@@ -273,6 +273,7 @@
     { key: "vcenter", label: "c_vcenter" }, { key: "cluster", label: "c_cluster" }, { key: "typ", label: "c_typ" },
     { key: "kind", label: "c_kind", fmt: function (r) { return (r.kind || "-") + (r.mirror ? " MIR" + (r.rz && r.rz.length ? " (" + r.rz.join("/") + ")" : " (?)") : ""); },
       cls: function (r) { return r.rz_missing ? "warn" : ""; } },
+    { key: "site", label: "c_site" },
     { key: "place", label: "c_place", fmt: function (r) { return t("place_" + r.place); }, cls: function (r) { return placeCls[r.place]; } },
     { key: "ratio", label: "c_ratio", num: true, fmt: function (r) { return r.ratio; } },
     { key: "ratio_now", label: "c_ratio_now", num: true, fmt: function (r) { return r.ratio_now === null || r.ratio_now === undefined ? "" : String(r.ratio_now).replace("n/a", "-"); } },

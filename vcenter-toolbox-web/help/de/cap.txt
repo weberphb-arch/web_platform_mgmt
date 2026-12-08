@@ -12,7 +12,7 @@ Neue VM(s)
   Abweichungen vom Standard werden markiert; ungueltige vRAM-Verhaeltnisse werden als naechstes gueltiges Verhaeltnis abgerechnet.
 
 Cluster-Ratio (pCPU:vCPU)
-  Aus dem Clusternamen: HANA = SAP-Zertifiziert 1:1, MAX = 1:1, PERF = 1:2, STD = 1:5, sonst UNBEKANNT = 1:1.
+  Aus dem Clusternamen: HANA/MAX = 1:1, PERF = 1:2, STD = 1:5, sonst UNBEKANNT = 1:1.
   Cluster anklicken und "Ratio manuell setzen" waehlen; gilt fuer alle Admins. "Ratio zuruecksetzen" entfernt die Vorgabe.
 
 Spalten
@@ -26,3 +26,5 @@ CSV-Export speichert die Tabelle. Daten werden 60 s gecacht; "Aktualisieren" lie
 PLATZIERUNG UND GESPIEGELTE CLUSTER
   Workload wählen: bevorzugt sind Cluster mit WIN (Windows), UNIX (Linux) bzw. VDI im Namen. Cluster ohne diese Kennung: möglich. Fremd gekennzeichnete Cluster: nicht bevorzugt (Warnung, keine Sperre). Unter der Tabelle steht die Empfehlung.
   MIR im Clusternamen = gespiegelt. Die RZ werden aus den DRS-Hostgruppen '<RZ>_Hosts' gelesen. N+1 wird je RZ gerechnet; nutzbar ist der kleinere Wert (ein RZ muss alles tragen). Ohne zwei Hostgruppen: normales N+1 plus Warnung.
+
+  Cluster-Art 'SAP-Zertifiziert' = HANA im Namen (für Standard-Workloads nicht bevorzugt). Standort: LEV, DUS, LPZ oder TAU aus Clustername oder Hostgruppen.

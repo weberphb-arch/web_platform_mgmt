@@ -60,10 +60,12 @@ def _build_raw(vc: str, spec: dict) -> tuple[list[dict], list[dict]]:
         if "MIR" in name.upper().split("-") and nh >= 2:
             half = nh // 2
             for gi, cnt in enumerate((half, nh - half)):
-                rz.append({"name": f"RZ{gi + 1}", "act": cnt, "cores_tot": cores * cnt, "cores_max": cores,
+                rz.append({"name": f"RZ{gi + 1}_" + ("LEV", "DUS")[gi], "act": cnt, "cores_tot": cores * cnt, "cores_max": cores,
                            "thr_tot": thr * cnt, "thr_max": thr, "ram_tot": float(ram * cnt),
                            "ram_max": float(ram), "host_rams": [float(ram)] * cnt})
+        site = {"PROD-STD-01": "LEV", "PROD-PERF-01": "DUS", "HANA-MAX-01": "LPZ", "PROD-STD-02": "TAU"}.get(name)
         raws.append({
+            "grp_names": [f"{site}_Hosts"] if site else [],
             "rz": rz, "vc": vc, "cluster": name, "hosts": nh, "act": nh,
             "cores_tot": cores * nh, "cores_max": cores, "thr_tot": thr * nh, "thr_max": thr,
             "ram_tot": float(ram * nh), "ram_max": float(ram), "host_rams": [float(ram)] * nh,

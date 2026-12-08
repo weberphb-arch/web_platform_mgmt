@@ -92,6 +92,7 @@ class VsphereConn:
             on = [v for v in c["vms"] if str(v.get("runtime.powerState")) == "poweredOn"]
             out.append({
                 "rz": self._rz_groups(c, act),
+                "grp_names": [str(getattr(g, "name", "")) for g in (c.get("groups") or [])],
                 "vc": self.name, "cluster": c["name"], "hosts": len(c["hosts"]), "act": len(act),
                 "cores_tot": sum(cores), "cores_max": max(cores, default=0),
                 "thr_tot": sum(thr), "thr_max": max(thr, default=0),

@@ -22,7 +22,10 @@ class CoreTests(unittest.TestCase):
 
     def test_rules(self):
         self.assertEqual(core.cap_rule("v", "PROD-HANA-1", {})["ratio"], 1.0)
-        self.assertEqual(core.cap_rule("v", "prod-hana-1", {})["typ"], "SAP-Zertifiziert")
+        self.assertEqual(core.cap_rule("v", "prod-hana-1", {})["typ"], "MAX")
+        self.assertEqual(core.cluster_kind("prod-hana-1"), "HANA")
+        self.assertEqual(core.sites_of({"cluster": "CL_lev_win", "grp_names": ["DUS_Hosts", "x"]}), ["LEV", "DUS"])
+        self.assertEqual(core.sites_of({"cluster": "LEVEL-1", "grp_names": []}), [])
         self.assertEqual(core.cap_rule("v", "X-MAX-1", {})["typ"], "MAX")
         self.assertEqual(core.cap_rule("v", "PERF", {})["ratio"], 2.0)
         self.assertEqual(core.cap_rule("v", "X-STD", {})["ratio"], 5.0)

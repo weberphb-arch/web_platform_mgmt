@@ -12,7 +12,7 @@ New VM(s)
   Deviations from the standard are flagged; invalid vRAM ratios are billed as the next valid ratio.
 
 Cluster ratio (pCPU:vCPU)
-  Derived from the cluster name: HANA = SAP-Zertifiziert (SAP certified) 1:1, MAX = 1:1, PERF = 1:2, STD = 1:5, otherwise UNKNOWN = 1:1.
+  Derived from the cluster name: HANA/MAX = 1:1, PERF = 1:2, STD = 1:5, otherwise UNKNOWN = 1:1.
   Click a cluster and choose "Set ratio manually"; it applies to all admins. "Reset ratio" removes the override.
 
 Columns
@@ -26,3 +26,5 @@ CSV export saves the table. Data is cached for 60 s; "Refresh" reads again.
 PLACEMENT AND MIRRORED CLUSTERS
   Pick the workload: clusters with WIN (Windows), UNIX (Linux) or VDI in the name are preferred. Clusters without such a tag: possible. Clusters tagged for another workload: not preferred (warning, no block). The recommendation is shown below the table.
   MIR in the cluster name = mirrored. DCs are read from DRS host groups '<RZ>_Hosts'. N+1 is calculated per DC; the smaller value is usable (one DC must carry everything). Without two host groups: normal N+1 plus a warning.
+
+  Cluster kind 'SAP-Zertifiziert' = HANA in the name (not preferred for standard workloads). Site: LEV, DUS, LPZ or TAU from cluster name or host groups.

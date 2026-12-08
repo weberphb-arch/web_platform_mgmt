@@ -12,7 +12,7 @@ Nova(s) VM(s)
   Desvios ao padrão são assinalados; rácios vRAM inválidos são faturados ao rácio válido seguinte.
 
 Rácio do cluster (pCPU:vCPU)
-  Deduzido do nome: HANA = SAP-Zertifiziert (certificado SAP) 1:1, MAX = 1:1, PERF = 1:2, STD = 1:5, caso contrário DESCONHECIDO = 1:1.
+  Deduzido do nome: HANA/MAX = 1:1, PERF = 1:2, STD = 1:5, caso contrário DESCONHECIDO = 1:1.
   Clicar num cluster e escolher "Definir rácio manualmente"; vale para todos os admins. "Repor rácio" remove o valor.
 
 Colunas
@@ -26,3 +26,5 @@ A exportação CSV guarda a tabela. Os dados ficam em cache 60 s; "Atualizar" l�
 COLOCAÇÃO E CLUSTERS ESPELHADOS
   Escolha a carga: são preferidos clusters com WIN (Windows), UNIX (Linux) ou VDI no nome. Sem marca: possível. Marcado para outra carga: não preferido (aviso, sem bloqueio). A recomendação aparece sob a tabela.
   MIR no nome = espelhado. Os DC são lidos dos grupos de hosts DRS '<RZ>_Hosts'. N+1 por DC; o menor valor é utilizável. Sem dois grupos: N+1 normal e aviso.
+
+  Tipo 'SAP-Zertifiziert' = HANA no nome (não preferido para cargas padrão). Local: LEV, DUS, LPZ ou TAU pelo nome ou grupos de hosts.

@@ -12,7 +12,7 @@ Nouvelle(s) VM
   Les écarts par rapport au standard sont signalés ; les ratios vRAM invalides sont facturés au ratio valide suivant.
 
 Ratio du cluster (pCPU:vCPU)
-  Déduit du nom : HANA = SAP-Zertifiziert (certifié SAP) 1:1, MAX = 1:1, PERF = 1:2, STD = 1:5, sinon INCONNU = 1:1.
+  Déduit du nom : HANA/MAX = 1:1, PERF = 1:2, STD = 1:5, sinon INCONNU = 1:1.
   Cliquer sur un cluster puis « Définir le ratio manuellement » ; valable pour tous les admins. « Réinitialiser » supprime la valeur.
 
 Colonnes
@@ -26,3 +26,5 @@ L'export CSV enregistre le tableau. Les données sont en cache 60 s ; « Actuali
 PLACEMENT ET CLUSTERS MIROIR
   Choisir la charge : sont préférés les clusters avec WIN (Windows), UNIX (Linux) ou VDI dans le nom. Sans marque : possible. Marqué pour une autre charge : non préféré (avertissement, pas de blocage). La recommandation s'affiche sous le tableau.
   MIR dans le nom = miroir. Les DC sont lus dans les groupes d'hôtes DRS '<RZ>_Hosts'. N+1 par DC ; la plus petite valeur est utilisable. Sans deux groupes : N+1 normal et avertissement.
+
+  Type 'SAP-Zertifiziert' = HANA dans le nom (non préféré pour les charges standard). Site : LEV, DUS, LPZ ou TAU d'après le nom ou les groupes d'hôtes.

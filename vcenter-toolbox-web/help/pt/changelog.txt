@@ -1,5 +1,7 @@
 CHANGELOG
 =========
+1.4.3  Tipo de cluster 'SAP-Zertifiziert' (HANA no nome), tipo MAX 1:1; nova coluna Local (LEV/DUS/LPZ/TAU pelo nome ou grupos de hosts)
+
 1.4.2  HANA in cluster name: type 'SAP-Zertifiziert' (ratio 1:1); MAX stays its own type 'MAX'
 
 1.4.1  Deteção do rácio sem distinção de maiúsculas; rácio manual só em números inteiros

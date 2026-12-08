@@ -63,7 +63,8 @@ class VsphereConn:
                           "hardware.cpuInfo.numCpuThreads", "hardware.memorySize"])
         vms = _collect(si, vim, vmodl, vim.VirtualMachine,
                        ["name", "runtime.host", "runtime.powerState", "config.template",
-                        "config.hardware.numCPU", "config.hardware.memoryMB"])
+                        "config.hardware.numCPU", "config.hardware.memoryMB",
+                        "config.cpuHotAddEnabled", "config.memoryHotAddEnabled", "guest.toolsRunningStatus"])
         return clusters, hosts, vms
 
     def read_capacity(self) -> list[dict]:
@@ -108,7 +109,9 @@ class VsphereConn:
         return {"id": f"{self.name}:{v['_moid']}", "name": v["name"], "vc": self.name,
                 "cpu": int(v.get("config.hardware.numCPU", 0)),
                 "ram_gb": float(v.get("config.hardware.memoryMB", 0)) / 1024,
-                "power": str(v.get("runtime.powerState")), "cluster": cl}
+                "power": str(v.get("runtime.powerState")), "cluster": cl,
+                "hotadd_cpu": bool(v.get("config.cpuHotAddEnabled")), "hotadd_ram": bool(v.get("config.memoryHotAddEnabled")),
+                "tools": str(v.get("guest.toolsRunningStatus")) == "guestToolsRunning"}
 
     def _vm_context(self):
         vim = self._vim
@@ -164,6 +167,29 @@ class VsphereConn:
                           "propagate": bool(pm.propagate), "entity": names[key], "entity_ref": f"{key[0]}:{key[1]}"})
         return {"roles": roles, "valid": valid, "perms": perms,
                 "root_ref": f"{type(root).__name__}:{root._moId}"}
+
+    def _vmobj(self, vm_id: str):
+        moid = vm_id.split(":", 1)[1] if ":" in vm_id else vm_id
+        return self._vim.VirtualMachine(moid, self._si._stub)
+
+    def shutdown_guest(self, vm_id: str) -> None:
+        vm = self._vmobj(vm_id)
+        if str(vm.guest.toolsRunningStatus) != "guestToolsRunning":
+            raise RuntimeError("VMware Tools are not running")
+        vm.ShutdownGuest()
+
+    def power_state(self, vm_id: str) -> str:
+        return str(self._vmobj(vm_id).runtime.powerState)
+
+    def power_on(self, vm_id: str) -> None:
+        self._wait(self._vmobj(vm_id).PowerOnVM_Task())
+
+    def resize_vm(self, vm_id: str, cpu: int, ram_gb: int) -> None:
+        vim = self._vim
+        moid = vm_id.split(":", 1)[1] if ":" in vm_id else vm_id
+        vm = vim.VirtualMachine(moid, self._si._stub)
+        spec = vim.vm.ConfigSpec(numCPUs=int(cpu), memoryMB=int(ram_gb) * 1024)
+        self._wait(vm.ReconfigVM_Task(spec=spec))
 
     # ---- Rollen / Berechtigungen aendern
     def _am(self):

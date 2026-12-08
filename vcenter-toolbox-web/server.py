@@ -28,7 +28,7 @@ from urllib.parse import parse_qs, urlparse
 import core
 from demo import DEMO_VCENTERS, AuthError, ConnError, DemoBackend
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.3.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, "static")
 HELP = os.path.join(HERE, "help")
@@ -69,6 +69,8 @@ class App:
         self.fails: dict[str, list[float]] = {}
         self.fail_lock = threading.Lock()
         self.https = bool(args.cert)
+        self.jobs: dict[str, dict] = {}
+        self.poll = 0.05 if isinstance(backend, DemoBackend) else 3.0
 
     # ---- Anmeldung
     def blocked(self, ip: str) -> bool:
@@ -341,6 +343,11 @@ class Handler(BaseHTTPRequestHandler):
             c = s.cache.get("roles")
             d = c[3].get(f"{q.get('vc', '')}|{q.get('role', '')}") if c else None
             return self._json({k: v for k, v in d.items() if not k.startswith("_")}) if d else self._err(404, "no_such_role")
+        if p == "/api/jobs":
+            job = app.jobs.get(q.get("id", ""))
+            if not job or job["user"] != s.user:
+                return self._err(404, "no_such_job")
+            return self._json({"state": job["state"], "steps": job["steps"], "error": job["error"], "vm": job["vm"]})
         if p == "/api/deploy/overview":
             out, errors = [], []
             with s.lock:
@@ -442,13 +449,60 @@ class Handler(BaseHTTPRequestHandler):
             res["vm"] = vm
             res["size"] = core.size_hint(new_cpu, float(new_ram))
             return self._json(res)
-        if p.startswith(("/api/roles/", "/api/deploy/")):
+        if p.startswith(("/api/roles/", "/api/deploy/", "/api/vm/resize")):
             if app.args.read_only:
                 return self._err(403, "read_only")
             return self._api_write(p, d, s)
         self._err(404, "no_such_endpoint")
 
     # ---- Schreibende Endpunkte (Rollen, Deployment)
+    def _resize_job(self, s: Session, conn, vm: dict, cpu: int, ram: int, change: str, job: dict) -> None:
+        """VM herunterfahren (Gast-Shutdown), anpassen, wieder starten. Laeuft im Hintergrund; Stand per /api/jobs."""
+        app = self.app
+
+        def step(code: str, **a) -> None:
+            job["steps"].append({"code": code, "args": a, "ts": time.time()})
+
+        vid = vm["id"]
+        try:
+            step("shutdown_start")
+            with s.lock:
+                conn.shutdown_guest(vid)
+            t0, last = time.time(), time.time()
+            while True:
+                with s.lock:
+                    st = conn.power_state(vid)
+                if st == "poweredOff":
+                    break
+                if time.time() - t0 > app.args.shutdown_timeout:
+                    job["error_code"] = "shutdown_timeout"
+                    raise RuntimeError(f"shutdown timeout after {app.args.shutdown_timeout} s - VM still running, nothing changed")
+                if time.time() - last > 30:
+                    step("shutdown_wait", sec=int(time.time() - t0))
+                    last = time.time()
+                time.sleep(app.poll)
+            step("shutdown_done")
+            step("reconfig", cpu=cpu, ram=ram)
+            try:
+                with s.lock:
+                    conn.resize_vm(vid, cpu, ram)
+            except Exception:
+                step("restore_poweron")
+                with s.lock:
+                    conn.power_on(vid)
+                raise
+            step("poweron")
+            with s.lock:
+                conn.power_on(vid)
+            step("done")
+            job["state"] = "done"
+            s.cache.pop("cap", None)
+            log.info("RESIZE ok (offline) user=%s vm=%s %dvCPU/%dGB change=%s", s.user, vm["name"], cpu, ram, change)
+        except Exception as e:  # noqa: BLE001
+            job["state"] = "failed"
+            job["error"] = str(e)
+            log.warning("RESIZE failed (offline) user=%s vm=%s change=%s: %s", s.user, vm["name"], change, e)
+
     def _deploy_req(self, d: dict) -> dict:
         names = d.get("names") or ([d["name"]] if d.get("name") else [])
         return {"names": [str(n).strip() for n in names], "cluster": str(d.get("cluster", "")), "template": str(d.get("template", "")),
@@ -457,8 +511,68 @@ class Handler(BaseHTTPRequestHandler):
                 "power": bool(d.get("power")), "notes": str(d.get("notes", ""))[:1000], "ht": bool(d.get("ht")),
                 "off": bool(d.get("off", True)), "oc": min(5.0, max(0.1, float(d.get("oc", 1))))}
 
+    CHANGE_RE = re.compile(r"[A-Za-z0-9._\-/# ]{1,64}")
+
     def _api_write(self, p: str, d: dict, s: Session) -> None:
         app = self.app
+        needs = p in ("/api/vm/resize", "/api/deploy/vm", "/api/roles/apply", "/api/roles/remove") or \
+            (p == "/api/roles/assign" and not d.get("preview")) or (p == "/api/roles/assign_all" and d.get("execute"))
+        change = str(d.get("change", "")).strip()
+        if needs:
+            if not change:
+                return self._err(422, "change_required")
+            if not self.CHANGE_RE.fullmatch(change):
+                return self._err(400, "change_invalid")
+        if p == "/api/vm/resize":
+            vc, vm_id = str(d["vc"]), str(d["vm_id"])
+            conn = s.conns.get(vc)
+            if not conn:
+                return self._err(404, "no_such_vcenter")
+            cpu, ram = int(d["cpu"]), int(d["ram"])
+            if not (1 <= cpu <= 1024 and 1 <= ram <= 65536):
+                return self._err(400, "bad_size")
+            offline = d.get("mode") == "offline"
+            oc = min(5.0, max(0.1, float(d.get("oc", 1))))
+            with s.lock:
+                vm = conn.get_vm(vm_id)
+                if not vm:
+                    return self._err(404, "no_such_vm")
+                if not vm.get("cluster"):
+                    return self._err(422, "no_cluster", vm=vm["name"])
+                running = vm["power"] == "poweredOn"
+                ram0 = round(vm["ram_gb"])
+                if running and not offline:
+                    if cpu != vm["cpu"] and not vm.get("hotadd_cpu"):
+                        return self._err(409, "hotadd_cpu_off")
+                    if ram != ram0 and not vm.get("hotadd_ram"):
+                        return self._err(409, "hotadd_ram_off")
+                    if cpu < vm["cpu"] or ram < ram0:
+                        return self._err(409, "running_decrease")
+                if running and offline and not vm.get("tools"):
+                    return self._err(409, "tools_unavailable")
+                raw = next((r for r in conn.read_capacity() if r["cluster"] == vm["cluster"]), None)
+                if not raw:
+                    return self._err(404, "no_such_cluster")
+                rule = core.cap_rule(vc, raw["cluster"], app.ratios.load())
+                chk = core.resize_check(raw, rule, vm, cpu, ram, bool(d.get("ht")), bool(d.get("off", True)), oc)
+                if not chk["fits"]:
+                    return self._err(409, "not_fit")
+                log.info("RESIZE start user=%s vc=%s vm=%s %s mode=%s: %dvCPU/%sGB -> %dvCPU/%dGB change=%s", s.user, vc, vm["name"], vm["power"],
+                         "offline" if (offline and running) else "online", vm["cpu"], ram0, cpu, ram, change)
+                if offline and running:
+                    jid = secrets.token_urlsafe(12)
+                    job = {"user": s.user, "state": "running", "steps": [], "error": "", "vm": vm["name"]}
+                    app.jobs[jid] = job
+                    threading.Thread(target=self._resize_job, args=(s, conn, vm, cpu, ram, change, job), daemon=True).start()
+                    return self._json({"ok": True, "job": jid})
+                try:
+                    conn.resize_vm(vm_id, cpu, ram)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("RESIZE failed user=%s vc=%s vm=%s change=%s: %s", s.user, vc, vm["name"], change, e)
+                    return self._json({"ok": False, "error": "resize_failed", "message": str(e)}, 502)
+            s.cache.pop("cap", None)
+            log.info("RESIZE ok user=%s vc=%s vm=%s change=%s", s.user, vc, vm["name"], change)
+            return self._json({"ok": True, "vm": vm["name"]})
         if p == "/api/deploy/check":
             vc, req = str(d["vc"]), self._deploy_req(d)
             conn = s.conns.get(vc)
@@ -484,7 +598,7 @@ class Handler(BaseHTTPRequestHandler):
             if not (1 <= req["cpu"] <= 1024 and 1 <= req["ram"] <= 65536):
                 return self._err(400, "bad_size")
             req["name"] = name
-            log.info("DEPLOY start user=%s vc=%s vm=%s cluster=%s template=%s %dvCPU/%dGB", s.user, vc, name, req["cluster"], req["template"], req["cpu"], req["ram"])
+            log.info("DEPLOY start user=%s vc=%s vm=%s cluster=%s template=%s %dvCPU/%dGB change=%s", s.user, vc, name, req["cluster"], req["template"], req["cpu"], req["ram"], change)
             try:
                 with s.lock:
                     info = conn.deploy_info(req["cluster"], req["template"], req["datastore"], [name])
@@ -492,10 +606,10 @@ class Handler(BaseHTTPRequestHandler):
                         return self._err(409, "vm_exists", name=name)
                     conn.deploy_vm(req)
             except Exception as e:  # noqa: BLE001
-                log.warning("DEPLOY failed user=%s vc=%s vm=%s: %s", s.user, vc, name, e)
+                log.warning("DEPLOY failed user=%s vc=%s vm=%s change=%s: %s", s.user, vc, name, change, e)
                 return self._json({"ok": False, "error": "deploy_failed", "message": str(e)}, 502)
             s.cache.pop("cap", None)
-            log.info("DEPLOY ok user=%s vc=%s vm=%s", s.user, vc, name)
+            log.info("DEPLOY ok user=%s vc=%s vm=%s change=%s", s.user, vc, name, change)
             return self._json({"ok": True})
 
         if p == "/api/roles/apply":
@@ -517,10 +631,10 @@ class Handler(BaseHTTPRequestHandler):
                             conn.create_role(role, privs)
                         else:
                             conn.update_role(det["_role_id"], role, privs)
-                    log.info("ROLE %s user=%s vc=%s role=%s privs=%d", kind, s.user, vc, role, len(privs))
+                    log.info("ROLE %s user=%s vc=%s role=%s privs=%d change=%s", kind, s.user, vc, role, len(privs), change)
                     results.append({"vc": vc, "role": role, "ok": True, "action": kind})
                 except Exception as e:  # noqa: BLE001
-                    log.warning("ROLE %s failed user=%s vc=%s role=%s: %s", kind, s.user, vc, role, e)
+                    log.warning("ROLE %s failed user=%s vc=%s role=%s change=%s: %s", kind, s.user, vc, role, change, e)
                     results.append({"vc": vc, "role": role, "ok": False, "message": str(e)})
             s.cache.pop("roles", None)
             return self._json({"results": results})
@@ -537,7 +651,7 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"ok": True, "plan": plan})
                 if plan["action"] != "same":
                     conn.set_permission(principal, plan["role_id"], bool(d.get("propagate")))
-            log.info("ASSIGN user=%s vc=%s role=%s principal=%s propagate=%s action=%s", s.user, vc, role, principal, d.get("propagate"), plan["action"])
+            log.info("ASSIGN user=%s vc=%s role=%s principal=%s propagate=%s action=%s change=%s", s.user, vc, role, principal, d.get("propagate"), plan["action"], change)
             s.cache.pop("roles", None)
             return self._json({"ok": True, "plan": plan})
         if p == "/api/roles/assign_all":
@@ -554,7 +668,7 @@ class Handler(BaseHTTPRequestHandler):
                         try:
                             conn.set_permission(principal, pl["role_id"], prop)
                             pl["ok"] = True
-                            log.info("ASSIGN user=%s vc=%s role=%s principal=%s action=%s", s.user, vc, pl["role"], principal, pl["action"])
+                            log.info("ASSIGN user=%s vc=%s role=%s principal=%s action=%s change=%s", s.user, vc, pl["role"], principal, pl["action"], change)
                         except Exception as e:  # noqa: BLE001
                             pl["ok"] = False
                             pl["message"] = str(e)
@@ -570,7 +684,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._err(404, "no_such_vcenter")
             with s.lock:
                 conn.remove_permission(str(d["principal"]), bool(d.get("group", True)), str(d["entity_ref"]))
-            log.info("UNASSIGN user=%s vc=%s principal=%s entity=%s", s.user, vc, d["principal"], d["entity_ref"])
+            log.info("UNASSIGN user=%s vc=%s principal=%s entity=%s change=%s", s.user, vc, d["principal"], d["entity_ref"], change)
             s.cache.pop("roles", None)
             return self._json({"ok": True})
         self._err(404, "no_such_endpoint")
@@ -602,6 +716,7 @@ def build_app(argv: list[str] | None = None) -> tuple[App, argparse.Namespace]:
     ap.add_argument("--verify-ssl", action="store_true", help="vCenter-Zertifikate pruefen (empfohlen)")
     ap.add_argument("--ca-file", help="CA-Bundle (PEM) fuer die vCenter-Zertifikate")
     ap.add_argument("--read-only", action="store_true", help="Schreibfunktionen (Deployment, Rollen/Berechtigungen aendern) sperren")
+    ap.add_argument("--shutdown-timeout", type=int, default=300, help="Sekunden, die auf das Herunterfahren einer VM gewartet wird (VM-Anpassung offline)")
     ap.add_argument("--demo", action="store_true", help="Demo-Daten statt echter vCenter (Login: beliebiger Benutzer, beliebiges Kennwort)")
     ap.add_argument("--log-file", help="Audit-/Protokolldatei")
     ap.add_argument("-v", "--verbose", action="store_true")

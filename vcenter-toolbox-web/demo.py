@@ -46,7 +46,8 @@ def _build_raw(vc: str, spec: dict) -> tuple[list[dict], list[dict]]:
             gb = cpu * rnd.choice([4, 4, 8, 8, 8, 32 if cpu <= 4 else 8])
             on = rnd.random() < 0.88
             vm = {"id": f"{vc}:vm-{ci}{i:03d}", "name": f"{name.split('-')[0].lower()}-app{ci}{i:02d}", "vc": vc,
-                  "cpu": cpu, "ram_gb": float(gb), "power": "poweredOn" if on else "poweredOff", "cluster": name}
+                  "cpu": cpu, "ram_gb": float(gb), "power": "poweredOn" if on else "poweredOff", "cluster": name,
+                  "hotadd_cpu": i % 2 == 0, "hotadd_ram": True, "tools": i % 7 != 3}
             vms.append(vm)
             cpu_all += cpu; ram_all += gb
             if on:
@@ -166,6 +167,46 @@ class DemoConn:
         groups = ["vc-platform-admins", "vc-readonly", "vc-linux", "vc-windows", "vc-network", "vc-backup", "vc-sap", "dba-team"]
         q = query.lower()
         return [{"principal": f"{domain}\\{g}", "full_name": g.replace("-", " ").title()} for g in groups if q in g]
+
+    def resize_vm(self, vm_id: str, cpu: int, ram_gb: int) -> None:
+        vm = next((v for v in self._vms if v["id"] == vm_id), None)
+        if vm is None:
+            raise RuntimeError("VM not found")
+        raw = next((r for r in self._raws if r["cluster"] == vm["cluster"]), None)
+        d_cpu, d_ram = cpu - vm["cpu"], ram_gb - vm["ram_gb"]
+        if raw is not None:
+            raw["cpu_all"] += d_cpu; raw["ram_all"] += d_ram
+            if vm["power"] == "poweredOn":
+                raw["cpu_on"] += d_cpu; raw["ram_on"] += d_ram
+        vm["cpu"], vm["ram_gb"] = cpu, float(ram_gb)
+
+    def _vmx(self, vm_id: str) -> dict:
+        vm = next((v for v in self._vms if v["id"] == vm_id), None)
+        if vm is None:
+            raise RuntimeError("VM not found")
+        return vm
+
+    def _on_counters(self, vm: dict, sign: int) -> None:
+        raw = next((r for r in self._raws if r["cluster"] == vm["cluster"]), None)
+        if raw is not None:
+            raw["cpu_on"] += sign * vm["cpu"]; raw["ram_on"] += sign * vm["ram_gb"]; raw["vms_on"] += sign
+
+    def shutdown_guest(self, vm_id: str) -> None:
+        vm = self._vmx(vm_id)
+        if not vm.get("tools"):
+            raise RuntimeError("VMware Tools are not running")
+        if vm["power"] == "poweredOn":
+            vm["power"] = "poweredOff"
+            self._on_counters(vm, -1)
+
+    def power_state(self, vm_id: str) -> str:
+        return self._vmx(vm_id)["power"]
+
+    def power_on(self, vm_id: str) -> None:
+        vm = self._vmx(vm_id)
+        if vm["power"] != "poweredOn":
+            vm["power"] = "poweredOn"
+            self._on_counters(vm, 1)
 
     # ---- Deployment
     def deploy_overview(self) -> dict:

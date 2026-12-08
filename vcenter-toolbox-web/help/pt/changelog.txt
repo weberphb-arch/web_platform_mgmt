@@ -1,5 +1,11 @@
 CHANGELOG
 =========
+1.4.0  Colocação preferida e clusters espelhados
+  - Escolha da carga (Windows / Linux / VDI / Outro) em Capacidade e Implantação; pré-preenchida pelo nome do template
+  - Clusters com WIN, UNIX ou VDI no nome são preferidos para a carga correspondente; sem marca aceitam tudo; os restantes são 'não preferidos' (aviso com recomendação, implantação possível)
+  - Clusters com MIR no nome são espelhados: N+1 por DC (DC = grupos de hosts DRS '<RZ>_Hosts'); o menor DC define a capacidade utilizável
+  - Com menos de dois grupos de hosts: N+1 normal e aviso
+
 1.3.3  Ticket apenas na confirmação
   - O campo de ticket no cabeçalho foi removido; o número da change só é pedido no diálogo de confirmação de cada alteração (obrigatório, sem pré-preenchimento)
 

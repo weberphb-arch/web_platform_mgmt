@@ -73,11 +73,13 @@
         <label><span data-i="cap_tshirt"></span><select id="cTs"></select></label>
         <label><span data-i="cap_vcpu"></span><input type="number" id="cCpu" value="4" min="1" max="1024" class="num"></label>
         <label><span data-i="cap_ram"></span><input type="number" id="cRam" value="16" min="1" max="65536" class="num"></label>
+        <label><span data-i="wl_label"></span><select id="cWl"><option value="other" data-i="wl_other"></option><option value="windows" data-i="wl_windows"></option><option value="linux" data-i="wl_linux"></option><option value="vdi" data-i="wl_vdi"></option></select></label>
         <label><span data-i="cap_count"></span><input type="number" id="cCount" value="1" min="1" max="1000" class="num"></label>
         <button id="cRefresh" class="primary" data-i="cap_refresh"></button>
         <button id="cCsv" data-i="cap_csv"></button>
       </div>
       <div id="cSize" class="note hidden"></div>
+      <div id="cReco" class="note hidden"></div>
       <div id="cInfo" class="muted"></div>
       <div id="cTable"></div>
       <div class="row">
@@ -92,6 +94,7 @@
       <div class="note" data-i="dp_intro"></div>
       <div class="card opts">
         <label><span data-i="dp_vc"></span><select id="dVc"></select></label>
+        <label><span data-i="wl_label"></span><select id="dWl"><option value="other" data-i="wl_other"></option><option value="windows" data-i="wl_windows"></option><option value="linux" data-i="wl_linux"></option><option value="vdi" data-i="wl_vdi"></option></select></label>
         <label><span data-i="dp_cluster"></span><select id="dCluster"></select></label>
         <label><span data-i="dp_template"></span><select id="dTpl"></select></label>
         <label><span data-i="dp_datastore"></span><select id="dDs"></select></label>

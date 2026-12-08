@@ -1,5 +1,11 @@
 CHANGELOG
 =========
+1.4.0  Preferred placement and mirrored clusters
+  - Workload selection (Windows / Linux / VDI / Other) in Capacity and Deployment; prefilled from the template name
+  - Clusters with WIN, UNIX or VDI in the name are preferred for the matching workload; clusters without such a tag accept anything; other clusters are 'not preferred' (warning with recommendation, deployment still possible)
+  - Clusters with MIR in the name are mirrored: N+1 per DC (DC = DRS host groups '<RZ>_Hosts'); the smaller DC defines usable capacity, compute and storage are not doubled
+  - With fewer than two host groups normal N+1 is used and a warning is shown
+
 1.3.3  Ticket only in the confirmation dialog
   - The ticket field in the header is removed; the change number is only requested in the confirmation dialog of each change (required, not prefilled)
 

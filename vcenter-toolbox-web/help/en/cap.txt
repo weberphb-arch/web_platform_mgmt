@@ -22,3 +22,7 @@ Columns
   Example: a VM with 1.3 TB RAM cannot run on any host with 1 TB.
 
 CSV export saves the table. Data is cached for 60 s; "Refresh" reads again.
+
+PLACEMENT AND MIRRORED CLUSTERS
+  Pick the workload: clusters with WIN (Windows), UNIX (Linux) or VDI in the name are preferred. Clusters without such a tag: possible. Clusters tagged for another workload: not preferred (warning, no block). The recommendation is shown below the table.
+  MIR in the cluster name = mirrored. DCs are read from DRS host groups '<RZ>_Hosts'. N+1 is calculated per DC; the smaller value is usable (one DC must carry everything). Without two host groups: normal N+1 plus a warning.

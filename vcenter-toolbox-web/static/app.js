@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var JS_VERSION = "1.3.3";
+  var JS_VERSION = "1.4.0";
   var $ = function (id) { return document.getElementById(id); };
   var D = { ov: null, opts: null, busy: false };
   var S = { lang: "de", tab: "conn", meta: null, sess: null, cap: null, vms: [], vm: null, roles: null, sort: {}, logs: [], selRow: null, selRole: null };
@@ -236,9 +236,27 @@
     return txt;
   }
 
+  /* ---------- Platzierungsregeln (Spiegel der Server-Logik in core.py) ---------- */
+  var WANT = { windows: "WIN", linux: "UNIX", vdi: "VDI" };
+  function hasTok(name, tok) { return new RegExp("(^|[^A-Z])" + tok + "($|[^A-Z])").test(String(name).toUpperCase()); }
+  function clusterKind(name) { return ["WIN", "UNIX", "VDI"].filter(function (k) { return hasTok(name, k); })[0] || ""; }
+  function placeOf(name, wl) {
+    var want = WANT[wl], kind = clusterKind(name);
+    if (!want) return "possible";
+    return kind === want ? "preferred" : (kind ? "avoid" : "possible");
+  }
+  function guessWl(tpl) {
+    var n = String(tpl).toLowerCase();
+    if (/vdi|horizon|desktop/.test(n)) return "vdi";
+    if (/win|w2k|server20/.test(n)) return "windows";
+    if (/linux|rhel|redhat|centos|rocky|alma|ubuntu|debian|sles|suse|oel|oracle/.test(n)) return "linux";
+    return "other";
+  }
+  var placeCls = { preferred: "ok", possible: "", avoid: "warn" };
+
   /* ---------- Kapazitaet ---------- */
   function capParams(refresh) {
-    return { ht: $("cHt").checked ? 1 : 0, off: $("cOff").checked ? 1 : 0, oc: $("cOc").value || 1, cpu: $("cCpu").value || 4, ram: $("cRam").value || 16, count: $("cCount").value || 1, refresh: refresh ? 1 : 0 };
+    return { wl: $("cWl").value, ht: $("cHt").checked ? 1 : 0, off: $("cOff").checked ? 1 : 0, oc: $("cOc").value || 1, cpu: $("cCpu").value || 4, ram: $("cRam").value || 16, count: $("cCount").value || 1, refresh: refresh ? 1 : 0 };
   }
   function loadCap(refresh) {
     var t0 = Date.now();
@@ -253,6 +271,9 @@
   var fitsCls = { yes: "ok", limited: "warn", no: "bad" };
   var capCols = [
     { key: "vcenter", label: "c_vcenter" }, { key: "cluster", label: "c_cluster" }, { key: "typ", label: "c_typ" },
+    { key: "kind", label: "c_kind", fmt: function (r) { return (r.kind || "-") + (r.mirror ? " MIR" + (r.rz && r.rz.length ? " (" + r.rz.join("/") + ")" : " (?)") : ""); },
+      cls: function (r) { return r.rz_missing ? "warn" : ""; } },
+    { key: "place", label: "c_place", fmt: function (r) { return t("place_" + r.place); }, cls: function (r) { return placeCls[r.place]; } },
     { key: "ratio", label: "c_ratio", num: true, fmt: function (r) { return r.ratio; } },
     { key: "ratio_now", label: "c_ratio_now", num: true, fmt: function (r) { return r.ratio_now === null || r.ratio_now === undefined ? "" : String(r.ratio_now).replace("n/a", "-"); } },
     { key: "hosts", label: "c_hosts", num: true }, { key: "hosts_active", label: "c_hosts_active", num: true },
@@ -267,6 +288,12 @@
     if (!S.cap) return;
     var sz = S.cap.size, box = $("cSize");
     if (sz) { box.textContent = sizeText(sz); box.className = "note " + (sz.level === "ok" ? "ok" : sz.level === "bad" ? "bad" : ""); } else box.classList.add("hidden");
+    var rb = $("cReco"), rec = S.cap.recommend || [];
+    if (S.cap.wl && S.cap.wl !== "other") {
+      rb.textContent = rec.length ? t("cap_reco", { list: rec.map(function (x) { return x.vcenter + "/" + x.cluster; }).join(", ") }) : t("cap_reco_none");
+      rb.className = "note " + (rec.length ? "ok" : "bad");
+    } else rb.className = "note hidden";
+    if (S.cap.rows.some(function (r) { return r.rz_missing; })) $("cInfo").dataset.mir = "1"; else delete $("cInfo").dataset.mir;
     var vcs = {}; S.cap.rows.forEach(function (r) { vcs[r.vcenter] = 1; });
     $("cInfo").textContent = t("cap_loaded", { n: S.cap.rows.length, v: Object.keys(vcs).length });
     table($("cTable"), "cap", capCols, S.cap.rows, {
@@ -276,7 +303,7 @@
       redraw: renderCap
     });
   }
-  ["cHt", "cOff", "cOc", "cCpu", "cRam", "cCount"].forEach(function (id) {
+  ["cHt", "cOff", "cOc", "cCpu", "cRam", "cCount", "cWl"].forEach(function (id) {
     $(id).addEventListener("change", function () { if (id === "cCpu" || id === "cRam") $("cTs").value = ""; loadCapSoon(); });
   });
   var capTimer = null;
@@ -599,7 +626,14 @@
   }
   function dpFillClusters() {
     var vc = D.ov.vcenters.filter(function (v) { return v.vc === $("dVc").value; })[0];
-    fillSel("dCluster", vc ? vc.clusters : []);
+    var wl = $("dWl").value, old = $("dCluster").value, list = (vc ? vc.clusters : []).slice();
+    var ord = { preferred: 0, possible: 1, avoid: 2 };
+    list.sort(function (x, y) { return ord[placeOf(x, wl)] - ord[placeOf(y, wl)] || x.localeCompare(y); });
+    $("dCluster").innerHTML = list.map(function (c) {
+      var p = placeOf(c, wl), mark = wl === "other" ? "" : (p === "preferred" ? " \u2605" : (p === "avoid" ? " \u26A0" : ""));
+      return '<option value="' + esc(c) + '">' + esc(c + mark) + "</option>";
+    }).join("");
+    if (old && list.indexOf(old) >= 0) $("dCluster").value = old;
     return dpLoadOptions();
   }
   function dpLoadOptions() {
@@ -628,7 +662,8 @@
       cpu: parseInt($("dCpu").value, 10) || 0, ram: parseInt($("dRam").value, 10) || 0,
       thin: $("dThin").checked, power: $("dPower").checked, notes: $("dNotes").value.trim(),
       names: $("dNames").value.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean),
-      ht: $("cHt").checked, off: $("cOff").checked, oc: parseFloat($("cOc").value) || 1
+      ht: $("cHt").checked, off: $("cOff").checked, oc: parseFloat($("cOc").value) || 1,
+      wl: $("dWl").value
     };
   }
   function dpProblemText(p) {
@@ -679,6 +714,8 @@
   }
   $("dVc").onchange = dpFillClusters;
   $("dCluster").onchange = dpLoadOptions;
+  $("dWl").onchange = function () { dpFillClusters(); };
+  $("dTpl").onchange = function () { var g = guessWl($("dTpl").value); if (g !== "other" && $("dWl").value !== g) { $("dWl").value = g; dpFillClusters(); } };
   $("dCheck").onclick = function () { dpCheck(); };
   $("dRun").onclick = dpRun;
   $("dTs").onchange = function () { var v = $("dTs").value; if (v === "") return; var x = S.sess.tshirts[+v]; $("dCpu").value = x.vcpu; $("dRam").value = x.ram_gb; dpSyncSize(); };
@@ -691,6 +728,7 @@
   };
   $("cToDeploy").onclick = function () {
     var r = S.selRow; if (!r) return;
+    $("dWl").value = $("cWl").value;
     $("dCpu").value = $("cCpu").value; $("dRam").value = $("cRam").value; $("dCount").value = $("cCount").value;
     switchTab("deploy");
     var go = function () {

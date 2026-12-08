@@ -22,3 +22,7 @@ Spalten
   Beispiel: Eine VM mit 1,3 TB RAM kann auf keinem Host mit 1 TB laufen.
 
 CSV-Export speichert die Tabelle. Daten werden 60 s gecacht; "Aktualisieren" liest neu.
+
+PLATZIERUNG UND GESPIEGELTE CLUSTER
+  Workload wählen: bevorzugt sind Cluster mit WIN (Windows), UNIX (Linux) bzw. VDI im Namen. Cluster ohne diese Kennung: möglich. Fremd gekennzeichnete Cluster: nicht bevorzugt (Warnung, keine Sperre). Unter der Tabelle steht die Empfehlung.
+  MIR im Clusternamen = gespiegelt. Die RZ werden aus den DRS-Hostgruppen '<RZ>_Hosts' gelesen. N+1 wird je RZ gerechnet; nutzbar ist der kleinere Wert (ein RZ muss alles tragen). Ohne zwei Hostgruppen: normales N+1 plus Warnung.

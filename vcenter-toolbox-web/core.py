@@ -70,6 +70,54 @@ def cap_rule(vc: str, name: str, overrides: dict[str, float]) -> dict[str, Any]:
     return {"typ": "UNBEKANNT", "ratio": 1.0}
 
 
+# ---------------------------------------------------------------- Platzierungsregeln
+WORKLOADS = ("windows", "linux", "vdi", "other")
+_KIND_WANT = {"windows": "WIN", "linux": "UNIX", "vdi": "VDI"}
+
+
+def _has_token(name: str, token: str) -> bool:
+    return re.search(rf"(?<![A-Z]){token}(?![A-Z])", name.upper()) is not None
+
+
+def cluster_kind(name: str) -> str | None:
+    """WIN / UNIX / VDI aus dem Clusternamen (None = neutral, dort darf ggf. alles laufen)."""
+    for k in ("WIN", "UNIX", "VDI"):
+        if _has_token(name, k):
+            return k
+    return None
+
+
+def is_mirror(name: str) -> bool:
+    return _has_token(name, "MIR")
+
+
+def placement(name: str, wl: str) -> str:
+    """preferred | possible | avoid"""
+    want = _KIND_WANT.get(wl)
+    if not want:
+        return "possible"
+    kind = cluster_kind(name)
+    if kind == want:
+        return "preferred"
+    return "possible" if kind is None else "avoid"
+
+
+def guess_workload(template: str) -> str:
+    n = template.lower()
+    if re.search(r"vdi|horizon|desktop", n):
+        return "vdi"
+    if re.search(r"win|w2k|server20", n):
+        return "windows"
+    if re.search(r"linux|rhel|redhat|centos|rocky|alma|ubuntu|debian|sles|suse|oel|oracle", n):
+        return "linux"
+    return "other"
+
+
+def rz_list(raw: dict) -> list[dict]:
+    """RZ-Gruppen eines gespiegelten Clusters (aus DRS-Hostgruppen '<RZ>_Hosts'); sonst []."""
+    return list(raw.get("rz") or []) if is_mirror(raw["cluster"]) else []
+
+
 class RatioStore:
     """Manuell gesetzte Ratios (JSON-Datei, von allen Admins gemeinsam genutzt)."""
 
@@ -103,7 +151,18 @@ class RatioStore:
 def calc_cap(raw: dict, rule: dict, ht: bool, count_off: bool, oc: float) -> dict[str, Any]:
     tot_cpu = raw["thr_tot"] if ht else raw["cores_tot"]
     max_cpu = raw["thr_max"] if ht else raw["cores_max"]
-    if raw["act"] >= 2:
+    rz = rz_list(raw)
+    if len(rz) >= 2:
+        # gespiegelt (MIR): nach Ausfall eines RZ muss das andere alles tragen - N+1 je RZ, der kleinere RZ zaehlt
+        cpu_rz, ram_rz = [], []
+        for g in rz:
+            t_c = g["thr_tot"] if ht else g["cores_tot"]
+            m_c = g["thr_max"] if ht else g["cores_max"]
+            ok = g["act"] >= 2
+            cpu_rz.append(t_c - m_c if ok else 0)
+            ram_rz.append(g["ram_tot"] - g["ram_max"] if ok else 0)
+        use_cpu, use_ram = min(cpu_rz), min(ram_rz)
+    elif raw["act"] >= 2:
         use_cpu = tot_cpu - max_cpu
         use_ram = raw["ram_tot"] - raw["ram_max"]
     else:
@@ -123,11 +182,15 @@ def calc_cap(raw: dict, rule: dict, ht: bool, count_off: bool, oc: float) -> dic
 
 
 def hosts_fitting(raw: dict, need_ram: float) -> int:
+    """Hosts mit genug RAM. Gespiegelt: Minimum ueber die RZ (die VM muss in jedem RZ laufen koennen)."""
+    rz = rz_list(raw)
+    if len(rz) >= 2:
+        return min(sum(1 for r in g["host_rams"] if r >= need_ram) for g in rz)
     return sum(1 for r in raw.get("host_rams", []) if r >= need_ram)
 
 
 def cap_rows(raws: list[dict], overrides: dict[str, float], ht: bool, off: bool, oc: float,
-             need_cpu: int, need_ram: float, count: int) -> list[dict]:
+             need_cpu: int, need_ram: float, count: int, wl: str = "other") -> list[dict]:
     rows = []
     for r in raws:
         rule = cap_rule(r["vc"], r["cluster"], overrides)
@@ -153,8 +216,21 @@ def cap_rows(raws: list[dict], overrides: dict[str, float], ht: bool, off: bool,
             "ram_total": _py_round(r["ram_tot"]), "ram_n1": int(c["ram_cap"]), "ram_used": int(c["used_ram"]),
             "ram_free": int(c["free_ram"]), "vms": int(c["used_vms"]),
             "max_vms": int(fit), "hosts_ram_ok": hosts_ok, "fits": fits,
+            "kind": cluster_kind(r["cluster"]) or "", "mirror": is_mirror(r["cluster"]),
+            "rz": [g["name"] for g in rz_list(r)], "rz_missing": is_mirror(r["cluster"]) and len(rz_list(r)) < 2,
+            "place": placement(r["cluster"], wl),
         })
     return rows
+
+
+_PLACE_ORDER = {"preferred": 0, "possible": 1, "avoid": 2}
+
+
+def recommend(rows: list[dict], limit: int = 5) -> list[dict]:
+    """Passende Cluster (fits yes/limited), bevorzugte zuerst, dann nach freien vCPU."""
+    ok = [r for r in rows if r["fits"] in ("yes", "limited") and r["place"] != "avoid"]
+    ok.sort(key=lambda r: (_PLACE_ORDER[r["place"]], r["fits"] != "yes", -r["vcpu_free"]))
+    return [{"vcenter": r["vcenter"], "cluster": r["cluster"], "place": r["place"], "fits": r["fits"]} for r in ok[:limit]]
 
 
 # ---------------------------------------------------------------- VM-Anpassung
@@ -173,8 +249,8 @@ def resize_check(raw: dict, rule: dict, vm: dict, new_cpu: int, new_ram: int,
     ok_ram = after_ram >= 0
     host_ram_max = int(math.floor(raw["ram_max"]))
     host_rams = raw.get("host_rams", [])
-    cur_fit = sum(1 for r in host_rams if r >= cur_ram)
-    new_fit = sum(1 for r in host_rams if r >= new_ram)
+    cur_fit = hosts_fitting(raw, cur_ram)
+    new_fit = hosts_fitting(raw, new_ram)
 
     def res(ok: bool) -> str:
         return "OK" if ok else "NOT_ENOUGH"
@@ -215,6 +291,8 @@ def resize_check(raw: dict, rule: dict, vm: dict, new_cpu: int, new_ram: int,
         hints.append({"code": "vm_on_hotadd", "args": {}})
     if raw["act"] < 2:
         hints.append({"code": "cluster_lt2", "args": {}})
+    if is_mirror(raw["cluster"]) and len(rz_list(raw)) < 2:
+        hints.append({"code": "mirror_rz_missing", "args": {}})
 
     fits = ok_cpu and ok_ram and not fatal
     return {
@@ -380,8 +458,7 @@ def deploy_check(req: dict, ctx: dict, ratios: dict) -> dict:
     if raw and raw["act"] == 0:
         P("no_host")
     if raw and raw["act"] > 0:
-        host_rams = raw.get("host_rams", [])
-        fit = sum(1 for r in host_rams if r >= ram)
+        fit = hosts_fitting(raw, ram)
         if fit == 0:
             P("ram_gt_host", ram=ram, host=int(math.floor(raw["ram_max"])))
         elif fit == 1:
@@ -391,6 +468,12 @@ def deploy_check(req: dict, ctx: dict, ratios: dict) -> dict:
             W("vcpu_gt_host", cpu=cpu, host=hc)
     if raw and not ctx.get("drs", True) and ctx.get("host"):
         W("drs_off", host=ctx["host"])
+    wl = req.get("wl", "other")
+    if req.get("cluster") and placement(req["cluster"], wl) == "avoid":
+        W("placement_avoid", cluster=req["cluster"], kind=cluster_kind(req["cluster"]), wl=wl,
+          suggest=", ".join(f"{x['vcenter']}/{x['cluster']}" for x in ctx.get("suggest", [])))
+    if raw and is_mirror(raw["cluster"]) and len(rz_list(raw)) < 2:
+        W("mirror_rz_missing")
     tpl, free, n = ctx.get("tpl_gb"), ctx.get("ds_free_gb"), len(names)
     if tpl and free is not None and n and free < tpl * n:
         W("ds_small", free=int(free), need=int(tpl * n), n=n, gb=int(tpl))

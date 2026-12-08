@@ -28,7 +28,7 @@ from urllib.parse import parse_qs, urlparse
 import core
 from demo import DEMO_VCENTERS, AuthError, ConnError, DemoBackend
 
-APP_VERSION = "1.3.3"
+APP_VERSION = "1.4.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, "static")
 HELP = os.path.join(HERE, "help")
@@ -303,9 +303,12 @@ class Handler(BaseHTTPRequestHandler):
             oc = min(5.0, max(0.1, float(q.get("oc", "1"))))
             cpu, ram, count = int(q.get("cpu", "4")), float(q.get("ram", "16")), max(1, int(q.get("count", "1")))
             raws, errors, ts = app.capacity_raw(s, q.get("refresh") == "1")
-            rows = core.cap_rows(raws, app.ratios.load(), ht, off, oc, cpu, ram, count)
+            wl = q.get("wl", "other")
+            wl = wl if wl in core.WORKLOADS else "other"
+            rows = core.cap_rows(raws, app.ratios.load(), ht, off, oc, cpu, ram, count, wl)
             sh = core.size_hint(cpu, ram)
-            return self._json({"rows": rows, "errors": errors, "ts": ts, "size": sh})
+            reco = core.recommend(rows) if wl != "other" else []
+            return self._json({"rows": rows, "errors": errors, "ts": ts, "size": sh, "wl": wl, "recommend": reco})
         if p == "/api/vms":
             qq = (q.get("q") or "").strip()
             if len(qq) < 2:
@@ -512,7 +515,8 @@ class Handler(BaseHTTPRequestHandler):
                 "datastore": str(d.get("datastore", "")), "folder": str(d.get("folder", "")), "network": str(d.get("network", "")),
                 "spec": str(d.get("spec", "")), "cpu": int(d["cpu"]), "ram": int(d["ram"]), "thin": bool(d.get("thin")),
                 "power": bool(d.get("power")), "notes": str(d.get("notes", ""))[:1000], "ht": bool(d.get("ht")),
-                "off": bool(d.get("off", True)), "oc": min(5.0, max(0.1, float(d.get("oc", 1))))}
+                "off": bool(d.get("off", True)), "oc": min(5.0, max(0.1, float(d.get("oc", 1)))),
+                "wl": d.get("wl") if d.get("wl") in core.WORKLOADS else "other"}
 
     CHANGE_RE = re.compile(r"[A-Za-z0-9._\-/# ]{1,64}")
 
@@ -588,6 +592,14 @@ class Handler(BaseHTTPRequestHandler):
                 if req["cluster"] and req["template"] and req["datastore"] and req["names"]:
                     ctx.update(conn.deploy_info(req["cluster"], req["template"], req["datastore"], req["names"]))
                 ctx["raw"] = next((r for r in conn.read_capacity() if r["cluster"] == req["cluster"]), None)
+            if core.placement(req["cluster"], req["wl"]) == "avoid":
+                try:
+                    raws, _e, _t = app.capacity_raw(s, False)
+                    ctx["suggest"] = core.recommend(core.cap_rows(
+                        raws, app.ratios.load(), req["ht"], req["off"], req["oc"], req["cpu"], float(req["ram"]),
+                        max(1, len(req["names"])), req["wl"]), 3)
+                except Exception:  # noqa: BLE001
+                    ctx["suggest"] = []
             res = core.deploy_check(req, ctx, app.ratios.load())
             return self._json(res)
         if p == "/api/deploy/vm":

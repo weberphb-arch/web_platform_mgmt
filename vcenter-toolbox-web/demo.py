@@ -22,6 +22,8 @@ _DEMO_VCS = {
             ("PROD-PERF-01", 3, 48, 96, 1024, 22),
             ("HANA-MAX-01", 3, 56, 112, 1024, 6),
             ("TEST-01", 2, 24, 48, 256, 14),
+            ("PROD-WIN-STD-01", 4, 32, 64, 512, 30),
+            ("PROD-UNIX-STD-01", 4, 32, 64, 512, 25),
         ],
     },
     "vc02.demo.local": {
@@ -29,6 +31,8 @@ _DEMO_VCS = {
         "clusters": [
             ("DEV-STD-02", 1, 32, 64, 384, 9),
             ("PROD-STD-02", 5, 40, 80, 768, 85),
+            ("VDI-STD-01", 3, 32, 64, 512, 20),
+            ("PROD-WIN-MIR-STD-02", 6, 32, 64, 512, 24),
         ],
     },
 }
@@ -52,8 +56,15 @@ def _build_raw(vc: str, spec: dict) -> tuple[list[dict], list[dict]]:
             cpu_all += cpu; ram_all += gb
             if on:
                 cpu_on += cpu; ram_on += gb; vms_on += 1
+        rz = []
+        if "MIR" in name.upper().split("-") and nh >= 2:
+            half = nh // 2
+            for gi, cnt in enumerate((half, nh - half)):
+                rz.append({"name": f"RZ{gi + 1}", "act": cnt, "cores_tot": cores * cnt, "cores_max": cores,
+                           "thr_tot": thr * cnt, "thr_max": thr, "ram_tot": float(ram * cnt),
+                           "ram_max": float(ram), "host_rams": [float(ram)] * cnt})
         raws.append({
-            "vc": vc, "cluster": name, "hosts": nh, "act": nh,
+            "rz": rz, "vc": vc, "cluster": name, "hosts": nh, "act": nh,
             "cores_tot": cores * nh, "cores_max": cores, "thr_tot": thr * nh, "thr_max": thr,
             "ram_tot": float(ram * nh), "ram_max": float(ram), "host_rams": [float(ram)] * nh,
             "cpu_on": cpu_on, "ram_on": ram_on, "cpu_all": cpu_all, "ram_all": ram_all,

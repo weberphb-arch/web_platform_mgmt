@@ -22,3 +22,7 @@ Colonnes
   Exemple : une VM de 1,3 To de RAM ne peut tourner sur aucun hôte de 1 To.
 
 L'export CSV enregistre le tableau. Les données sont en cache 60 s ; « Actualiser » relit.
+
+PLACEMENT ET CLUSTERS MIROIR
+  Choisir la charge : sont préférés les clusters avec WIN (Windows), UNIX (Linux) ou VDI dans le nom. Sans marque : possible. Marqué pour une autre charge : non préféré (avertissement, pas de blocage). La recommandation s'affiche sous le tableau.
+  MIR dans le nom = miroir. Les DC sont lus dans les groupes d'hôtes DRS '<RZ>_Hosts'. N+1 par DC ; la plus petite valeur est utilisable. Sans deux groupes : N+1 normal et avertissement.

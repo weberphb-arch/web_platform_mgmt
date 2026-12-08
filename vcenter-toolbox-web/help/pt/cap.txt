@@ -22,3 +22,7 @@ Colunas
   Exemplo: uma VM com 1,3 TB de RAM não pode correr em nenhum host de 1 TB.
 
 A exportação CSV guarda a tabela. Os dados ficam em cache 60 s; "Atualizar" lê novamente.
+
+COLOCAÇÃO E CLUSTERS ESPELHADOS
+  Escolha a carga: são preferidos clusters com WIN (Windows), UNIX (Linux) ou VDI no nome. Sem marca: possível. Marcado para outra carga: não preferido (aviso, sem bloqueio). A recomendação aparece sob a tabela.
+  MIR no nome = espelhado. Os DC são lidos dos grupos de hosts DRS '<RZ>_Hosts'. N+1 por DC; o menor valor é utilizável. Sem dois grupos: N+1 normal e aviso.

@@ -57,7 +57,7 @@ class VsphereConn:
     # ---- Kapazitaet
     def _inventory(self):
         vim, vmodl, si = self._vim, self._vmodl, self._si
-        clusters = _collect(si, vim, vmodl, vim.ClusterComputeResource, ["name"])
+        clusters = _collect(si, vim, vmodl, vim.ClusterComputeResource, ["name", "configurationEx.group"])
         hosts = _collect(si, vim, vmodl, vim.HostSystem,
                          ["name", "parent", "runtime.connectionState", "hardware.cpuInfo.numCpuCores",
                           "hardware.cpuInfo.numCpuThreads", "hardware.memorySize"])
@@ -70,7 +70,8 @@ class VsphereConn:
     def read_capacity(self) -> list[dict]:
         vim = self._vim
         clusters, hosts, vms = self._inventory()
-        by_cl: dict[str, dict] = {c["_moid"]: {"name": c["name"], "hosts": [], "vms": []} for c in clusters}
+        by_cl: dict[str, dict] = {c["_moid"]: {"name": c["name"], "hosts": [], "vms": [], "groups": c.get("configurationEx.group") or []}
+                                  for c in clusters}
         host_cl: dict[str, str] = {}
         for h in hosts:
             p = h.get("parent")
@@ -90,6 +91,7 @@ class VsphereConn:
             ram = [float(h.get("hardware.memorySize", 0)) / 1024 ** 3 for h in act]
             on = [v for v in c["vms"] if str(v.get("runtime.powerState")) == "poweredOn"]
             out.append({
+                "rz": self._rz_groups(c, act),
                 "vc": self.name, "cluster": c["name"], "hosts": len(c["hosts"]), "act": len(act),
                 "cores_tot": sum(cores), "cores_max": max(cores, default=0),
                 "thr_tot": sum(thr), "thr_max": max(thr, default=0),
@@ -101,6 +103,25 @@ class VsphereConn:
                 "vms_on": len(on), "vms_all": len(c["vms"]),
             })
         return out
+
+    @staticmethod
+    def _rz_groups(c: dict, act: list[dict]) -> list[dict]:
+        """RZ aus DRS-Hostgruppen '<RZ>_Hosts' (nur verbundene Hosts des Clusters)."""
+        out = []
+        for g in c.get("groups") or []:
+            gname = str(getattr(g, "name", ""))
+            members = getattr(g, "host", None)          # nur Host-Gruppen (ClusterHostGroup) haben .host
+            if members is None or not gname.lower().endswith("_hosts") or len(gname) <= 6:
+                continue
+            ids = {getattr(m, "_moId", None) for m in members}
+            hs = [h for h in act if h["_moid"] in ids]
+            cores = [int(h.get("hardware.cpuInfo.numCpuCores", 0)) for h in hs]
+            thr = [int(h.get("hardware.cpuInfo.numCpuThreads", 0)) for h in hs]
+            ram = [float(h.get("hardware.memorySize", 0)) / 1024 ** 3 for h in hs]
+            out.append({"name": gname[:-6], "act": len(hs), "cores_tot": sum(cores), "cores_max": max(cores, default=0),
+                        "thr_tot": sum(thr), "thr_max": max(thr, default=0), "ram_tot": sum(ram),
+                        "ram_max": max(ram, default=0.0), "host_rams": ram})
+        return sorted(out, key=lambda x: x["name"].lower())
 
     # ---- VMs
     def _vm_dict(self, v: dict, host_cl: dict[str, str], cl_names: dict[str, str]) -> dict:

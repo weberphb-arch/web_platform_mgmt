@@ -922,5 +922,20 @@ window.I18N_X = {
 "Ticket / change",
 "Ticket / change",
 "Ticket / change"
-]
+],
+"wl_label": ["Workload", "Workload", "Charge de travail", "Carga de trabalho"],
+"wl_other": ["Sonstige / egal", "Other / any", "Autre / indifférent", "Outro / qualquer"],
+"wl_windows": ["Windows Server", "Windows Server", "Windows Server", "Windows Server"],
+"wl_linux": ["Linux / UNIX", "Linux / UNIX", "Linux / UNIX", "Linux / UNIX"],
+"wl_vdi": ["VDI", "VDI", "VDI", "VDI"],
+"c_kind": ["Cluster-Art", "Cluster kind", "Type de cluster", "Tipo de cluster"],
+"c_place": ["Platzierung", "Placement", "Placement", "Colocação"],
+"place_preferred": ["bevorzugt", "preferred", "préféré", "preferido"],
+"place_possible": ["möglich", "possible", "possible", "possível"],
+"place_avoid": ["nicht bevorzugt", "not preferred", "non préféré", "não preferido"],
+"cap_reco": ["Empfehlung (bevorzugte Cluster mit Platz zuerst): {list}", "Recommendation (preferred clusters with room first): {list}", "Recommandation (clusters préférés avec de la place d'abord) : {list}", "Recomendação (clusters preferidos com espaço primeiro): {list}"],
+"cap_reco_none": ["Kein Cluster mit ausreichender Kapazität für diese Anforderung gefunden.", "No cluster with sufficient capacity found for this request.", "Aucun cluster avec une capacité suffisante pour cette demande.", "Nenhum cluster com capacidade suficiente para este pedido."],
+"dpw_placement_avoid": ["Platzierung: Cluster {cluster} ({kind}) ist für diesen Workload nicht bevorzugt. Empfohlen: {suggest}. Deployment bleibt möglich.", "Placement: cluster {cluster} ({kind}) is not preferred for this workload. Recommended: {suggest}. Deployment is still possible.", "Placement : le cluster {cluster} ({kind}) n'est pas préféré pour cette charge. Recommandé : {suggest}. Le déploiement reste possible.", "Colocação: o cluster {cluster} ({kind}) não é preferido para esta carga. Recomendado: {suggest}. A implantação continua possível."],
+"dpw_mirror_rz_missing": ["Gespiegelter Cluster (MIR): keine zwei Hostgruppen '<RZ>_Hosts' gefunden - RZ-Zuordnung nicht erkennbar, es wird normales N+1 gerechnet.", "Mirrored cluster (MIR): fewer than two host groups '<RZ>_Hosts' found - DC assignment not detectable, normal N+1 is used.", "Cluster miroir (MIR) : moins de deux groupes d'hôtes '<RZ>_Hosts' - affectation DC non détectable, N+1 normal appliqué.", "Cluster espelhado (MIR): menos de dois grupos de hosts '<RZ>_Hosts' - atribuição de DC não detetável, é usado N+1 normal."],
+"hint_mirror_rz_missing": ["Gespiegelter Cluster (MIR): keine zwei Hostgruppen '<RZ>_Hosts' gefunden - RZ-Zuordnung nicht erkennbar, es wird normales N+1 gerechnet.", "Mirrored cluster (MIR): fewer than two host groups '<RZ>_Hosts' found - DC assignment not detectable, normal N+1 is used.", "Cluster miroir (MIR) : moins de deux groupes d'hôtes '<RZ>_Hosts' - affectation DC non détectable, N+1 normal appliqué.", "Cluster espelhado (MIR): menos de dois grupos de hosts '<RZ>_Hosts' - atribuição de DC não detetável, é usado N+1 normal."]
 };

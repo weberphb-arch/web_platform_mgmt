@@ -20,3 +20,6 @@ Options : thin provisioning, allumer après la création, notes.
 Après le déploiement, « Actualiser » dans l'onglet Capacité. Chaque action figure dans le journal du serveur (utilisateur, VM, résultat).
 
 Numéro de change : chaque modification (déploiement, ajustement de VM, création/alignement de rôles, attribution, suppression) demande le numéro de change dans la confirmation. Sans saisie valide (lettres, chiffres, . _ - / # et espaces, 64 caractères max.), la confirmation est impossible. Il figure dans le journal du serveur.
+
+PLACEMENT ET CLUSTERS MIROIR
+  Choisir la charge : sont préférés les clusters avec WIN (Windows), UNIX (Linux) ou VDI dans le nom. Sans marque : possible. Marqué pour une autre charge : non préféré (avertissement, pas de blocage). La recommandation s'affiche sous le tableau.

@@ -1,4 +1,4 @@
-# vCenter Toolbox (Web) 1.3.3
+# vCenter Toolbox (Web) 1.4.0
 
 Browser-Oberfläche im CGI-Look für mehrere Admins mit **zentralem Server**:
 
@@ -45,3 +45,7 @@ Getestet im Demo-Modus (Fachlogik, API inkl. Schreibfunktionen, Oberfläche per 
 
 ## Struktur
 `server.py` (HTTP/API) · `core.py` (Fachlogik) · `vsphere.py` (pyvmomi) · `demo.py` · `matrix.json` · `static/` (UI) · `help/<sprache>/` (Hilfetexte)
+
+
+## Neu in 1.4.0: Platzierung und gespiegelte Cluster
+Workload (Windows/Linux/VDI/Sonstige) wählen; Cluster mit WIN/UNIX/VDI im Namen sind bevorzugt, ohne Kennung ist alles möglich. MIR im Namen = gespiegelt, N+1 je RZ (DRS-Hostgruppen `<RZ>_Hosts`), der kleinere RZ zählt.

@@ -88,6 +88,47 @@ class CoreTests(unittest.TestCase):
             s.set("v", "c", None); self.assertEqual(s.load(), {})
 
 
+class PlacementTests(unittest.TestCase):
+    def test_kind_and_placement(self):
+        self.assertEqual(core.cluster_kind("PROD-WIN-01"), "WIN")
+        self.assertEqual(core.cluster_kind("X-UNIX-1"), "UNIX")
+        self.assertEqual(core.cluster_kind("VDI-01"), "VDI")
+        self.assertIsNone(core.cluster_kind("PROD-STD-01"))
+        self.assertIsNone(core.cluster_kind("SWINGER-1"))
+        self.assertTrue(core.is_mirror("PROD-WIN-MIR-STD-02"))
+        self.assertFalse(core.is_mirror("PRIMARY-1"))
+        self.assertEqual(core.placement("A-WIN-1", "windows"), "preferred")
+        self.assertEqual(core.placement("A-WIN-1", "linux"), "avoid")
+        self.assertEqual(core.placement("A-STD-1", "linux"), "possible")
+        self.assertEqual(core.placement("A-WIN-1", "other"), "possible")
+        self.assertEqual(core.guess_workload("tpl-win2022"), "windows")
+        self.assertEqual(core.guess_workload("tpl-rhel9"), "linux")
+        self.assertEqual(core.guess_workload("tpl-xyz"), "other")
+
+    def test_deploy_warning_avoid(self):
+        req = {"names": ["a1"], "cluster": "PROD-UNIX-STD-01", "template": "t", "datastore": "d", "folder": "f",
+               "cpu": 2, "ram": 8, "wl": "windows"}
+        r = core.deploy_check(req, {"existing": [], "suggest": [{"vcenter": "vc01", "cluster": "PROD-WIN-STD-01"}]}, {})
+        w = [x for x in r["warnings"] if x["code"] == "placement_avoid"]
+        self.assertEqual(len(w), 1)
+        self.assertIn("PROD-WIN-STD-01", w[0]["args"]["suggest"])
+        self.assertFalse(r["problems"])
+
+    def test_mirror_capacity(self):
+        from demo import _build_raw, _DEMO_VCS
+        raws, _ = _build_raw("vc02.demo.local", _DEMO_VCS["vc02.demo.local"])
+        raw = next(r for r in raws if r["cluster"] == "PROD-WIN-MIR-STD-02")
+        self.assertEqual(len(raw["rz"]), 2)
+        rule = {"typ": "STD", "ratio": 5.0}
+        mir = core.calc_cap(raw, rule, False, True, 1.0)
+        plain = core.calc_cap(dict(raw, rz=[]), rule, False, True, 1.0)
+        # 3 Hosts je RZ a 32 Cores: gespiegelt (3-1)*32=64, normal (6-1)*32=160
+        self.assertLess(mir["free_cpu"], plain["free_cpu"])
+        self.assertEqual(core.hosts_fitting(raw, 100), 3)
+        raw2 = dict(raw, rz=[])
+        self.assertEqual(core.hosts_fitting(raw2, 100), 6)
+
+
 class HttpTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -136,7 +177,7 @@ class HttpTests(unittest.TestCase):
         st = {v["name"]: v["status"] for v in ses["vcenters"]}
         self.assertEqual(st["vc01.demo.local"], "connected"); self.assertEqual(st["vc03.demo.local"], "failed")
         c, cap, _ = self.call("GET", "/api/capacity?cpu=8&ram=1300&count=1", cookie=ck)
-        self.assertEqual(c, 200); self.assertEqual(len(cap["rows"]), 6)
+        self.assertEqual(c, 200); self.assertEqual(len(cap["rows"]), 10)
         fits = {r["cluster"]: r["fits"] for r in cap["rows"]}
         self.assertEqual(fits["HANA-MAX-01"], "no")   # Hosts mit 1 TB
         c, cap2, _ = self.call("GET", "/api/capacity?cpu=4&ram=16&count=1&ht=1&oc=1.5", cookie=ck)

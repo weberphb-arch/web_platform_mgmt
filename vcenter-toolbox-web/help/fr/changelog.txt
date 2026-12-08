@@ -1,5 +1,15 @@
 CHANGELOG
 =========
+1.3.3  Ticket uniquement dans la confirmation
+  - Le champ ticket de l'en-tête est supprimé ; le numéro de change n'est demandé que dans la confirmation de chaque modification (obligatoire, non prérempli)
+
+1.3.2  Champ ticket dans l'en-tête
+  - Champ « Ticket / change » toujours visible en haut (contour rouge tant qu'il est vide) ; toutes les confirmations de modification le reprennent et l'exigent
+
+1.3.1  Champ ticket dans le déploiement
+  - Champ « Ticket / numéro de change » dans l'onglet déploiement (obligatoire), prérempli dans la confirmation
+  - Protection du cache : l'interface est chargée avec le numéro de version ; une interface obsolète affiche un avertissement
+
 1.3.0  Numéro de change et ajustement hors ligne
   - Un numéro de change est obligatoire pour chaque modification (déploiement, ajustement de VM, rôles, attributions) et figure dans le journal du serveur
   - Ajustement de VM sans hot-add / avec réduction : éteindre, ajuster, démarrer (après confirmation, progression dans le journal)

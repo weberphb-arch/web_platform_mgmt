@@ -28,7 +28,7 @@ from urllib.parse import parse_qs, urlparse
 import core
 from demo import DEMO_VCENTERS, AuthError, ConnError, DemoBackend
 
-APP_VERSION = "1.3.0"
+APP_VERSION = "1.3.3"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, "static")
 HELP = os.path.join(HERE, "help")
@@ -267,7 +267,10 @@ class Handler(BaseHTTPRequestHandler):
         if ctype.startswith("text/") or ctype in ("application/javascript", "application/json"):
             ctype += "; charset=utf-8"
         with open(full, "rb") as f:
-            self._send(200, f.read(), ctype, {"Cache-Control": "no-cache"})
+            body = f.read()
+        if full.endswith("index.html"):
+            body = body.replace(b"__V__", APP_VERSION.encode())
+        self._send(200, body, ctype, {"Cache-Control": "no-store"})
 
     def _api_get(self, p: str, q: dict) -> None:
         app = self.app

@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vCenter Toolbox</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=__V__">
 </head>
 <body>
+<div id="stale" class="demo hidden"></div>
 <div id="demo" class="demo hidden"></div>
 
 <!-- Anmeldung -->
@@ -143,6 +144,12 @@
         <div class="muted" data-i="rz_readonly"></div>
       </div>
       <div id="rResult"></div>
+      <div id="rApply" class="card hidden wr">
+        <div id="rApplyInfo"></div>
+        <div id="rRunWarn" class="note bad hidden"></div>
+        <div id="rOffNote" class="note hidden"></div>
+        <div class="row"><button id="rDo" class="primary" data-i="rz_do"></button><button id="rDoOff" class="primary hidden" data-i="rz_offline_btn"></button></div>
+      </div>
     </div>
 
     <div id="p_roles" class="panel hidden">
@@ -184,6 +191,8 @@
   <div class="dlg small wide">
     <strong id="confirmTitle"></strong>
     <pre id="confirmText"></pre>
+    <label id="confirmChangeBox" class="hidden"><span data-i="rz_change_label"></span><input id="confirmChange" class="wide" maxlength="64" autocomplete="off"></label>
+    <div id="confirmChangeHint" class="muted hidden" data-i="ch_hint"></div>
     <div class="row"><button id="confirmOk" class="primary" data-i="ok_btn"></button><button id="confirmCancel" data-i="cancel_btn"></button></div>
   </div>
 </div>
@@ -230,8 +239,8 @@
 </div>
 <div id="toast" class="toast hidden"></div>
 
-<script src="i18n_write.js"></script>
-<script src="i18n.js"></script>
-<script src="app.js"></script>
+<script src="i18n_write.js?v=__V__"></script>
+<script src="i18n.js?v=__V__"></script>
+<script src="app.js?v=__V__"></script>
 </body>
 </html>

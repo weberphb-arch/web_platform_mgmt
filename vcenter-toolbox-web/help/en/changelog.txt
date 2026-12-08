@@ -1,5 +1,15 @@
 CHANGELOG
 =========
+1.3.3  Ticket only in the confirmation dialog
+  - The ticket field in the header is removed; the change number is only requested in the confirmation dialog of each change (required, not prefilled)
+
+1.3.2  Ticket field in the header
+  - Permanently visible "Ticket / change" field at the top (red outline while empty); all confirmation dialogs for changes take it over and require it
+
+1.3.1  Ticket field in deployment
+  - Own field "Ticket / change number" in the deployment tab (required), prefilled in the confirmation dialog
+  - Cache protection: the UI is loaded with the version number; an outdated UI shows a notice
+
 1.3.0  Change number and offline resize
   - A change number is required for every change (deployment, VM resize, roles, assignments) and is recorded in the server log
   - VM resize without hot-add / with reduction: shut down, resize, start (after confirmation, progress in the log)

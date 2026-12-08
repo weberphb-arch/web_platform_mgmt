@@ -1,11 +1,11 @@
-# vCenter Toolbox (Web) 1.3.0
+# vCenter Toolbox (Web) 1.3.3
 
 Browser-Oberfläche im CGI-Look für mehrere Admins mit **zentralem Server**:
 
 - Verbindungen (Status je vCenter, grün/rot)
 - Kapazität / VM-Placement (N+1, Ratios, T-Shirt-Sizes, vRAM-Prüfung, Host-RAM-Limit)
 - VM-Anpassung (Kapazitätscheck, ändert nichts)
-- **Änderungsnummer (Change) ist bei jeder Änderung Pflicht** (Deployment, VM-Anpassung, Rollen, Zuweisungen); sie wird im Bestätigungsdialog abgefragt und im Server-Log festgehalten (`change=…`).
+- **Änderungsnummer (Change) ist bei jeder Änderung Pflicht** (Deployment, VM-Anpassung, Rollen, Zuweisungen); sie wird im Bestätigungsdialog jeder Änderung abgefragt (Pflichtfeld, nicht vorbelegt) und im Server-Log festgehalten (`change=…`).
 - **VM-Anpassung durchführen:** nach dem Check lässt sich die neue vCPU/RAM-Größe direkt umsetzen. Läuft die VM, erscheint eine Warnung; Hot-Add und Verkleinern werden vorab geprüft. Geht die Änderung nicht online, bietet der Button **"VM herunterfahren, anpassen und starten"** den Weg Gast-Shutdown (VMware Tools) -> Anpassen -> Einschalten an, nach Bestätigung und mit Fortschritt im Protokoll (`--shutdown-timeout`, Standard 300 s). Eine Hardware-Änderung "beim nächsten Reboot" gibt es in vSphere nicht - dafür ein Wartungsfenster nutzen.
 - **VM-Deployment** aus Template (Prüfen -> Bestätigen -> Erstellen; Host-RAM-Regel, Datastore, DRS, Kapazität, Namensgenerator)
 - **Rollen:** Ansicht (Matrix-Vergleich mit Details), Anlegen/Angleichen, AD-Gruppe zuweisen (einzeln oder auf allen vCentern mit Vorschau), Zuweisung entfernen, AD-Gruppensuche

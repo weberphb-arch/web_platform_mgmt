@@ -193,13 +193,13 @@ class HttpTests(unittest.TestCase):
         dup = dict(req, names=["x1", "x1"])
         c, chk, _ = self.call("POST", "/api/deploy/check", dup, cookie=ck)
         self.assertIn("dup_names", [p["code"] for p in chk["problems"]])
-        c, r, _ = self.call("POST", "/api/deploy/vm", dict(req, names=["new-a01"]), cookie=ck)
+        c, r, _ = self.call("POST", "/api/deploy/vm", dict(req, names=["new-a01"], change="CHG1"), cookie=ck)
         self.assertEqual((c, r["ok"]), (200, True))
         c, chk, _ = self.call("POST", "/api/deploy/check", req, cookie=ck)
         self.assertIn("vm_exists", [p["code"] for p in chk["problems"]])
-        c, r, _ = self.call("POST", "/api/deploy/vm", dict(req, names=["new-a01"]), cookie=ck)
+        c, r, _ = self.call("POST", "/api/deploy/vm", dict(req, names=["new-a01"], change="CHG1"), cookie=ck)
         self.assertEqual(c, 409)
-        c, r, _ = self.call("POST", "/api/deploy/vm", dict(req, names=["will-fail"]), cookie=ck)
+        c, r, _ = self.call("POST", "/api/deploy/vm", dict(req, names=["will-fail"], change="CHG1"), cookie=ck)
         self.assertEqual(c, 502)
         c, vms, _ = self.call("GET", "/api/vms?q=new-a01", cookie=ck)
         self.assertEqual(len(vms["vms"]), 1)
@@ -207,7 +207,7 @@ class HttpTests(unittest.TestCase):
         c, roles, _ = self.call("GET", "/api/roles", cookie=ck)
         todo = [{"vc": r["vcenter"], "role": r["role"]} for r in roles["rows"] if r["type"] == "Matrix" and r["status"] in ("MISSING", "DIFFERENT")]
         self.assertTrue(todo)
-        c, res, _ = self.call("POST", "/api/roles/apply", {"items": todo}, cookie=ck)
+        c, res, _ = self.call("POST", "/api/roles/apply", {"items": todo, "change": "CHG1"}, cookie=ck)
         self.assertEqual(c, 200); self.assertTrue(all(x["ok"] for x in res["results"]))
         c, roles, _ = self.call("GET", "/api/roles", cookie=ck)
         self.assertEqual([r for r in roles["rows"] if r["type"] == "Matrix" and r["status"] != "OK"], [])
@@ -216,7 +216,7 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(c, 200); self.assertEqual(g["groups"][0]["principal"], "DEMO\\vc-linux")
         c, pv, _ = self.call("POST", "/api/roles/assign_all", {"role": "WindowsAdmin", "principal": "DEMO\\vc-windows", "propagate": True}, cookie=ck)
         self.assertEqual({p["action"] for p in pv["plans"]}, {"new"})
-        c, ex, _ = self.call("POST", "/api/roles/assign_all", {"role": "WindowsAdmin", "principal": "DEMO\\vc-windows", "propagate": True, "execute": True}, cookie=ck)
+        c, ex, _ = self.call("POST", "/api/roles/assign_all", {"role": "WindowsAdmin", "principal": "DEMO\\vc-windows", "propagate": True, "execute": True, "change": "CHG1"}, cookie=ck)
         self.assertTrue(all(p["ok"] for p in ex["plans"]))
         c, pv, _ = self.call("POST", "/api/roles/assign_all", {"role": "WindowsAdmin", "principal": "DEMO\\vc-windows", "propagate": True}, cookie=ck)
         self.assertEqual({p["action"] for p in pv["plans"]}, {"same"})
@@ -225,10 +225,80 @@ class HttpTests(unittest.TestCase):
         c, det, _ = self.call("GET", f"/api/roles/detail?vc={vc}&role={row['role']}", cookie=ck)
         it = [a for a in det["assign_items"] if a["principal"] == "DEMO\\vc-windows"][0]
         self.assertTrue(it["root"]); self.assertNotIn("_want", det)
-        c, r, _ = self.call("POST", "/api/roles/remove", {"vc": vc, "principal": it["principal"], "group": True, "entity_ref": it["entity_ref"]}, cookie=ck)
+        c, r, _ = self.call("POST", "/api/roles/remove", {"vc": vc, "principal": it["principal"], "group": True, "entity_ref": it["entity_ref"], "change": "CHG1"}, cookie=ck)
         self.assertEqual(c, 200)
-        c, r, _ = self.call("POST", "/api/roles/assign", {"vc": vc, "role": row["role"], "principal": "DEMO\\vc-windows", "propagate": False}, cookie=ck)
+        c, r, _ = self.call("POST", "/api/roles/assign", {"vc": vc, "role": row["role"], "principal": "DEMO\\vc-windows", "propagate": False, "change": "CHG1"}, cookie=ck)
         self.assertEqual(r["plan"]["action"], "new")
+
+    def test_resize_apply(self):
+        code, _, ck = self.login()
+        c, vms, _ = self.call("GET", "/api/vms?q=app1", cookie=ck)
+        vms["vms"] = [v for v in vms["vms"] if v["cluster"] == "PROD-PERF-01"]
+        off = next(v for v in vms["vms"] if v["power"] == "poweredOff")
+        on_hot = next(v for v in vms["vms"] if v["power"] == "poweredOn" and v["hotadd_cpu"])
+        on_cold = next(v for v in vms["vms"] if v["power"] == "poweredOn" and not v["hotadd_cpu"])
+        base = lambda v, **k: dict({"vc": v["vc"], "vm_id": v["id"], "cpu": v["cpu"], "ram": round(v["ram_gb"])}, **k)
+        # laufende VM braucht Changenummer
+        c, r, _ = self.call("POST", "/api/vm/resize", base(on_hot, cpu=on_hot["cpu"] + 1), cookie=ck)
+        self.assertEqual((c, r["error"]), (422, "change_required"))
+        c, r, _ = self.call("POST", "/api/vm/resize", base(on_hot, cpu=on_hot["cpu"] + 1, change="bad;chars"), cookie=ck)
+        self.assertEqual((c, r["error"]), (400, "change_invalid"))
+        c, r, _ = self.call("POST", "/api/vm/resize", base(on_cold, cpu=on_cold["cpu"] + 1, change="CHG0012345"), cookie=ck)
+        self.assertEqual((c, r["error"]), (409, "hotadd_cpu_off"))
+        c, r, _ = self.call("POST", "/api/vm/resize", base(on_hot, cpu=max(1, on_hot["cpu"] - 1) if on_hot["cpu"] > 1 else 1, ram=round(on_hot["ram_gb"]) - 1, change="CHG1"), cookie=ck)
+        self.assertEqual((c, r["error"]), (409, "running_decrease"))
+        c, r, _ = self.call("POST", "/api/vm/resize", base(on_hot, cpu=on_hot["cpu"] + 1, change="CHG0012345"), cookie=ck)
+        self.assertEqual((c, r["ok"]), (200, True))
+        c, g, _ = self.call("GET", "/api/vms?q=" + on_hot["name"], cookie=ck)
+        self.assertEqual(g["vms"][0]["cpu"], on_hot["cpu"] + 1)
+        # ausgeschaltete VM: ohne Changenummer erlaubt; passt nicht -> 409
+        c, r, _ = self.call("POST", "/api/vm/resize", base(off, ram=round(off["ram_gb"]) + 8, change="CHG7"), cookie=ck)
+        self.assertEqual((c, r["ok"]), (200, True))
+        c, r, _ = self.call("POST", "/api/vm/resize", base(off, ram=60000, change="CHG7"), cookie=ck)
+        self.assertEqual((c, r["error"]), (409, "not_fit"))
+
+    def test_change_required_everywhere(self):
+        code, _, ck = self.login()
+        vc = "vc01.demo.local"
+        for path, body in (("/api/deploy/vm", {"vc": vc, "names": ["x"], "cluster": "PROD-PERF-01", "template": "t", "datastore": "d", "folder": "vm", "cpu": 1, "ram": 1}),
+                           ("/api/roles/apply", {"items": []}),
+                           ("/api/roles/remove", {"vc": vc, "principal": "a", "entity_ref": "x"}),
+                           ("/api/roles/assign", {"vc": vc, "role": "r", "principal": "DEMO\\g"}),
+                           ("/api/roles/assign_all", {"role": "WindowsAdmin", "principal": "DEMO\\g", "execute": True}),
+                           ("/api/vm/resize", {"vc": vc, "vm_id": "x", "cpu": 1, "ram": 1})):
+            c, r, _ = self.call("POST", path, body, cookie=ck)
+            self.assertEqual((path, c, r.get("error")), (path, 422, "change_required"))
+        # Vorschau braucht keine Change-Nummer
+        c, r, _ = self.call("POST", "/api/roles/assign_all", {"role": "WindowsAdmin", "principal": "DEMO\\g"}, cookie=ck)
+        self.assertEqual(c, 200)
+
+    def test_resize_offline_job(self):
+        import time
+        code, _, ck = self.login()
+        c, vms, _ = self.call("GET", "/api/vms?q=app1", cookie=ck)
+        pool = [v for v in vms["vms"] if v["cluster"] == "PROD-PERF-01" and v["power"] == "poweredOn"]
+        cold = next(v for v in pool if not v["hotadd_cpu"] and v["tools"])
+        notools = next((v for v in pool if not v["tools"]), None)
+        body = lambda v, **k: dict({"vc": v["vc"], "vm_id": v["id"], "cpu": v["cpu"], "ram": round(v["ram_gb"]), "change": "CHG42"}, **k)
+        # online nicht moeglich -> 409, offline mit Job
+        c, r, _ = self.call("POST", "/api/vm/resize", body(cold, cpu=cold["cpu"] + 1), cookie=ck)
+        self.assertEqual((c, r["error"]), (409, "hotadd_cpu_off"))
+        c, r, _ = self.call("POST", "/api/vm/resize", body(cold, cpu=cold["cpu"] + 1, mode="offline"), cookie=ck)
+        self.assertEqual((c, r["ok"]), (200, True)); jid = r["job"]
+        for _ in range(100):
+            c, j, _ = self.call("GET", "/api/jobs?id=" + jid, cookie=ck)
+            if j["state"] != "running": break
+            time.sleep(0.1)
+        self.assertEqual(j["state"], "done", j)
+        self.assertEqual([s["code"] for s in j["steps"]], ["shutdown_start", "shutdown_done", "reconfig", "poweron", "done"])
+        c, g, _ = self.call("GET", "/api/vms?q=" + cold["name"], cookie=ck)
+        vm = [x for x in g["vms"] if x["vc"] == cold["vc"]][0]
+        self.assertEqual((vm["cpu"], vm["power"]), (cold["cpu"] + 1, "poweredOn"))
+        if notools:
+            c, r, _ = self.call("POST", "/api/vm/resize", body(notools, cpu=notools["cpu"] + 1, mode="offline"), cookie=ck)
+            self.assertEqual((c, r["error"]), (409, "tools_unavailable"))
+        # fremde Jobs sind nicht sichtbar
+        self.assertEqual(self.call("GET", "/api/jobs?id=nope", cookie=ck)[0], 404)
 
     def test_read_only(self):
         self.app.args.read_only = True
@@ -239,6 +309,8 @@ class HttpTests(unittest.TestCase):
             c, r, _ = self.call("POST", "/api/roles/apply", {"items": []}, cookie=ck)
             self.assertEqual(c, 403)
             c, r, _ = self.call("POST", "/api/deploy/vm", {}, cookie=ck)
+            self.assertEqual(c, 403)
+            c, r, _ = self.call("POST", "/api/vm/resize", {}, cookie=ck)
             self.assertEqual(c, 403)
         finally:
             self.app.args.read_only = False

@@ -78,3 +78,4 @@ body.ro .wr{display:none!important}
 .res-list.err li{color:var(--badf)}.res-list.warn li{color:var(--fg)}
 button.small{padding:2px 8px;font-size:12px}
 #adDlg{z-index:25}#confirmDlg{z-index:30}.toast{z-index:40}
+.gchange{flex-direction:row;align-items:center;gap:6px;font-size:13px;color:var(--fg)}.gchange input{width:150px}.gchange input.empty{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}

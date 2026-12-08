@@ -1,5 +1,15 @@
 CHANGELOG
 =========
+1.3.3  Ticket apenas na confirmação
+  - O campo de ticket no cabeçalho foi removido; o número da change só é pedido no diálogo de confirmação de cada alteração (obrigatório, sem pré-preenchimento)
+
+1.3.2  Campo de ticket no cabeçalho
+  - Campo "Ticket / change" sempre visível no topo (contorno vermelho enquanto vazio); todos os diálogos de confirmação de alterações o assumem e exigem
+
+1.3.1  Campo de ticket na implementação
+  - Campo "Ticket / número da change" no separador de implementação (obrigatório), pré-preenchido na confirmação
+  - Proteção de cache: a interface é carregada com o número de versão; uma interface desatualizada mostra um aviso
+
 1.3.0  Número da change e ajuste offline
   - O número da change é obrigatório em cada alteração (implementação, ajuste de VM, funções, atribuições) e fica no log do servidor
   - Ajuste de VM sem hot-add / com redução: desligar, ajustar, ligar (após confirmação, progresso no registo)

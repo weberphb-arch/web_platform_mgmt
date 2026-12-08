@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var JS_VERSION = "1.3.3";
   var $ = function (id) { return document.getElementById(id); };
   var D = { ov: null, opts: null, busy: false };
   var S = { lang: "de", tab: "conn", meta: null, sess: null, cap: null, vms: [], vm: null, roles: null, sort: {}, logs: [], selRow: null, selRole: null };
@@ -24,6 +25,7 @@
     $("helpBtn").title = t("help_here");
     renderTshirts();
     renderDemo();
+    renderStale();
     renderSessInfo();
     if (S.sess) { renderConn(); renderCap(); renderVms(); renderVmSel(); renderRoles(); renderRoleDetail(); dpRender(); $("roNote").textContent = t(S.sess.write ? "ro_changes_note" : "ro_readonly_mode"); }
     renderLog();
@@ -88,7 +90,7 @@
   }
   function errText(e) {
     var k = "err_" + (e.data && e.data.error || "");
-    if (window.I18N.has(k)) return t(k);
+    if (window.I18N.has(k)) return t(k, e.data);
     return t("err_generic") + ": " + ((e.data && (e.data.message || e.data.error)) || e.message);
   }
   function fail(e) { logRaw(t("lg_error", { msg: errText(e) })); }
@@ -96,6 +98,10 @@
 
   /* ---------- Ansichten ---------- */
   function show(view) { $("loginView").classList.toggle("hidden", view !== "login"); $("appView").classList.toggle("hidden", view !== "app"); }
+  function renderStale() {
+    var b = $("stale");
+    if (S.meta && S.meta.version !== JS_VERSION) { b.textContent = t("ui_stale", { js: JS_VERSION, srv: S.meta.version }); b.classList.remove("hidden"); } else b.classList.add("hidden");
+  }
   function renderDemo() {
     var d = $("demo");
     if (S.meta && S.meta.demo) { d.textContent = t("demo_banner"); d.classList.remove("hidden"); } else d.classList.add("hidden");
@@ -345,7 +351,7 @@
     var cpu = parseInt($("rCpu").value, 10), ram = parseInt($("rRam").value, 10), vm = S.vm;
     log("lg_check_vm", { vm: vm.name, cpu: cpu, ram: ram });
     api("POST", "/api/vm/check", { vc: vm.vc, vm_id: vm.id, cpu: cpu, ram: ram, ht: $("rHt").checked, off: $("rOff").checked, oc: parseFloat($("rOc").value) || 1 }).then(function (r) {
-      lastCheck = r; renderCheck();
+      lastCheck = r; lastCheck._req = { vc: vm.vc, vm_id: vm.id, cpu: cpu, ram: ram, ht: $("rHt").checked, off: $("rOff").checked, oc: parseFloat($("rOc").value) || 1 }; renderCheck();
       log("lg_check_done", { vm: vm.name, verdict: t(r.fits ? "rz_verdict_ok" : "rz_verdict_bad") });
     }, function (e) { lastCheck = null; $("rResult").innerHTML = '<div class="err">' + esc(errText(e)) + "</div>"; fail(e); });
   };
@@ -356,7 +362,7 @@
   }
   function renderCheck() {
     var r = lastCheck, box = $("rResult");
-    if (!r) { box.innerHTML = ""; return; }
+    if (!r) { box.innerHTML = ""; renderApply(); return; }
     var c = r.cluster;
     var html = '<div class="verdict ' + (r.fits ? "ok" : "bad") + '">' + esc(t(r.fits ? "rz_verdict_ok" : "rz_verdict_bad")) + "</div>" +
       "<div>" + esc(t("rz_cluster_line", { name: c.name, typ: c.typ, ratio: c.ratio, act: c.hosts_active, hosts: c.hosts })) + "</div>";
@@ -368,7 +374,81 @@
       { key: "free_before", label: "r_before", num: true }, { key: "free_after", label: "r_after", num: true },
       { key: "result", label: "r_result", fmt: function (x) { return t("res_" + x.result); }, cls: function (x) { return rc[x.result]; } }
     ], r.rows, { rowClass: function (x) { return rc[x.result]; }, redraw: renderCheck });
+    renderApply();
   }
+  function needsOffline(vm, q2) {
+    var ram0 = Math.round(vm.ram_gb);
+    return vm.power === "poweredOn" && ((q2.cpu !== vm.cpu && !vm.hotadd_cpu) || (q2.ram !== ram0 && !vm.hotadd_ram) || q2.cpu < vm.cpu || q2.ram < ram0);
+  }
+  function renderApply() {
+    var r = lastCheck, box = $("rApply");
+    if (!r || !r.fits || !r._req) { box.classList.add("hidden"); return; }
+    var vm = r.vm, q2 = r._req, running = vm.power === "poweredOn", ram0 = Math.round(vm.ram_gb);
+    $("rApplyInfo").textContent = t("rz_apply_info", { vm: vm.name, c1: vm.cpu, r1: ram0, c2: q2.cpu, r2: q2.ram });
+    var off = needsOffline(vm, q2), w = [];
+    if (running) {
+      if (!off) w.push(t("rz_running_warn"));
+      if (q2.cpu !== vm.cpu && !vm.hotadd_cpu) w.push(t("rz_hotadd_cpu_off"));
+      if (q2.ram !== ram0 && !vm.hotadd_ram) w.push(t("rz_hotadd_ram_off"));
+      if (q2.cpu < vm.cpu || q2.ram < ram0) w.push(t("rz_decrease"));
+    }
+    var rw = $("rRunWarn"); rw.textContent = w.join("\n"); rw.style.whiteSpace = "pre-line"; rw.classList.toggle("hidden", !w.length);
+    var on = $("rOffNote");
+    on.textContent = off ? t("rz_offline_note") + (vm.tools ? "" : "\n\n" + t("rz_offline_notools")) : "";
+    on.style.whiteSpace = "pre-line"; on.classList.toggle("hidden", !off);
+    var same = q2.cpu === vm.cpu && q2.ram === ram0;
+    $("rDo").classList.toggle("hidden", off);
+    $("rDo").disabled = same || S.jobBusy;
+    $("rDoOff").classList.toggle("hidden", !off);
+    $("rDoOff").disabled = !vm.tools || S.jobBusy;
+    var wasHidden = box.classList.contains("hidden");
+    box.classList.remove("hidden");
+    if (wasHidden) box.scrollIntoView({ block: "nearest" });
+  }
+  function resizeDone(vm, q2) {
+    S.cap = null;
+    S.vms.forEach(function (x) { if (x.id === vm.id && x.vc === vm.vc) { x.cpu = q2.cpu; x.ram_gb = q2.ram; x.power = "poweredOn" === vm.power ? "poweredOn" : x.power; } });
+    if (S.vm && S.vm.id === vm.id) { S.vm.cpu = q2.cpu; S.vm.ram_gb = q2.ram; }
+    lastCheck = null; $("rResult").innerHTML = ""; renderVms(); renderVmSel();
+  }
+  $("rDo").onclick = function () {
+    var r = lastCheck; if (!r || !r.fits) return;
+    var vm = r.vm, q2 = r._req, running = vm.power === "poweredOn", ram0 = Math.round(vm.ram_gb);
+    var txt = t("rz_confirm_text", { vm: vm.name, vc: vm.vc, cluster: vm.cluster, state: t("po_" + vm.power), c1: vm.cpu, r1: ram0, c2: q2.cpu, r2: q2.ram, change: "" });
+    if (running) txt += t("rz_confirm_running");
+    confirmChange(t("rz_confirm_title"), txt).then(function (change) {
+      if (!change) return;
+      $("rDo").disabled = true;
+      log("lg_resize", { vm: vm.name, c2: q2.cpu, r2: q2.ram });
+      api("POST", "/api/vm/resize", Object.assign({ change: change }, q2)).then(function () {
+        var m = t("rz_done", { vm: vm.name, c2: q2.cpu, r2: q2.ram, change: t("rz_done_change", { change: change }) });
+        logRaw(m); toast(m); resizeDone(vm, q2);
+      }, function (e) { fail(e); if (e.data && e.data.message) logRaw(e.data.message); renderApply(); });
+    });
+  };
+  $("rDoOff").onclick = function () {
+    var r = lastCheck; if (!r || !r.fits) return;
+    var vm = r.vm, q2 = r._req, ram0 = Math.round(vm.ram_gb);
+    var txt = t("rz_offline_confirm", { vm: vm.name, vc: vm.vc, cluster: vm.cluster, c1: vm.cpu, r1: ram0, c2: q2.cpu, r2: q2.ram });
+    confirmChange(t("rz_offline_btn"), txt).then(function (change) {
+      if (!change) return;
+      S.jobBusy = true; renderApply();
+      log("lg_resize", { vm: vm.name, c2: q2.cpu, r2: q2.ram });
+      api("POST", "/api/vm/resize", Object.assign({ change: change, mode: "offline" }, q2)).then(function (res) {
+        var seen = 0;
+        var tick = function () {
+          api("GET", "/api/jobs?id=" + encodeURIComponent(res.job)).then(function (j) {
+            for (; seen < j.steps.length; seen++) { var st = j.steps[seen]; logRaw(t("rzj_" + st.code, st.args)); }
+            if (j.state === "running") { setTimeout(tick, 2000); return; }
+            S.jobBusy = false;
+            if (j.state === "done") { var m = t("rz_done", { vm: vm.name, c2: q2.cpu, r2: q2.ram, change: t("rz_done_change", { change: change }) }); logRaw(m); toast(m); resizeDone(vm, q2); }
+            else { logRaw(t("lg_error", { msg: j.error })); renderApply(); }
+          }, function (e) { S.jobBusy = false; fail(e); renderApply(); });
+        };
+        tick();
+      }, function (e) { S.jobBusy = false; fail(e); renderApply(); });
+    });
+  };
   var _oldRenderVmSel = renderVmSel;
   renderVmSel = function () { _oldRenderVmSel(); renderCheck(); };
 
@@ -430,17 +510,30 @@
 
 
   /* ---------- Dialoge ---------- */
-  function confirmBox(title, text, noCancel) {
+  var CHANGE_OK = /^[A-Za-z0-9._\-\/# ]{1,64}$/;
+  // withChange: Dialog mit Pflichtfeld Aenderungsnummer; Rueckgabe dann die Nummer (String) oder null
+  function confirmBox(title, text, noCancel, withChange) {
     return new Promise(function (resolve) {
       $("confirmTitle").textContent = title; $("confirmText").textContent = text;
       $("confirmCancel").classList.toggle("hidden", !!noCancel);
+      var ci = $("confirmChange"), okBtn = $("confirmOk");
+      $("confirmChangeBox").classList.toggle("hidden", !withChange);
+      $("confirmChangeHint").classList.toggle("hidden", !withChange);
+      var valid = function () { okBtn.disabled = !!withChange && !CHANGE_OK.test(ci.value.trim()); };
+      if (withChange) ci.value = "";
+      ci.oninput = valid; valid();
+      ci.onkeydown = function (ev) { if (ev.key === "Enter" && !okBtn.disabled) { ev.preventDefault(); okBtn.click(); } };
       var dlg = $("confirmDlg"); dlg.classList.remove("hidden");
-      var done = function (v) { dlg.classList.add("hidden"); $("confirmOk").onclick = $("confirmCancel").onclick = null; resolve(v); };
-      $("confirmOk").onclick = function () { done(true); };
+      var done = function (v) {
+        dlg.classList.add("hidden"); okBtn.onclick = $("confirmCancel").onclick = ci.oninput = ci.onkeydown = null;
+        if (withChange) { resolve(v ? ci.value.trim() : null); } else resolve(v);
+      };
+      okBtn.onclick = function () { done(true); };
       $("confirmCancel").onclick = function () { done(false); };
-      $("confirmOk").focus();
+      (withChange ? ci : okBtn).focus();
     });
   }
+  function confirmChange(title, text) { return confirmBox(title, text, false, true); }
   function openAd(vc, current) {
     return new Promise(function (resolve) {
       var dlg = $("adDlg"), sel = $("adDomain");
@@ -569,14 +662,14 @@
       var rq = c.rq;
       var txt = t("dp_confirm_text", { n: rq.names.length, tpl: rq.template, names: rq.names.join(", "), cpu: rq.cpu, ram: rq.ram, vc: rq.vc, cluster: rq.cluster, ds: rq.datastore, folder: $("dFolder").selectedOptions[0].text, net: rq.network || "-", power: t(rq.power ? "yes" : "no") });
       if (c.r.warnings.length) txt += "\n\n" + t("dp_warn_list") + "\n- " + c.r.warnings.map(dpWarnText).join("\n- ");
-      return confirmBox(t("dp_confirm_title"), txt).then(function (yes) {
-        if (!yes) { logRaw(t("dp_cancelled")); return null; }
+      return confirmChange(t("dp_confirm_title"), txt).then(function (change) {
+        if (!change) { logRaw(t("dp_cancelled")); return null; }
         var ok = 0, failed = 0, chain = Promise.resolve();
         rq.names.forEach(function (name, i) {
           chain = chain.then(function () {
             log("lg_step", { n: i + 1, t: rq.names.length, text: t("dp_progress", { i: i + 1, t: rq.names.length, name: name }) });
             logRaw(t("dp_vm_start", { name: name }));
-            return api("POST", "/api/deploy/vm", Object.assign({}, rq, { names: [name] })).then(function () { ok++; logRaw(t("dp_vm_ok", { name: name })); },
+            return api("POST", "/api/deploy/vm", Object.assign({}, rq, { names: [name], change: change })).then(function () { ok++; logRaw(t("dp_vm_ok", { name: name })); },
               function (e) { failed++; logRaw(t("dp_vm_fail", { name: name, msg: (e.data && e.data.message) || errText(e) })); });
           });
         });
@@ -616,9 +709,9 @@
     if (!todo.length) { toast(t("ro_apply_none")); return; }
     var nNew = todo.filter(function (r) { return r.status === "MISSING"; }).length, nUpd = todo.length - nNew;
     var nRem = todo.reduce(function (a, r) { return a + (r.status === "DIFFERENT" ? (r.extra || 0) : 0); }, 0);
-    confirmBox(t("ro_apply_title"), t("ro_apply_confirm", { "new": nNew, upd: nUpd, rem: nRem })).then(function (yes) {
-      if (!yes) return;
-      api("POST", "/api/roles/apply", { items: todo.map(function (r) { return { vc: r.vcenter, role: r.role }; }) }).then(function (res) {
+    confirmChange(t("ro_apply_title"), t("ro_apply_confirm", { "new": nNew, upd: nUpd, rem: nRem })).then(function (change) {
+      if (!change) return;
+      api("POST", "/api/roles/apply", { change: change, items: todo.map(function (r) { return { vc: r.vcenter, role: r.role }; }) }).then(function (res) {
         var ok = 0, bad = 0;
         res.results.forEach(function (x) {
           if (x.ok) { ok++; log("ro_apply_one", { vc: x.vc, role: x.role, action: t(x.action === "create" ? "ro_act_create" : "ro_act_update") }); }
@@ -631,9 +724,9 @@
   }
   function removeAssignment(it, text) {
     var r = S.selRole; if (!it || !r) return;
-    confirmBox(t("ro_remove_title"), t("ro_remove_confirm", { text: text || it.principal })).then(function (yes) {
-      if (!yes) return;
-      api("POST", "/api/roles/remove", { vc: r.vcenter, principal: it.principal, group: it.group, entity_ref: it.entity_ref }).then(function () {
+    confirmChange(t("ro_remove_title"), t("ro_remove_confirm", { text: text || it.principal })).then(function (change) {
+      if (!change) return;
+      api("POST", "/api/roles/remove", { change: change, vc: r.vcenter, principal: it.principal, group: it.group, entity_ref: it.entity_ref }).then(function () {
         log("ro_removed_log", { g: it.principal, role: r.role, vc: r.vcenter });
         loadRoles(true);
         var keep = r; setTimeout(function () { S.selRole = keep; loadRoleDetail(keep); }, 400);
@@ -653,9 +746,9 @@
         var txt = t("ro_assign_confirm", { g: grp, role: r.role, vc: r.vcenter, prop: t(prop ? "ro_prop_yes" : "ro_prop_no") });
         if (pv.plan.action === "same") { toast(t("ro_unchanged_log", { g: grp, role: r.role, vc: r.vcenter })); return; }
         if (pv.plan.action === "replace") txt += "\n\n" + t("ro_replace_warn", { g: grp, old: pv.plan.old_role });
-        return confirmBox(t("ro_assign_title"), txt).then(function (yes) {
-          if (!yes) return;
-          return api("POST", "/api/roles/assign", { vc: r.vcenter, role: r.role, principal: grp, propagate: prop }).then(function () {
+        return confirmChange(t("ro_assign_title"), txt).then(function (change) {
+          if (!change) return;
+          return api("POST", "/api/roles/assign", { change: change, vc: r.vcenter, role: r.role, principal: grp, propagate: prop }).then(function () {
             log("ro_assigned_log", { g: grp, role: r.role, vc: r.vcenter }); loadRoles(true);
             setTimeout(function () { loadRoleDetail(r); }, 400);
           });
@@ -688,9 +781,9 @@
       var n = pv.plans.filter(function (p) { return p.action === "new" || p.action === "replace"; }).length;
       var pr = t(prop ? "ro_prop_yes" : "ro_prop_no");
       if (!n) return confirmBox(t("ro_all_title"), t("ro_all_nothing", { lines: lines }), true);
-      return confirmBox(t("ro_all_title"), t("ro_all_confirm", { g: grp, prop: pr, lines: lines, n: n })).then(function (yes) {
-        if (!yes) return;
-        return api("POST", "/api/roles/assign_all", Object.assign({ execute: true }, body)).then(function (ex) {
+      return confirmChange(t("ro_all_title"), t("ro_all_confirm", { g: grp, prop: pr, lines: lines, n: n })).then(function (change) {
+        if (!change) return;
+        return api("POST", "/api/roles/assign_all", Object.assign({ execute: true, change: change }, body)).then(function (ex) {
           var ok = ex.plans.filter(function (p) { return p.ok; }).length, bad = ex.plans.filter(function (p) { return p.ok === false; });
           bad.forEach(function (p) { logRaw(t("lg_error", { msg: p.vc + ": " + p.message })); });
           log("ro_all_done", { g: grp, n: ok, fail: bad.length });
@@ -732,7 +825,7 @@
     if (i.complete && i.naturalWidth === 0) i.remove(); else i.addEventListener("error", function () { i.remove(); });
   });
   applyStatic();
-  api("GET", "/api/meta").then(function (m) { S.meta = m; renderDemo(); renderSessInfo(); }, function () { /* ignore */ });
+  api("GET", "/api/meta").then(function (m) { S.meta = m; renderDemo(); renderSessInfo(); renderStale(); }, function () { /* ignore */ });
   api("GET", "/api/session").then(function (s) { S.sess = s; document.body.classList.toggle("ro", !s.write); show("app"); $("who").textContent = s.user; applyStatic(); switchTab("conn"); },
     function () { toLogin(); });
 })();

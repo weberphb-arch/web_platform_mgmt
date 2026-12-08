@@ -688,5 +688,239 @@ window.I18N_X = {
 "VM deployment",
 "Déploiement de VM",
 "Implementação de VMs"
+],
+"rz_do": [
+"Anpassung durchführen",
+"Apply resize",
+"Appliquer l'ajustement",
+"Aplicar ajuste"
+],
+"rz_running_warn": [
+"ACHTUNG: Die VM läuft. Die Änderung erfolgt im laufenden Betrieb (CPU/RAM Hot-Add).",
+"WARNING: The VM is running. The change is made while it is powered on (CPU/RAM hot-add).",
+"ATTENTION : la VM est en cours d'exécution. La modification est faite à chaud (hot-add CPU/RAM).",
+"ATENÇÃO: a VM está ligada. A alteração é feita com a VM em execução (hot-add de CPU/RAM)."
+],
+"rz_hotadd_cpu_off": [
+"Für CPU ist Hot-Add bei dieser VM nicht aktiviert - die Änderung ist im laufenden Betrieb nicht möglich (VM zuerst ausschalten).",
+"CPU hot-add is not enabled for this VM - the change is not possible while running (power the VM off first).",
+"Le hot-add CPU n'est pas activé pour cette VM - modification impossible à chaud (éteindre d'abord la VM).",
+"O hot-add de CPU não está ativo nesta VM - a alteração não é possível com a VM ligada (desligue-a primeiro)."
+],
+"rz_hotadd_ram_off": [
+"Für RAM ist Hot-Add bei dieser VM nicht aktiviert - die Änderung ist im laufenden Betrieb nicht möglich (VM zuerst ausschalten).",
+"RAM hot-add is not enabled for this VM - the change is not possible while running (power the VM off first).",
+"Le hot-add RAM n'est pas activé pour cette VM - modification impossible à chaud (éteindre d'abord la VM).",
+"O hot-add de RAM não está ativo nesta VM - a alteração não é possível com a VM ligada (desligue-a primeiro)."
+],
+"rz_decrease": [
+"Verkleinern ist bei laufender VM nicht möglich (VM zuerst ausschalten).",
+"Reducing CPU/RAM is not possible while the VM is running (power it off first).",
+"Réduire CPU/RAM est impossible pendant que la VM tourne (l'éteindre d'abord).",
+"Reduzir CPU/RAM não é possível com a VM ligada (desligue-a primeiro)."
+],
+"rz_change_label": [
+"Änderungsnummer (Change)",
+"Change number",
+"Numéro de change",
+"Número da change"
+],
+"rz_apply_info": [
+"{vm}: {c1} vCPU / {r1} GB  ->  {c2} vCPU / {r2} GB",
+"{vm}: {c1} vCPU / {r1} GB  ->  {c2} vCPU / {r2} GB",
+"{vm} : {c1} vCPU / {r1} Go  ->  {c2} vCPU / {r2} Go",
+"{vm}: {c1} vCPU / {r1} GB  ->  {c2} vCPU / {r2} GB"
+],
+"rz_confirm_title": [
+"VM anpassen",
+"Resize VM",
+"Ajuster la VM",
+"Ajustar VM"
+],
+"rz_confirm_text": [
+"VM {vm} auf {vc} anpassen?\n\nCluster:  {cluster}\nZustand:  {state}\nAlt:      {c1} vCPU / {r1} GB\nNeu:      {c2} vCPU / {r2} GB{change}",
+"Resize VM {vm} on {vc}?\n\nCluster:  {cluster}\nState:    {state}\nOld:      {c1} vCPU / {r1} GB\nNew:      {c2} vCPU / {r2} GB{change}",
+"Ajuster la VM {vm} sur {vc} ?\n\nCluster : {cluster}\nÉtat :    {state}\nAncien :  {c1} vCPU / {r1} Go\nNouveau : {c2} vCPU / {r2} Go{change}",
+"Ajustar a VM {vm} em {vc}?\n\nCluster:  {cluster}\nEstado:   {state}\nAntes:    {c1} vCPU / {r1} GB\nDepois:   {c2} vCPU / {r2} GB{change}"
+],
+"rz_confirm_change": [
+"\nChange:   {change}",
+"\nChange:   {change}",
+"\nChange :  {change}",
+"\nChange:   {change}"
+],
+"rz_confirm_running": [
+"\n\nACHTUNG: Die VM läuft - Änderung im laufenden Betrieb!",
+"\n\nWARNING: the VM is running - change while powered on!",
+"\n\nATTENTION : la VM tourne - modification à chaud !",
+"\n\nATENÇÃO: a VM está ligada - alteração com a VM em execução!"
+],
+"rz_done": [
+"VM {vm} angepasst: {c2} vCPU / {r2} GB.{change}",
+"VM {vm} resized: {c2} vCPU / {r2} GB.{change}",
+"VM {vm} ajustée : {c2} vCPU / {r2} Go.{change}",
+"VM {vm} ajustada: {c2} vCPU / {r2} GB.{change}"
+],
+"rz_done_change": [
+" (Change {change})",
+" (change {change})",
+" (change {change})",
+" (change {change})"
+],
+"lg_resize": [
+"Passe VM {vm} an: {c2} vCPU / {r2} GB ...",
+"Resizing VM {vm}: {c2} vCPU / {r2} GB ...",
+"Ajustement de la VM {vm} : {c2} vCPU / {r2} Go ...",
+"A ajustar a VM {vm}: {c2} vCPU / {r2} GB ..."
+],
+"err_not_fit": [
+"Die Anpassung passt nicht in den Cluster (N+1) - bitte neu prüfen.",
+"The resize does not fit into the cluster (N+1) - please check again.",
+"L'ajustement ne tient pas dans le cluster (N+1) - veuillez vérifier à nouveau.",
+"O ajuste não cabe no cluster (N+1) - verifique novamente."
+],
+"err_change_required": [
+"Die Änderungsnummer (Change) ist Pflicht.",
+"The change number is required.",
+"Le numéro de change est obligatoire.",
+"O número da change é obrigatório."
+],
+"err_change_invalid": [
+"Ungültige Änderungsnummer (erlaubt: Buchstaben, Ziffern, . _ - / # und Leerzeichen, max. 64 Zeichen).",
+"Invalid change number (allowed: letters, digits, . _ - / # and spaces, max. 64 characters).",
+"Numéro de change invalide (autorisés : lettres, chiffres, . _ - / # et espaces, 64 caractères max.).",
+"Número da change inválido (permitido: letras, dígitos, . _ - / # e espaços, máx. 64 caracteres)."
+],
+"err_hotadd_cpu_off": [
+"Für CPU ist Hot-Add nicht aktiviert - bei laufender VM nicht möglich.",
+"CPU hot-add is not enabled - not possible while the VM is running.",
+"Hot-add CPU non activé - impossible pendant que la VM tourne.",
+"Hot-add de CPU não ativo - não é possível com a VM ligada."
+],
+"err_hotadd_ram_off": [
+"Für RAM ist Hot-Add nicht aktiviert - bei laufender VM nicht möglich.",
+"RAM hot-add is not enabled - not possible while the VM is running.",
+"Hot-add RAM non activé - impossible pendant que la VM tourne.",
+"Hot-add de RAM não ativo - não é possível com a VM ligada."
+],
+"err_running_decrease": [
+"Verkleinern ist bei laufender VM nicht möglich.",
+"Reducing CPU/RAM is not possible while the VM is running.",
+"Réduire CPU/RAM est impossible pendant que la VM tourne.",
+"Reduzir CPU/RAM não é possível com a VM ligada."
+],
+"err_no_such_vm": [
+"Die VM wurde nicht gefunden.",
+"The VM was not found.",
+"La VM est introuvable.",
+"A VM não foi encontrada."
+],
+"err_resize_failed": [
+"Anpassung fehlgeschlagen",
+"Resize failed",
+"Échec de l'ajustement",
+"Falha no ajuste"
+],
+"ch_hint": [
+"Die Änderungsnummer ist bei jeder Änderung Pflicht und wird im Server-Log festgehalten.",
+"The change number is required for every change and is recorded in the server log.",
+"Le numéro de change est obligatoire pour chaque modification et consigné dans le journal du serveur.",
+"O número da change é obrigatório em cada alteração e fica registado no log do servidor."
+],
+"rz_offline_btn": [
+"VM herunterfahren, anpassen und starten",
+"Shut down, resize and start VM",
+"Éteindre, ajuster et démarrer la VM",
+"Desligar, ajustar e ligar a VM"
+],
+"rz_offline_note": [
+"Diese Änderung ist bei laufender VM nicht möglich. Möglichkeiten: jetzt durchführen (VM wird per Gast-Shutdown heruntergefahren, angepasst und wieder gestartet - Ausfallzeit!) oder in ein Wartungsfenster legen und die VM dort ausschalten. Ein Neustart im Gast reicht nicht: für die Hardware-Änderung muss die VM ausgeschaltet sein.",
+"This change is not possible while the VM is running. Options: do it now (the VM is shut down via guest shutdown, resized and started again - downtime!) or schedule it for a maintenance window and power the VM off there. A reboot inside the guest is not enough: the VM must be powered off for the hardware change.",
+"Cette modification est impossible pendant que la VM tourne. Options : l'effectuer maintenant (la VM est arrêtée par l'arrêt de l'invité, ajustée puis redémarrée - indisponibilité !) ou la planifier dans une fenêtre de maintenance et y éteindre la VM. Un redémarrage dans l'invité ne suffit pas : la VM doit être éteinte pour la modification matérielle.",
+"Esta alteração não é possível com a VM ligada. Opções: fazê-la agora (a VM é desligada por encerramento do convidado, ajustada e ligada de novo - indisponibilidade!) ou agendá-la para uma janela de manutenção e desligar a VM nessa altura. Reiniciar dentro do convidado não chega: a VM tem de estar desligada para a alteração de hardware."
+],
+"rz_offline_notools": [
+"Die VMware Tools laufen nicht - ein sauberes Herunterfahren aus dem Tool ist nicht möglich. Bitte die VM selbst ausschalten.",
+"VMware Tools are not running - a clean shutdown from the tool is not possible. Please power the VM off yourself.",
+"VMware Tools n'est pas en cours d'exécution - un arrêt propre depuis l'outil est impossible. Veuillez éteindre la VM vous-même.",
+"As VMware Tools não estão em execução - um encerramento limpo a partir da ferramenta não é possível. Desligue a VM por si."
+],
+"rz_offline_confirm": [
+"VM {vm} auf {vc} herunterfahren, anpassen und wieder starten?\n\nCluster:  {cluster}\nAlt:      {c1} vCPU / {r1} GB\nNeu:      {c2} vCPU / {r2} GB\n\nACHTUNG: Die VM ist während der Anpassung NICHT erreichbar. Sie wird per Gast-Shutdown (VMware Tools) heruntergefahren und danach wieder eingeschaltet.",
+"Shut down VM {vm} on {vc}, resize it and start it again?\n\nCluster:  {cluster}\nOld:      {c1} vCPU / {r1} GB\nNew:      {c2} vCPU / {r2} GB\n\nWARNING: The VM is NOT available during the resize. It is shut down via guest shutdown (VMware Tools) and powered on afterwards.",
+"Éteindre la VM {vm} sur {vc}, l'ajuster et la redémarrer ?\n\nCluster : {cluster}\nAncien :  {c1} vCPU / {r1} Go\nNouveau : {c2} vCPU / {r2} Go\n\nATTENTION : la VM est INDISPONIBLE pendant l'ajustement. Elle est arrêtée par l'arrêt de l'invité (VMware Tools) puis rallumée.",
+"Desligar a VM {vm} em {vc}, ajustá-la e ligá-la de novo?\n\nCluster:  {cluster}\nAntes:    {c1} vCPU / {r1} GB\nDepois:   {c2} vCPU / {r2} GB\n\nATENÇÃO: a VM fica INDISPONÍVEL durante o ajuste. É desligada por encerramento do convidado (VMware Tools) e ligada depois."
+],
+"rzj_shutdown_start": [
+"Gast-Shutdown wird ausgelöst ...",
+"Guest shutdown started ...",
+"Arrêt de l'invité lancé ...",
+"Encerramento do convidado iniciado ..."
+],
+"rzj_shutdown_wait": [
+"Warte auf das Herunterfahren ({sec} s) ...",
+"Waiting for shutdown ({sec} s) ...",
+"Attente de l'arrêt ({sec} s) ...",
+"A aguardar o encerramento ({sec} s) ..."
+],
+"rzj_shutdown_done": [
+"VM ist ausgeschaltet.",
+"VM is powered off.",
+"La VM est éteinte.",
+"A VM está desligada."
+],
+"rzj_reconfig": [
+"Hardware wird angepasst: {cpu} vCPU / {ram} GB ...",
+"Reconfiguring hardware: {cpu} vCPU / {ram} GB ...",
+"Reconfiguration du matériel : {cpu} vCPU / {ram} Go ...",
+"A reconfigurar o hardware: {cpu} vCPU / {ram} GB ..."
+],
+"rzj_restore_poweron": [
+"Anpassung fehlgeschlagen - VM wird wieder eingeschaltet ...",
+"Resize failed - powering the VM on again ...",
+"Échec de l'ajustement - rallumage de la VM ...",
+"Ajuste falhou - a ligar a VM novamente ..."
+],
+"rzj_poweron": [
+"VM wird eingeschaltet ...",
+"Powering on the VM ...",
+"Démarrage de la VM ...",
+"A ligar a VM ..."
+],
+"rzj_done": [
+"Fertig: VM wurde angepasst und läuft wieder.",
+"Done: the VM was resized and is running again.",
+"Terminé : la VM a été ajustée et tourne à nouveau.",
+"Concluído: a VM foi ajustada e está novamente em execução."
+],
+"err_tools_unavailable": [
+"Die VMware Tools laufen nicht - Herunterfahren aus dem Tool nicht möglich.",
+"VMware Tools are not running - shutdown from the tool is not possible.",
+"VMware Tools n'est pas en cours d'exécution - arrêt depuis l'outil impossible.",
+"As VMware Tools não estão em execução - encerramento a partir da ferramenta não é possível."
+],
+"err_no_such_job": [
+"Der Auftrag wurde nicht gefunden.",
+"The job was not found.",
+"La tâche est introuvable.",
+"A tarefa não foi encontrada."
+],
+"dp_change": [
+"Ticket / Änderungsnummer (Change)",
+"Ticket / change number",
+"Ticket / numéro de change",
+"Ticket / número da change"
+],
+"ui_stale": [
+"Die Seite ist veraltet (Oberfläche {js}, Server {srv}). Bitte mit Strg+F5 neu laden bzw. alle Dateien des Pakets aktualisieren.",
+"The page is outdated (UI {js}, server {srv}). Please reload with Ctrl+F5 or update all files of the package.",
+"La page est obsolète (interface {js}, serveur {srv}). Rechargez avec Ctrl+F5 ou mettez à jour tous les fichiers du paquet.",
+"A página está desatualizada (interface {js}, servidor {srv}). Recarregue com Ctrl+F5 ou atualize todos os ficheiros do pacote."
+],
+"ch_short": [
+"Ticket / Change",
+"Ticket / change",
+"Ticket / change",
+"Ticket / change"
 ]
 };

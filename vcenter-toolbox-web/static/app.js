@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var JS_VERSION = "1.4.0";
+  var JS_VERSION = "1.4.1";
   var $ = function (id) { return document.getElementById(id); };
   var D = { ov: null, opts: null, busy: false };
   var S = { lang: "de", tab: "conn", meta: null, sess: null, cap: null, vms: [], vm: null, roles: null, sort: {}, logs: [], selRow: null, selRole: null };
@@ -322,12 +322,13 @@
   $("cSetRatio").onclick = function () {
     if (!S.selRow) return;
     $("ratioPrompt").textContent = t("cap_ratio_prompt", { cluster: S.selRow.cluster, vc: S.selRow.vcenter });
-    $("ratioVal").value = String(S.selRow.ratio).replace("1:", ""); $("ratioDlg").classList.remove("hidden"); $("ratioVal").focus();
+    $("ratioVal").value = String(Math.max(1, Math.round(parseFloat(String(S.selRow.ratio).replace("1:", ""))) || 1)); $("ratioDlg").classList.remove("hidden"); $("ratioVal").focus();
   };
   $("ratioCancel").onclick = function () { $("ratioDlg").classList.add("hidden"); };
   $("ratioForm").onsubmit = function (ev) {
     ev.preventDefault();
-    var v = parseFloat($("ratioVal").value), r = S.selRow;
+    var v = parseInt($("ratioVal").value, 10), r = S.selRow;
+    if (!(v >= 1 && v <= 50) || String(v) !== $("ratioVal").value.trim()) { fail({ data: { error: "bad_ratio" } }); return; }
     $("ratioDlg").classList.add("hidden");
     api("POST", "/api/ratio", { vc: r.vcenter, cluster: r.cluster, ratio: v }).then(function () { log("lg_ratio_set", { cluster: r.cluster, n: v }); loadCap(false); }, fail);
   };

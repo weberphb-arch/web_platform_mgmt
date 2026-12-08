@@ -1,5 +1,7 @@
 CHANGELOG
 =========
+1.4.1  Deteção do rácio sem distinção de maiúsculas; rácio manual só em números inteiros
+
 1.4.0  Colocação preferida e clusters espelhados
   - Escolha da carga (Windows / Linux / VDI / Outro) em Capacidade e Implantação; pré-preenchida pelo nome do template
   - Clusters com WIN, UNIX ou VDI no nome são preferidos para a carga correspondente; sem marca aceitam tudo; os restantes são 'não preferidos' (aviso com recomendação, implantação possível)

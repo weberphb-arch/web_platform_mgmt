@@ -1,5 +1,7 @@
 CHANGELOG
 =========
+1.4.1  Détection du ratio insensible à la casse ; ratio manuel en nombres entiers uniquement
+
 1.4.0  Placement préféré et clusters miroir
   - Choix de la charge (Windows / Linux / VDI / Autre) dans Capacité et Déploiement ; préremplie d'après le nom du template
   - Les clusters avec WIN, UNIX ou VDI dans le nom sont préférés pour la charge correspondante ; sans marque ils acceptent tout ; les autres sont 'non préférés' (avertissement avec recommandation, déploiement possible)

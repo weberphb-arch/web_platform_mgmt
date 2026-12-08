@@ -33,7 +33,7 @@
       "Veuillez saisir au moins 2 caractères.", "Introduza pelo menos 2 caracteres."],
     err_no_cluster: ["Die VM liegt in keinem Cluster - kein Kapazitätscheck möglich.", "The VM is not in a cluster - no capacity check possible.",
       "La VM n'est dans aucun cluster - vérification de capacité impossible.", "A VM não está em nenhum cluster - verificação de capacidade impossível."],
-    err_bad_ratio: ["Ungültige Ratio (0,1 bis 50).", "Invalid ratio (0.1 to 50).", "Ratio invalide (0,1 à 50).", "Rácio inválido (0,1 a 50)."],
+    err_bad_ratio: ["Ungültige Ratio (ganze Zahl 1 bis 50).", "Invalid ratio (whole number 1 to 50).", "Ratio invalide (nombre entier de 1 à 50).", "Rácio inválido (número inteiro de 1 a 50)."],
     err_generic: ["Fehler", "Error", "Erreur", "Erro"],
 
     tab_conn: ["Verbindungen", "Connections", "Connexions", "Ligações"],

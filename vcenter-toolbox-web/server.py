@@ -28,7 +28,7 @@ from urllib.parse import parse_qs, urlparse
 import core
 from demo import DEMO_VCENTERS, AuthError, ConnError, DemoBackend
 
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.4.1"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, "static")
 HELP = os.path.join(HERE, "help")
@@ -426,9 +426,13 @@ class Handler(BaseHTTPRequestHandler):
             vc, cl = str(d["vc"]), str(d["cluster"])
             ratio = d.get("ratio")
             if ratio is not None:
-                ratio = float(ratio)
-                if not (0.1 <= ratio <= 50):
+                try:
+                    f = float(ratio)
+                except (TypeError, ValueError):
                     return self._err(400, "bad_ratio")
+                if f != int(f) or not (1 <= f <= 50):
+                    return self._err(400, "bad_ratio")
+                ratio = int(f)
             app.ratios.set(vc, cl, ratio)
             log.info("Ratio user=%s %s|%s -> %s", s.user, vc, cl, ratio)
             return self._json({"ok": True})

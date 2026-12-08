@@ -1,5 +1,7 @@
 CHANGELOG
 =========
+1.4.1  Ratio detection case-insensitive; manual ratio whole numbers only
+
 1.4.0  Preferred placement and mirrored clusters
   - Workload selection (Windows / Linux / VDI / Other) in Capacity and Deployment; prefilled from the template name
   - Clusters with WIN, UNIX or VDI in the name are preferred for the matching workload; clusters without such a tag accept anything; other clusters are 'not preferred' (warning with recommendation, deployment still possible)

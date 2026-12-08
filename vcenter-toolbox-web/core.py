@@ -61,11 +61,11 @@ def cap_rule(vc: str, name: str, overrides: dict[str, float]) -> dict[str, Any]:
     k = f"{vc}|{name}"
     if k in overrides:
         return {"typ": "MANUELL", "ratio": float(overrides[k])}
-    if re.search(r"HANA|MAX", name):
+    if re.search(r"HANA|MAX", name, re.I):
         return {"typ": "HANA/MAX", "ratio": 1.0}
-    if re.search(r"PERF", name):
+    if re.search(r"PERF", name, re.I):
         return {"typ": "PERF", "ratio": 2.0}
-    if re.search(r"STD", name):
+    if re.search(r"STD", name, re.I):
         return {"typ": "STD", "ratio": 5.0}
     return {"typ": "UNBEKANNT", "ratio": 1.0}
 

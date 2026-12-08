@@ -1,5 +1,7 @@
 CHANGELOG
 =========
+1.4.1  Ratio-Erkennung ohne Groß-/Kleinschreibung; manuelle Ratio nur ganzzahlig
+
 1.4.0  Bevorzugte Platzierung und gespiegelte Cluster
   - Workload-Auswahl (Windows / Linux / VDI / Sonstige) in Kapazität und Deployment; Vorbelegung aus dem Template-Namen
   - Cluster mit WIN, UNIX bzw. VDI im Namen sind für den passenden Workload bevorzugt; Cluster ohne diese Kennung dürfen alles aufnehmen; andere Cluster sind 'nicht bevorzugt' (Warnung mit Empfehlung, Deployment bleibt möglich)

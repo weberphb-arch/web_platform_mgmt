@@ -24,6 +24,11 @@ class CoreTests(unittest.TestCase):
         self.assertEqual(core.cap_rule("v", "PROD-HANA-1", {})["ratio"], 1.0)
         self.assertEqual(core.cap_rule("v", "PERF", {})["ratio"], 2.0)
         self.assertEqual(core.cap_rule("v", "X-STD", {})["ratio"], 5.0)
+        self.assertEqual(core.cap_rule("v", "CL_WIN_MIR_PERF", {})["ratio"], 2.0)
+        self.assertEqual(core.cap_rule("v", "cl_win_mir_perf", {})["ratio"], 2.0)
+        self.assertEqual(core.cap_rule("v", "cl_std", {})["ratio"], 5.0)
+        self.assertEqual(core.cluster_kind("cl_win_mir_perf"), "WIN")
+        self.assertTrue(core.is_mirror("cl_win_mir_perf"))
         self.assertEqual(core.cap_rule("v", "FOO", {})["typ"], "UNBEKANNT")
         self.assertEqual(core.cap_rule("v", "FOO", {"v|FOO": 3})["typ"], "MANUELL")
 

@@ -1,0 +1,29 @@
+VM RESIZE
+=========
+Checks whether a VM with a new size (vCPU/RAM) still fits into its cluster. The check changes nothing.
+
+Steps
+  1. Enter a VM name (part is enough, at least 2 characters) and click "Search".
+  2. Click the VM in the hit list (columns are sortable).
+  3. Choose the new size (T-shirt or custom) and click "Check capacity".
+
+Result
+  Verdict: FITS / DOES NOT FIT in the cluster (N+1).
+  Table: cluster vCPU, cluster RAM, largest host (vCPU, RAM), hosts with enough RAM.
+  Result per row: OK (green), Check (yellow), NOT SUFFICIENT (red).
+  Notes: e.g. only one host with enough RAM, RAM larger than the largest host, VM powered on (hot-add needed).
+
+A powered-off VM does not count towards utilization if "Include powered-off VMs" is off.
+
+Resizing a VM (apply the change)
+  After a successful check ("FITS") the button "Apply resize" appears. The values are those of the last check; check again after any change of the size.
+  If the VM is running, a warning and the field "Change number" appear - without an entry the button stays disabled. The number is recorded in the server log (allowed: letters, digits, . _ - / # and spaces, max. 64 characters).
+  For a running VM the change is only possible with CPU/RAM hot-add enabled and only as an increase; otherwise a hint appears (power the VM off first).
+  Before executing a confirmation with old/new values follows. With --read-only on the server the function is disabled.
+
+If the change cannot be made online (no CPU/RAM hot-add, or a reduction), the button "Shut down, resize and start VM" appears instead of "Apply resize":
+  - After your confirmation (with change number) the VM is shut down via guest shutdown (VMware Tools), resized and powered on again. The VM is unavailable meanwhile. The progress appears in the log.
+  - If VMware Tools are not running this path is blocked - the VM then has to be powered off by yourself.
+  - If the VM is not powered off within 300 s (server option --shutdown-timeout) the process stops without changing anything. If the resize itself fails the VM is powered on again.
+  - A hardware change cannot be scheduled "for the next reboot": a reboot inside the guest is not enough, the VM must be powered off. Please use a maintenance window and apply the change there.
+Every change needs a change number; it is recorded in the server log.

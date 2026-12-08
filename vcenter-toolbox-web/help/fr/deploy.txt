@@ -18,3 +18,5 @@ Contrôles notamment
 Options : thin provisioning, allumer après la création, notes.
 « Utiliser dans le déploiement » (onglet Capacité) reprend le cluster, la taille et le nombre de la ligne sélectionnée.
 Après le déploiement, « Actualiser » dans l'onglet Capacité. Chaque action figure dans le journal du serveur (utilisateur, VM, résultat).
+
+Numéro de change : chaque modification (déploiement, ajustement de VM, création/alignement de rôles, attribution, suppression) demande le numéro de change dans la confirmation. Sans saisie valide (lettres, chiffres, . _ - / # et espaces, 64 caractères max.), la confirmation est impossible. Il figure dans le journal du serveur.

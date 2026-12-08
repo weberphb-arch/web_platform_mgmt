@@ -1,0 +1,18 @@
+MENU PRINCIPAL / LIGAÇÕES
+=========================
+Após o início de sessão, esta página lista todos os vCenters da lista do servidor com o estado:
+  verde = ligado (versão/build), vermelho = falhou (com mensagem de erro).
+
+Início de sessão
+  A sua conta AD/vCenter é usada para todos os vCenters. Aplicam-se as suas próprias permissões no vCenter.
+  A palavra-passe não é guardada; fica apenas em memória durante a sessão e é descartada ao terminar sessão ou no timeout.
+
+Utilização
+  - Escolher as secções nos separadores acima.
+  - Idioma: lista pendente no canto superior direito (Deutsch, English, Français, Português).
+  - Ajuda: menu "?" ou tecla F1 - mostra a ajuda da secção atual.
+  - Tabelas: clicar no cabeçalho ordena por ordem crescente; novo clique, decrescente.
+  - Registo em baixo: o texto é selecionável e copiável (copiar seleção / copiar tudo / guardar em ficheiro).
+
+Funções: capacidade, implementação de VMs, ajuste de VM (verificação), funções (vista, criar/alinhar, atribuir).
+As alterações (implementação, funções) têm efeito imediato no vCenter com as suas permissões e são confirmadas antes. Com --read-only no servidor ficam desativadas.

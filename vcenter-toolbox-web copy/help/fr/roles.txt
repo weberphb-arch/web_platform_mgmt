@@ -1,0 +1,22 @@
+RÔLES
+=====
+Vue de tous les rôles des vCenters connectés, avec création/alignement et attribution. Les modifications sont appliquées immédiatement dans vCenter avec vos droits ; chaque action est confirmée au préalable et consignée dans le journal du serveur.
+
+Statut
+  OK = conforme à la matrice, Différent = privilèges manquants ou en trop,
+  Manquant = le rôle de la matrice n'existe pas, Existant = rôle hors matrice.
+
+Vue
+  La recherche filtre rôle, vCenter et attributions. « Afficher uniquement les rôles de la matrice » masque les autres.
+  « Inclure les privilèges conditionnels » prend aussi en compte les entrées avec symbole d'avertissement.
+  Cliquer sur une ligne : détails (attributions, privilèges manquants/en trop).
+
+Créer / aligner
+  « Créer / aligner (sélection) » ou « Tout ... » : les rôles manquants sont créés, les rôles différents alignés. Les privilèges en trop sont supprimés ; les privilèges système du rôle sont conservés. La confirmation indique les nombres.
+
+Attribuer un groupe
+  Sélectionner une ligne, « Attribuer un groupe ... » - rechercher le groupe AD (domaine + partie du nom) et appliquer. L'attribution se fait à la racine du vCenter, éventuellement propagée. Si le groupe a déjà un autre rôle à la racine, il est remplacé - la confirmation le signale.
+  « Attribuer sur tous les vCenters ... » : choisir fonction et groupe ; un aperçu par vCenter s'affiche (nouveau / déjà présent / remplacé / rôle manquant).
+  Supprimer : dans les détails, supprimer l'attribution avec « Supprimer » (avec confirmation).
+
+Numéro de change : chaque modification (déploiement, ajustement de VM, création/alignement de rôles, attribution, suppression) demande le numéro de change dans la confirmation. Sans saisie valide (lettres, chiffres, . _ - / # et espaces, 64 caractères max.), la confirmation est impossible. Il figure dans le journal du serveur.

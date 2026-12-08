@@ -18,3 +18,5 @@ Atribuir grupo
   Selecionar uma linha, "Atribuir grupo ..." - procurar o grupo AD (domínio + parte do nome) e aplicar. A atribuição é feita na raiz do vCenter, opcionalmente propagada. Se o grupo já tiver outra função na raiz, esta é substituída - a confirmação avisa.
   "Atribuir em todos os vCenters ...": escolher função e grupo; mostra-se uma pré-visualização por vCenter (novo / já existe / substituído / função em falta).
   Remover: nos detalhes, apagar a atribuição com "Remover" (com confirmação).
+
+Número da change: cada alteração (implementação, ajuste de VM, criar/alinhar funções, atribuir, remover) pede o número da change na confirmação. Sem entrada válida (letras, dígitos, . _ - / # e espaços, máx. 64 caracteres) não é possível confirmar. Fica no log do servidor.

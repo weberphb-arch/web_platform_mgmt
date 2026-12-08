@@ -18,3 +18,5 @@ Verificações, entre outras
 Opções: thin provisioning, ligar após a criação, notas.
 "Usar na implementação" (separador Capacidade) assume cluster, tamanho e quantidade da linha selecionada.
 Após a implementação, "Atualizar" no separador Capacidade. Cada ação fica no log do servidor (utilizador, VM, resultado).
+
+Número da change: cada alteração (implementação, ajuste de VM, criar/alinhar funções, atribuir, remover) pede o número da change na confirmação. Sem entrada válida (letras, dígitos, . _ - / # e espaços, máx. 64 caracteres) não é possível confirmar. Fica no log do servidor.

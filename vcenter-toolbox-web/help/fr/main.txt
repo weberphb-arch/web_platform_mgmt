@@ -16,3 +16,5 @@ Utilisation
 
 Fonctions : capacité, déploiement de VM, ajustement de VM (contrôle), rôles (vue, création/alignement, attribution).
 Les modifications (déploiement, rôles) sont appliquées immédiatement dans vCenter avec vos droits et confirmées au préalable. Avec --read-only sur le serveur, elles sont désactivées.
+
+Numéro de change : chaque modification (déploiement, ajustement de VM, création/alignement de rôles, attribution, suppression) demande le numéro de change dans la confirmation. Sans saisie valide (lettres, chiffres, . _ - / # et espaces, 64 caractères max.), la confirmation est impossible. Il figure dans le journal du serveur.

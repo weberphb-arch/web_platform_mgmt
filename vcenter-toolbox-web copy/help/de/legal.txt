@@ -1,0 +1,20 @@
+LEGALNOTICE
+===========
+Haftungsausschluss
+  Die vCenter Toolbox wird "wie besehen" (as is) ohne Gewaehrleistung bereitgestellt. Die Nutzung erfolgt auf eigenes Risiko.
+  Soweit gesetzlich zulaessig, ist die Haftung der Autoren fuer direkte oder indirekte Schaeden ausgeschlossen.
+
+Verantwortung des Anwenders
+  Die Web-Version liest Daten aus vCenter-Umgebungen und kann VMs erstellen sowie Rollen und Berechtigungen ändern. Der Einsatz erfolgt im Rahmen der eigenen Befugnisse und der geltenden
+  internen Richtlinien. Vor dem produktiven Einsatz ist ein Test erforderlich.
+
+Marken
+  VMware, vCenter, vSphere sind Marken ihrer jeweiligen Inhaber (Broadcom Inc. bzw. Tochtergesellschaften).
+  CGI und das CGI-Logo sind Marken der CGI Inc. Das Werkzeug orientiert sich im Erscheinungsbild am CGI Corporate Design; das Logo
+  ist nicht enthalten und kann vom Betreiber als static/logo.svg aus dem offiziellen Logo-Paket ergaenzt werden.
+
+Software Dritter
+  Python, pyvmomi (Apache-2.0) - es gelten deren Lizenzbedingungen.
+
+Hinweis
+  Allgemeine Vorlage, keine Rechtsberatung. Betreiber, Kontakt und Lizenz bitte ergaenzen bzw. pruefen lassen.

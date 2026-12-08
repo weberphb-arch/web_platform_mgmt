@@ -18,3 +18,5 @@ Assign group
   Select a row, "Assign group ..." - search the AD group (domain + part of the name) and apply. The assignment is made at the vCenter root, optionally propagated. If the group already has another role at the root, it is replaced - the confirmation says so.
   "Assign on all vCenters ...": choose function and group; a preview per vCenter is shown (new / already present / replaced / role missing).
   Remove: delete an assignment with "Remove" in the details (with confirmation).
+
+Change number: every change (deployment, VM resize, create/align roles, assign, remove) asks for the change number in the confirmation. Without a valid entry (letters, digits, . _ - / # and spaces, max. 64 characters) it cannot be confirmed. It is recorded in the server log.

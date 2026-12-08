@@ -16,3 +16,5 @@ Bedienung
 
 Funktionen: Kapazität, VM-Deployment, VM-Anpassung (Check), Rollen (Ansicht, Anlegen/Angleichen, Zuweisen).
 Änderungen (Deployment, Rollen) wirken sofort im vCenter mit Ihren Berechtigungen und werden vorher bestätigt. Läuft der Server mit --read-only, sind sie gesperrt.
+
+Änderungsnummer: Jede Änderung (Deployment, VM-Anpassung, Rollen anlegen/angleichen, Zuweisen, Entfernen) fragt in der Bestätigung die Änderungsnummer ab. Ohne gültigen Eintrag (Buchstaben, Ziffern, . _ - / # und Leerzeichen, max. 64 Zeichen) kann nicht bestätigt werden. Sie steht im Server-Log.

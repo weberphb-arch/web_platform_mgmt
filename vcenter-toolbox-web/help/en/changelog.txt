@@ -1,5 +1,13 @@
 CHANGELOG
 =========
+1.3.0  Change number and offline resize
+  - A change number is required for every change (deployment, VM resize, roles, assignments) and is recorded in the server log
+  - VM resize without hot-add / with reduction: shut down, resize, start (after confirmation, progress in the log)
+
+1.2.0  Apply VM resize
+  - After the capacity check the change can be applied directly; for a running VM a warning and mandatory change number (server log)
+  - Checks hot-add and reduction for running VMs
+
 1.1.0  Write functions
   - VM deployment from template (check, confirm, create; host RAM rule, datastore, DRS, capacity)
   - Create/align roles, assign AD group (single or on all vCenters, with preview), remove assignment, AD group search

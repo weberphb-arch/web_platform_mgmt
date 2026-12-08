@@ -18,3 +18,5 @@ Checks include
 Options: thin provisioning, power on after creation, notes.
 "Use in deployment" in the capacity tab takes over cluster, size and count of the selected row.
 After deploying press "Refresh" in the capacity tab. Every action is in the server log (user, VM, result).
+
+Change number: every change (deployment, VM resize, create/align roles, assign, remove) asks for the change number in the confirmation. Without a valid entry (letters, digits, . _ - / # and spaces, max. 64 characters) it cannot be confirmed. It is recorded in the server log.

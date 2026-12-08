@@ -18,3 +18,5 @@ Gruppe zuweisen
   Zeile markieren, "Gruppe zuweisen ..." - AD-Gruppe suchen (Domäne + Teil des Namens), Auswahl übernehmen. Zugewiesen wird am Root des vCenters, wahlweise propagiert. Hat die Gruppe am Root schon eine andere Rolle, wird diese ersetzt - die Bestätigung weist darauf hin.
   "Auf allen vCentern zuweisen ...": Funktion und Gruppe wählen, es erscheint eine Vorschau je vCenter (neu / bereits vorhanden / ersetzt / Rolle fehlt).
   Entfernen: In den Details die Zuweisung mit "Entfernen" löschen (mit Bestätigung).
+
+Änderungsnummer: Jede Änderung (Deployment, VM-Anpassung, Rollen anlegen/angleichen, Zuweisen, Entfernen) fragt in der Bestätigung die Änderungsnummer ab. Ohne gültigen Eintrag (Buchstaben, Ziffern, . _ - / # und Leerzeichen, max. 64 Zeichen) kann nicht bestätigt werden. Sie steht im Server-Log.

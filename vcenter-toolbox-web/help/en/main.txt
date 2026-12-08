@@ -16,3 +16,5 @@ Usage
 
 Functions: capacity, VM deployment, VM resize (check), roles (view, create/align, assign).
 Changes (deployment, roles) take effect immediately in vCenter with your permissions and are confirmed first. If the server runs with --read-only they are disabled.
+
+Change number: every change (deployment, VM resize, create/align roles, assign, remove) asks for the change number in the confirmation. Without a valid entry (letters, digits, . _ - / # and spaces, max. 64 characters) it cannot be confirmed. It is recorded in the server log.

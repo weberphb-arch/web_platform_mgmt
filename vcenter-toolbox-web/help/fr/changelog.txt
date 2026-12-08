@@ -1,5 +1,13 @@
 CHANGELOG
 =========
+1.3.0  Numéro de change et ajustement hors ligne
+  - Un numéro de change est obligatoire pour chaque modification (déploiement, ajustement de VM, rôles, attributions) et figure dans le journal du serveur
+  - Ajustement de VM sans hot-add / avec réduction : éteindre, ajuster, démarrer (après confirmation, progression dans le journal)
+
+1.2.0  Appliquer l'ajustement de VM
+  - Après le contrôle de capacité, la modification peut être appliquée directement ; pour une VM en cours d'exécution, avertissement et numéro de change obligatoire (journal du serveur)
+  - Contrôle du hot-add et de la réduction pour les VM en cours d'exécution
+
 1.1.0  Fonctions d'écriture
   - Déploiement de VM à partir d'un modèle (vérifier, confirmer, créer ; règle RAM des hôtes, datastore, DRS, capacité)
   - Créer/aligner les rôles, attribuer un groupe AD (seul ou sur tous les vCenters, avec aperçu), supprimer une attribution, recherche de groupes AD

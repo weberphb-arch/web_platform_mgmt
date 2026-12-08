@@ -16,3 +16,5 @@ Utilização
 
 Funções: capacidade, implementação de VMs, ajuste de VM (verificação), funções (vista, criar/alinhar, atribuir).
 As alterações (implementação, funções) têm efeito imediato no vCenter com as suas permissões e são confirmadas antes. Com --read-only no servidor ficam desativadas.
+
+Número da change: cada alteração (implementação, ajuste de VM, criar/alinhar funções, atribuir, remover) pede o número da change na confirmação. Sem entrada válida (letras, dígitos, . _ - / # e espaços, máx. 64 caracteres) não é possível confirmar. Fica no log do servidor.

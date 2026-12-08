@@ -18,3 +18,5 @@ Geprüft wird u. a.
 Optionen: Thin Provisioning, Einschalten nach dem Erstellen, Notizen.
 Aus dem Kapazitäts-Reiter übernimmt "Im Deployment verwenden" Cluster, Größe und Anzahl der markierten Zeile.
 Nach dem Deployment im Kapazitäts-Reiter "Aktualisieren" drücken. Jede Aktion steht im Server-Log (Benutzer, VM, Ergebnis).
+
+Änderungsnummer: Jede Änderung (Deployment, VM-Anpassung, Rollen anlegen/angleichen, Zuweisen, Entfernen) fragt in der Bestätigung die Änderungsnummer ab. Ohne gültigen Eintrag (Buchstaben, Ziffern, . _ - / # und Leerzeichen, max. 64 Zeichen) kann nicht bestätigt werden. Sie steht im Server-Log.

@@ -1,5 +1,13 @@
 CHANGELOG
 =========
+1.3.0  Änderungsnummer und Offline-Anpassung
+  - Änderungsnummer (Change) ist bei jeder Änderung Pflicht (Deployment, VM-Anpassung, Rollen, Zuweisungen) und steht im Server-Log
+  - VM-Anpassung ohne Hot-Add / mit Verkleinern: Herunterfahren, anpassen, starten (nach Bestätigung, mit Fortschritt im Protokoll)
+
+1.2.0  VM-Anpassung durchführen
+  - Nach dem Kapazitäts-Check kann die Änderung direkt umgesetzt werden; bei laufender VM Warnung und Pflichtfeld Änderungsnummer (Server-Log)
+  - Prüfung von Hot-Add und Verkleinern bei laufender VM
+
 1.1.0  Schreibfunktionen
   - VM-Deployment aus Template (Prüfen, Bestätigen, Erstellen; Host-RAM-Regel, Datastore, DRS, Kapazität)
   - Rollen anlegen/angleichen, AD-Gruppe zuweisen (einzeln oder auf allen vCentern, mit Vorschau), Zuweisung entfernen, AD-Gruppensuche

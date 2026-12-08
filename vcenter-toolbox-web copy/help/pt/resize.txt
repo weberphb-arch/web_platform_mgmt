@@ -1,0 +1,29 @@
+AJUSTE DE VM
+============
+Verifica se uma VM com novo tamanho (vCPU/RAM) ainda cabe no seu cluster. A verificação não altera nada.
+
+Passos
+  1. Introduzir o nome da VM (parte basta, mín. 2 caracteres) e "Pesquisar".
+  2. Clicar na VM na lista (colunas ordenáveis).
+  3. Escolher o novo tamanho (T-shirt ou livre) e "Verificar capacidade".
+
+Resultado
+  Veredicto: CABE / NÃO CABE no cluster (N+1).
+  Tabela: vCPU do cluster, RAM do cluster, maior host (vCPU, RAM), hosts com RAM suficiente.
+  Resultado por linha: OK (verde), Verificar (amarelo), INSUFICIENTE (vermelho).
+  Notas: p. ex. só um host com RAM suficiente, RAM maior que o maior host, VM ligada (hot-add necessário).
+
+Uma VM desligada não conta para a utilização se "Incluir VMs desligadas" estiver desativado.
+
+Ajustar uma VM (aplicar a alteração)
+  Após uma verificação bem-sucedida ("CABE") aparece o botão "Aplicar ajuste". Os valores são os da última verificação; verifique de novo após qualquer alteração do tamanho.
+  Se a VM estiver ligada, aparecem um aviso e o campo "Número da change" - sem preenchimento o botão fica desativado. O número fica registado no log do servidor (permitido: letras, dígitos, . _ - / # e espaços, máx. 64 caracteres).
+  Numa VM ligada a alteração só é possível com hot-add de CPU/RAM ativo e apenas como aumento; caso contrário aparece uma nota (desligue primeiro a VM).
+  Antes de executar segue uma confirmação com valores antigos/novos. Com --read-only no servidor a função fica desativada.
+
+Se a alteração não puder ser feita com a VM ligada (sem hot-add de CPU/RAM, ou redução), aparece o botão "Desligar, ajustar e ligar a VM" em vez de "Aplicar ajuste":
+  - Após a sua confirmação (com número da change) a VM é desligada por encerramento do convidado (VMware Tools), ajustada e ligada de novo. A VM fica indisponível entretanto. O progresso aparece no registo.
+  - Se as VMware Tools não estiverem em execução este caminho fica bloqueado - a VM tem de ser desligada por si.
+  - Se a VM não ficar desligada em 300 s (opção do servidor --shutdown-timeout), o processo pára sem alterar nada. Se o ajuste falhar, a VM é ligada de novo.
+  - Uma alteração de hardware não pode ser agendada "para o próximo reboot": reiniciar dentro do convidado não chega, a VM tem de ser desligada. Use uma janela de manutenção.
+Cada alteração exige um número da change; fica no log do servidor.

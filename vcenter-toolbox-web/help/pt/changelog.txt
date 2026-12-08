@@ -1,5 +1,13 @@
 CHANGELOG
 =========
+1.3.0  Número da change e ajuste offline
+  - O número da change é obrigatório em cada alteração (implementação, ajuste de VM, funções, atribuições) e fica no log do servidor
+  - Ajuste de VM sem hot-add / com redução: desligar, ajustar, ligar (após confirmação, progresso no registo)
+
+1.2.0  Aplicar ajuste de VM
+  - Após a verificação de capacidade a alteração pode ser aplicada diretamente; numa VM ligada, aviso e número da change obrigatório (log do servidor)
+  - Verificação de hot-add e de redução para VMs ligadas
+
 1.1.0  Funções de escrita
   - Implementação de VMs a partir de template (verificar, confirmar, criar; regra de RAM do host, datastore, DRS, capacidade)
   - Criar/alinhar funções, atribuir grupo AD (individual ou em todos os vCenters, com pré-visualização), remover atribuição, pesquisa de grupos AD

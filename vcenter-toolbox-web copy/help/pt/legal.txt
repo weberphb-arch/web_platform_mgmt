@@ -1,0 +1,20 @@
+LEGALNOTICE
+===========
+Exclusão de garantia
+  A vCenter Toolbox é fornecida "como está", sem garantia. A utilização é por sua conta e risco.
+  Na medida permitida por lei, a responsabilidade dos autores por danos diretos ou indiretos é excluída.
+
+Responsabilidade do utilizador
+  A versão web lê dados de ambientes vCenter e pode criar VMs e alterar funções e permissões. Utilizar dentro das suas competências e das políticas internas.
+  É necessário testar antes da utilização produtiva.
+
+Marcas
+  VMware, vCenter, vSphere são marcas dos respetivos titulares (Broadcom Inc. ou subsidiárias).
+  CGI e o logótipo CGI são marcas da CGI Inc. O aspeto segue a identidade visual CGI; o logótipo não está incluído e pode ser
+  adicionado pelo operador como static/logo.svg a partir do pacote oficial de logótipos.
+
+Software de terceiros
+  Python, pyvmomi (Apache-2.0) - aplicam-se os respetivos termos de licença.
+
+Nota
+  Modelo geral, não é aconselhamento jurídico. Complete operador, contacto e licença ou mande rever.

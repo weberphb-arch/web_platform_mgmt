@@ -1,6 +1,6 @@
 AJUSTEMENT DE VM
 ================
-Vérifie si une VM avec une nouvelle taille (vCPU/RAM) tient encore dans son cluster. Rien n'est modifié.
+Vérifie si une VM avec une nouvelle taille (vCPU/RAM) tient encore dans son cluster. Le contrôle ne modifie rien.
 
 Étapes
   1. Saisir le nom de la VM (une partie suffit, 2 caractères min.) et « Rechercher ».
@@ -14,3 +14,16 @@ Résultat
   Remarques : p. ex. un seul hôte avec assez de RAM, RAM supérieure au plus grand hôte, VM allumée (hot-add nécessaire).
 
 Une VM éteinte n'est pas comptée si « Inclure les VM éteintes » est désactivé.
+
+Ajuster une VM (appliquer la modification)
+  Après un contrôle réussi (« TIENT »), le bouton « Appliquer l'ajustement » apparaît. Les valeurs sont celles du dernier contrôle ; revérifier après toute modification de la taille.
+  Si la VM tourne, un avertissement et le champ « Numéro de change » apparaissent - sans saisie, le bouton reste désactivé. Le numéro est consigné dans le journal du serveur (autorisés : lettres, chiffres, . _ - / # et espaces, 64 caractères max.).
+  Pour une VM en cours d'exécution, la modification n'est possible qu'avec le hot-add CPU/RAM activé et uniquement en augmentation ; sinon une remarque apparaît (éteindre d'abord la VM).
+  Avant l'exécution, une confirmation avec anciennes/nouvelles valeurs suit. Avec --read-only sur le serveur, la fonction est désactivée.
+
+Si la modification ne peut pas se faire à chaud (pas de hot-add CPU/RAM, ou réduction), le bouton « Éteindre, ajuster et démarrer la VM » remplace « Appliquer l'ajustement » :
+  - Après votre confirmation (avec numéro de change), la VM est arrêtée par l'arrêt de l'invité (VMware Tools), ajustée puis rallumée. La VM est indisponible entre-temps. Le déroulement apparaît dans le journal.
+  - Si VMware Tools ne tourne pas, cette voie est bloquée - la VM doit alors être éteinte par vous-même.
+  - Si la VM n'est pas éteinte en 300 s (option serveur --shutdown-timeout), l'opération s'arrête sans rien modifier. Si l'ajustement échoue, la VM est rallumée.
+  - Une modification matérielle ne peut pas être planifiée « au prochain redémarrage » : un redémarrage dans l'invité ne suffit pas, la VM doit être éteinte. Utilisez une fenêtre de maintenance.
+Chaque modification exige un numéro de change ; il figure dans le journal du serveur.

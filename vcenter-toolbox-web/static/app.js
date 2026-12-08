@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var JS_VERSION = "1.4.1";
+  var JS_VERSION = "1.4.2";
   var $ = function (id) { return document.getElementById(id); };
   var D = { ov: null, opts: null, busy: false };
   var S = { lang: "de", tab: "conn", meta: null, sess: null, cap: null, vms: [], vm: null, roles: null, sort: {}, logs: [], selRow: null, selRole: null };

@@ -12,7 +12,7 @@ New VM(s)
   Deviations from the standard are flagged; invalid vRAM ratios are billed as the next valid ratio.
 
 Cluster ratio (pCPU:vCPU)
-  Derived from the cluster name: HANA/MAX = 1:1, PERF = 1:2, STD = 1:5, otherwise UNKNOWN = 1:1.
+  Derived from the cluster name: HANA = SAP-Zertifiziert (SAP certified) 1:1, MAX = 1:1, PERF = 1:2, STD = 1:5, otherwise UNKNOWN = 1:1.
   Click a cluster and choose "Set ratio manually"; it applies to all admins. "Reset ratio" removes the override.
 
 Columns

@@ -1,5 +1,7 @@
 CHANGELOG
 =========
+1.4.2  HANA in cluster name: type 'SAP-Zertifiziert' (ratio 1:1); MAX stays its own type 'MAX'
+
 1.4.1  Ratio detection case-insensitive; manual ratio whole numbers only
 
 1.4.0  Preferred placement and mirrored clusters

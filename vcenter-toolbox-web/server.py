@@ -28,7 +28,7 @@ from urllib.parse import parse_qs, urlparse
 import core
 from demo import DEMO_VCENTERS, AuthError, ConnError, DemoBackend
 
-APP_VERSION = "1.4.1"
+APP_VERSION = "1.4.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATIC = os.path.join(HERE, "static")
 HELP = os.path.join(HERE, "help")

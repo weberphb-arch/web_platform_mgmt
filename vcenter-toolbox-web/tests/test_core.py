@@ -22,6 +22,8 @@ class CoreTests(unittest.TestCase):
 
     def test_rules(self):
         self.assertEqual(core.cap_rule("v", "PROD-HANA-1", {})["ratio"], 1.0)
+        self.assertEqual(core.cap_rule("v", "prod-hana-1", {})["typ"], "SAP-Zertifiziert")
+        self.assertEqual(core.cap_rule("v", "X-MAX-1", {})["typ"], "MAX")
         self.assertEqual(core.cap_rule("v", "PERF", {})["ratio"], 2.0)
         self.assertEqual(core.cap_rule("v", "X-STD", {})["ratio"], 5.0)
         self.assertEqual(core.cap_rule("v", "CL_WIN_MIR_PERF", {})["ratio"], 2.0)

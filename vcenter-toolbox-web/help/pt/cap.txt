@@ -12,7 +12,7 @@ Nova(s) VM(s)
   Desvios ao padrão são assinalados; rácios vRAM inválidos são faturados ao rácio válido seguinte.
 
 Rácio do cluster (pCPU:vCPU)
-  Deduzido do nome: HANA/MAX = 1:1, PERF = 1:2, STD = 1:5, caso contrário DESCONHECIDO = 1:1.
+  Deduzido do nome: HANA = SAP-Zertifiziert (certificado SAP) 1:1, MAX = 1:1, PERF = 1:2, STD = 1:5, caso contrário DESCONHECIDO = 1:1.
   Clicar num cluster e escolher "Definir rácio manualmente"; vale para todos os admins. "Repor rácio" remove o valor.
 
 Colunas

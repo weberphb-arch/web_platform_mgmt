@@ -1,0 +1,20 @@
+VM-DEPLOYMENT
+=============
+Erstellt VMs aus einem Template (Klon). Die Änderungen wirken sofort im vCenter und mit Ihren Berechtigungen.
+
+Ablauf
+  1. vCenter und Cluster wählen. Template, Datastore, VM-Ordner, Netzwerk und optional eine Anpassungsspezifikation werden aus dem Cluster geladen.
+  2. Größe wählen (T-Shirt oder vCPU/RAM frei). Abweichungen vom Standard werden markiert.
+  3. Namen eintragen (eine VM pro Zeile) - oder Prefix, Startnummer, Stellen und Anzahl angeben und "Namen erzeugen".
+  4. "Prüfen": Es wird nichts angelegt. Fehler (rot) müssen behoben werden, Warnungen (gelb) sind Hinweise.
+  5. "Deployen": Die Prüfung läuft erneut, danach folgt eine Bestätigung mit Zusammenfassung. Erst dann werden die VMs nacheinander erstellt.
+
+Geprüft wird u. a.
+  - Namen: nicht leer, keine Doppelten, max. 80 Zeichen, keine Zeichen / \ %, VM existiert noch nicht
+  - Host-Kapazität: eine VM muss auf einen einzelnen Host passen (1,3 TB RAM geht nicht auf 1-TB-Hosts)
+  - nur ein Host mit genug RAM -> kein HA-Neustart möglich (Warnung)
+  - Datastore-Platz, DRS aus (Platzierung auf einem Host), vRAM-Verhältnis, Cluster-Kapazität (N+1)
+
+Optionen: Thin Provisioning, Einschalten nach dem Erstellen, Notizen.
+Aus dem Kapazitäts-Reiter übernimmt "Im Deployment verwenden" Cluster, Größe und Anzahl der markierten Zeile.
+Nach dem Deployment im Kapazitäts-Reiter "Aktualisieren" drücken. Jede Aktion steht im Server-Log (Benutzer, VM, Ergebnis).

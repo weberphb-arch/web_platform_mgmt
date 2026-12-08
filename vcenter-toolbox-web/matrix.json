@@ -1,0 +1,499 @@
+{
+ "roles": [
+  "Platform Admin",
+  "Windows Admin",
+  "Linux Admin",
+  "Database Admin",
+  "Automation Admin",
+  "Backup Admin",
+  "SAN Admin",
+  "SAP Admin",
+  "UAM Admin",
+  "Citrix Admin",
+  "Network Admin",
+  "Monitoring Admin",
+  "Client Management Admin",
+  "SOC Admin",
+  "Workload Admin",
+  "Azubi Admin",
+  "Groupware Admin",
+  "Field Service Admin",
+  "OPS Center Admin",
+  "Read Only",
+  "Vulnerability Admin"
+ ],
+ "rows": [
+  {
+   "codes": "XXXXXX***************",
+   "function": "vCenter anmelden / Inventory lesen",
+   "privileges": [
+    "System.Anonymous",
+    "System.View",
+    "System.Read"
+   ]
+  },
+  {
+   "codes": "XXXXXX---------------",
+   "function": "Datacenter / Cluster / Host anzeigen",
+   "privileges": []
+  },
+  {
+   "codes": "X---X----------------",
+   "function": "Host-Konfiguration anzeigen",
+   "privileges": []
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "ESXi Host konfigurieren",
+   "privileges": [
+    "Host.Config.AdvancedConfig",
+    "Host.Config.AutoStart",
+    "Host.Config.Connection",
+    "Host.Config.DateTime",
+    "Host.Config.Firmware",
+    "Host.Config.HyperThreading",
+    "Host.Config.Image",
+    "Host.Config.Memory",
+    "Host.Config.NetService",
+    "Host.Config.Network",
+    "Host.Config.Patch",
+    "Host.Config.PciPassthru",
+    "Host.Config.Power",
+    "Host.Config.Resources",
+    "Host.Config.Settings",
+    "Host.Config.Snmp",
+    "Host.Config.Storage",
+    "Host.Config.SystemManagement"
+   ]
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "Host in Maintenance Mode setzen",
+   "privileges": [
+    "Host.Config.Maintenance"
+   ]
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "Cluster konfigurieren",
+   "privileges": [
+    "Host.Inventory.CreateCluster",
+    "Host.Inventory.EditCluster",
+    "Host.Inventory.DeleteCluster",
+    "Host.Inventory.RenameCluster",
+    "Host.Inventory.MoveCluster",
+    "Host.Inventory.MoveHost",
+    "Host.Inventory.AddHostToCluster",
+    "Host.Inventory.RemoveHostFromCluster",
+    "Resource.CreatePool",
+    "Resource.EditPool",
+    "Resource.DeletePool",
+    "Resource.RenamePool",
+    "Resource.MovePool"
+   ]
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "HA konfigurieren",
+   "privileges": [
+    "Host.Inventory.EditCluster"
+   ]
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "DRS konfigurieren",
+   "privileges": [
+    "Host.Inventory.EditCluster",
+    "Resource.ApplyRecommendation"
+   ]
+  },
+  {
+   "codes": "XXXXX----------------",
+   "function": "vMotion durchfuehren",
+   "privileges": [
+    "Resource.HotMigrate",
+    "Resource.ColdMigrate",
+    "Resource.QueryVMotion",
+    "Resource.AssignVMToPool"
+   ]
+  },
+  {
+   "codes": "XXXXX----------------",
+   "function": "VM erstellen",
+   "privileges": [
+    "VirtualMachine.Inventory.Create",
+    "VirtualMachine.Inventory.CreateFromExisting",
+    "VirtualMachine.Inventory.Register",
+    "Resource.AssignVMToPool",
+    "Datastore.AllocateSpace",
+    "Network.Assign"
+   ]
+  },
+  {
+   "codes": "X***X----------------",
+   "function": "VM loeschen",
+   "privileges": [
+    "VirtualMachine.Inventory.Delete"
+   ]
+  },
+  {
+   "codes": "XXXXX**************-*",
+   "function": "VM einschalten / ausschalten",
+   "privileges": [
+    "VirtualMachine.Interact.PowerOn",
+    "VirtualMachine.Interact.PowerOff"
+   ]
+  },
+  {
+   "codes": "XXXXX**************-*",
+   "function": "VM resetten / suspendieren",
+   "privileges": [
+    "VirtualMachine.Interact.Reset",
+    "VirtualMachine.Interact.Suspend"
+   ]
+  },
+  {
+   "codes": "XXXXX-*************-*",
+   "function": "VM Console verwenden",
+   "privileges": [
+    "VirtualMachine.Interact.ConsoleInteract"
+   ]
+  },
+  {
+   "codes": "X***X----*--**-------",
+   "function": "VM Hardware konfigurieren",
+   "privileges": [
+    "VirtualMachine.Config.AddRemoveDevice",
+    "VirtualMachine.Config.EditDevice",
+    "VirtualMachine.Config.AdvancedConfig",
+    "VirtualMachine.Config.Settings",
+    "VirtualMachine.Config.RawDevice",
+    "VirtualMachine.Config.HostUSBDevice",
+    "VirtualMachine.Config.Resource",
+    "VirtualMachine.Config.SwapPlacement",
+    "VirtualMachine.Config.UpgradeVirtualHardware"
+   ]
+  },
+  {
+   "codes": "X***X----*--**-------",
+   "function": "CPU / RAM aendern",
+   "privileges": [
+    "VirtualMachine.Config.CPUCount",
+    "VirtualMachine.Config.Memory"
+   ]
+  },
+  {
+   "codes": "X***X*---*--**-------",
+   "function": "Disk hinzufuegen / entfernen",
+   "privileges": [
+    "VirtualMachine.Config.AddNewDisk",
+    "VirtualMachine.Config.AddExistingDisk",
+    "VirtualMachine.Config.RemoveDisk",
+    "VirtualMachine.Config.DiskExtend",
+    "Datastore.AllocateSpace"
+   ]
+  },
+  {
+   "codes": "X***X----*--**-------",
+   "function": "NIC hinzufuegen / aendern",
+   "privileges": [
+    "VirtualMachine.Config.AddRemoveDevice",
+    "VirtualMachine.Config.EditDevice"
+   ]
+  },
+  {
+   "codes": "X~~~X----*--**-------",
+   "function": "VM Network aendern",
+   "privileges": [
+    "Network.Assign"
+   ]
+  },
+  {
+   "codes": "XXXXX----*--**--*----",
+   "function": "VMware Tools verwalten",
+   "privileges": [
+    "VirtualMachine.Interact.ToolsInstall"
+   ]
+  },
+  {
+   "codes": "XXXXXX------**--*----",
+   "function": "Snapshots erstellen",
+   "privileges": [
+    "VirtualMachine.State.CreateSnapshot"
+   ]
+  },
+  {
+   "codes": "XXXXXX------**--*----",
+   "function": "Snapshots loeschen / revertieren",
+   "privileges": [
+    "VirtualMachine.State.RemoveSnapshot",
+    "VirtualMachine.State.RevertToSnapshot",
+    "VirtualMachine.State.RenameSnapshot"
+   ]
+  },
+  {
+   "codes": "X***X----*--**-------",
+   "function": "VM-Firmware / Boot Options aendern",
+   "privileges": [
+    "VirtualMachine.Config.Settings",
+    "VirtualMachine.Config.AdvancedConfig"
+   ]
+  },
+  {
+   "codes": "XXXXX----------------",
+   "function": "Guest OS Customization",
+   "privileges": [
+    "VirtualMachine.Provisioning.Customize",
+    "VirtualMachine.Provisioning.ReadCustSpecs",
+    "VirtualMachine.Provisioning.ModifyCustSpecs",
+    "VirtualMachine.Provisioning.Clone"
+   ]
+  },
+  {
+   "codes": "XXXXXX-------------*-",
+   "function": "VM Tags lesen",
+   "privileges": []
+  },
+  {
+   "codes": "X***X*---------------",
+   "function": "VM Tags aendern",
+   "privileges": [
+    "InventoryService.Tagging.ObjectAttachable"
+   ]
+  },
+  {
+   "codes": "X***X*---------------",
+   "function": "Custom Attributes verwalten",
+   "privileges": [
+    "Global.ManageCustomFields",
+    "Global.SetCustomField"
+   ]
+  },
+  {
+   "codes": "XXXXXX---------------",
+   "function": "Datastore anzeigen",
+   "privileges": []
+  },
+  {
+   "codes": "X~~~XX---------------",
+   "function": "Datastore durchsuchen",
+   "privileges": [
+    "Datastore.Browse"
+   ]
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "Datastore konfigurieren",
+   "privileges": [
+    "Datastore.Config",
+    "Datastore.Rename",
+    "Datastore.Move",
+    "Datastore.FileManagement",
+    "Datastore.UpdateVirtualMachineFiles",
+    "Datastore.UpdateVirtualMachineMetadata",
+    "Datastore.AllocateSpace"
+   ]
+  },
+  {
+   "codes": "X--------------------",
+   "function": "Datastore loeschen",
+   "privileges": [
+    "Datastore.Delete"
+   ]
+  },
+  {
+   "codes": "X***X*---------------",
+   "function": "Content Library verwenden",
+   "privileges": [
+    "ContentLibrary.ReadStorage",
+    "ContentLibrary.DownloadSession"
+   ]
+  },
+  {
+   "codes": "X---X----------------",
+   "function": "Content Library verwalten",
+   "privileges": [
+    "ContentLibrary.CreateLocalLibrary",
+    "ContentLibrary.CreateSubscribedLibrary",
+    "ContentLibrary.UpdateLocalLibrary",
+    "ContentLibrary.UpdateSubscribedLibrary",
+    "ContentLibrary.DeleteLocalLibrary",
+    "ContentLibrary.DeleteSubscribedLibrary",
+    "ContentLibrary.AddLibraryItem",
+    "ContentLibrary.UpdateLibraryItem",
+    "ContentLibrary.DeleteLibraryItem",
+    "ContentLibrary.SyncLibrary",
+    "ContentLibrary.SyncLibraryItem"
+   ]
+  },
+  {
+   "codes": "XXXXX----------------",
+   "function": "VM Templates verwenden",
+   "privileges": [
+    "VirtualMachine.Provisioning.DeployTemplate",
+    "VirtualMachine.Provisioning.CloneTemplate"
+   ]
+  },
+  {
+   "codes": "X***X----------------",
+   "function": "VM Templates erstellen / aendern",
+   "privileges": [
+    "VirtualMachine.Provisioning.CreateTemplateFromVM",
+    "VirtualMachine.Provisioning.MarkAsTemplate",
+    "VirtualMachine.Provisioning.MarkAsVM",
+    "VirtualMachine.Provisioning.Clone"
+   ]
+  },
+  {
+   "codes": "XXXXX----------------",
+   "function": "Distributed Switch anzeigen",
+   "privileges": []
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "Distributed Switch konfigurieren",
+   "privileges": [
+    "DVSwitch.Create",
+    "DVSwitch.Modify",
+    "DVSwitch.Delete",
+    "DVSwitch.Move",
+    "DVSwitch.HostOp",
+    "DVSwitch.PortConfig",
+    "DVSwitch.PortSetting",
+    "DVSwitch.Policy",
+    "DVSwitch.Vspan",
+    "DVSwitch.Ipfix"
+   ]
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "Portgroups verwalten",
+   "privileges": [
+    "DVPortgroup.Create",
+    "DVPortgroup.Modify",
+    "DVPortgroup.Delete",
+    "DVPortgroup.PolicyOp",
+    "DVPortgroup.ScopeOp"
+   ]
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "vCenter Konfiguration aendern",
+   "privileges": [
+    "Global.Settings",
+    "Global.Licenses",
+    "Global.Diagnostics",
+    "Global.Health",
+    "Global.LogEvent",
+    "Global.ServiceManagers"
+   ]
+  },
+  {
+   "codes": "X--------------------",
+   "function": "vCenter Benutzer / Gruppen verwalten",
+   "privileges": []
+  },
+  {
+   "codes": "X--------------------",
+   "function": "vCenter Rollen verwalten",
+   "privileges": [
+    "Authorization.ModifyRoles",
+    "Authorization.ReassignRolePermissions"
+   ]
+  },
+  {
+   "codes": "XXXXXX-------------*-",
+   "function": "Alarme anzeigen",
+   "privileges": []
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "Alarme konfigurieren",
+   "privileges": [
+    "Alarm.Create",
+    "Alarm.Delete",
+    "Alarm.Edit",
+    "Alarm.SetStatus",
+    "Alarm.Acknowledge",
+    "Alarm.DisableActions",
+    "Alarm.ToggleEnableOnEntity"
+   ]
+  },
+  {
+   "codes": "XXXXXX-------------*-",
+   "function": "Events / Tasks anzeigen",
+   "privileges": []
+  },
+  {
+   "codes": "XXXXXX-------------*-",
+   "function": "Performance / Monitoring",
+   "privileges": []
+  },
+  {
+   "codes": "X~~~XX---------------",
+   "function": "PowerCLI / API Zugriff",
+   "privileges": []
+  },
+  {
+   "codes": "XXXXXX-------------*-",
+   "function": "Backup-relevante VM-Informationen lesen",
+   "privileges": []
+  },
+  {
+   "codes": "X---XX---------------",
+   "function": "Snapshot fuer Backup erstellen",
+   "privileges": [
+    "VirtualMachine.State.CreateSnapshot",
+    "VirtualMachine.State.RemoveSnapshot",
+    "VirtualMachine.Config.ChangeTracking",
+    "VirtualMachine.Provisioning.DiskRandomRead",
+    "VirtualMachine.Provisioning.GetVmFiles"
+   ]
+  },
+  {
+   "codes": "X---XX---------------",
+   "function": "VM aus Backup wiederherstellen",
+   "privileges": [
+    "VirtualMachine.Inventory.Create",
+    "VirtualMachine.Inventory.Register",
+    "VirtualMachine.Config.AddNewDisk",
+    "VirtualMachine.Config.AddExistingDisk",
+    "VirtualMachine.Config.AddRemoveDevice",
+    "VirtualMachine.Provisioning.DiskRandomAccess",
+    "VirtualMachine.Interact.PowerOn",
+    "Datastore.AllocateSpace",
+    "Datastore.Browse",
+    "Datastore.FileManagement",
+    "Network.Assign",
+    "Resource.AssignVMToPool"
+   ]
+  },
+  {
+   "codes": "X---XX---------------",
+   "function": "VM Restore / Recovery durchfuehren",
+   "privileges": [
+    "VirtualMachine.Inventory.Create",
+    "VirtualMachine.Inventory.Register",
+    "VirtualMachine.Config.Settings",
+    "VirtualMachine.Config.EditDevice",
+    "VirtualMachine.Interact.PowerOn",
+    "VirtualMachine.Interact.PowerOff"
+   ]
+  },
+  {
+   "codes": "X---~----------------",
+   "function": "VM / Folder Permissions aendern",
+   "privileges": [
+    "Authorization.ModifyPermissions"
+   ]
+  },
+  {
+   "codes": "X***X**************-*",
+   "function": "VM-Frage beantworten / Suspend fortsetzen",
+   "privileges": [
+    "VirtualMachine.Interact.AnswerQuestion",
+    "VirtualMachine.Interact.PowerOn"
+   ]
+  }
+ ]
+}

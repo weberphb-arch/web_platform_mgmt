@@ -1,0 +1,20 @@
+DÉPLOIEMENT DE VM
+=================
+Crée des VM à partir d'un modèle (clone). Les modifications sont appliquées immédiatement dans vCenter avec vos droits.
+
+Étapes
+  1. Choisir le vCenter et le cluster. Modèle, datastore, dossier de VM, réseau et une spécification de personnalisation facultative sont chargés depuis le cluster.
+  2. Choisir la taille (T-shirt ou vCPU/RAM libres). Les écarts par rapport au standard sont signalés.
+  3. Saisir les noms (une VM par ligne) - ou indiquer préfixe, numéro de début, chiffres et nombre puis « Générer les noms ».
+  4. « Vérifier » : rien n'est créé. Les erreurs (rouge) doivent être corrigées, les avertissements (jaune) sont des remarques.
+  5. « Déployer » : la vérification est relancée, puis une confirmation avec résumé suit. Ensuite seulement, les VM sont créées l'une après l'autre.
+
+Contrôles notamment
+  - Noms : non vides, sans doublons, 80 caractères max., sans caractères / \ %, VM inexistante
+  - Capacité des hôtes : une VM doit tenir sur un seul hôte (1,3 To de RAM ne tient pas sur des hôtes de 1 To)
+  - un seul hôte avec assez de RAM -> pas de redémarrage HA possible (avertissement)
+  - espace du datastore, DRS désactivé (placement sur un hôte), ratio vRAM, capacité du cluster (N+1)
+
+Options : thin provisioning, allumer après la création, notes.
+« Utiliser dans le déploiement » (onglet Capacité) reprend le cluster, la taille et le nombre de la ligne sélectionnée.
+Après le déploiement, « Actualiser » dans l'onglet Capacité. Chaque action figure dans le journal du serveur (utilisateur, VM, résultat).

@@ -1,0 +1,16 @@
+AJUSTE DE VM
+============
+Verifica se uma VM com novo tamanho (vCPU/RAM) ainda cabe no seu cluster. Nada é alterado.
+
+Passos
+  1. Introduzir o nome da VM (parte basta, mín. 2 caracteres) e "Pesquisar".
+  2. Clicar na VM na lista (colunas ordenáveis).
+  3. Escolher o novo tamanho (T-shirt ou livre) e "Verificar capacidade".
+
+Resultado
+  Veredicto: CABE / NÃO CABE no cluster (N+1).
+  Tabela: vCPU do cluster, RAM do cluster, maior host (vCPU, RAM), hosts com RAM suficiente.
+  Resultado por linha: OK (verde), Verificar (amarelo), INSUFICIENTE (vermelho).
+  Notas: p. ex. só um host com RAM suficiente, RAM maior que o maior host, VM ligada (hot-add necessário).
+
+Uma VM desligada não conta para a utilização se "Incluir VMs desligadas" estiver desativado.

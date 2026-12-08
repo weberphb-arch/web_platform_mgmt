@@ -1,0 +1,12 @@
+SECURITY
+========
+- Anmeldung mit dem eigenen AD-/vCenter-Konto; es gelten dessen Rechte. Kein Dienstaccount, keine gespeicherten Kennwoerter.
+- Das Kennwort liegt nur im Arbeitsspeicher der Sitzung (vCenter-Verbindung) und wird bei Abmeldung/Timeout verworfen.
+- Die Sitzung laeuft nach Inaktivitaet ab (Standard 30 Min., --session-timeout). Cookie: HttpOnly, SameSite=Strict, Secure bei HTTPS.
+- HTTPS verwenden (--cert/--key oder Reverse Proxy). Ohne HTTPS wuerden Kennwoerter im Klartext uebertragen.
+- vCenter-Zertifikate pruefen (--verify-ssl, ggf. --ca-file).
+- Schutz vor AD-Kontosperrung: Bei falschem Kennwort wird nur am ersten vCenter probiert; nach 5 Fehlversuchen je IP 10 Minuten Sperre.
+- Änderungen (Deployment, Rollen/Berechtigungen) laufen mit Ihren eigenen vCenter-Rechten, nach Bestätigung, und stehen im Server-Log. Mit --read-only sind sie komplett gesperrt.
+- CSRF-Schutz ueber Pflicht-Header und SameSite; Sicherheits-Header (CSP, X-Frame-Options) gesetzt.
+- Audit: Anmeldungen, Abmeldungen und Ratio-Aenderungen stehen im Serverlog (--log-file).
+- Zugriff per Firewall auf die Admin-Netze beschraenken.

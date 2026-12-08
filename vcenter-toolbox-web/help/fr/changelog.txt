@@ -1,0 +1,13 @@
+CHANGELOG
+=========
+1.1.0  Fonctions d'écriture
+  - Déploiement de VM à partir d'un modèle (vérifier, confirmer, créer ; règle RAM des hôtes, datastore, DRS, capacité)
+  - Créer/aligner les rôles, attribuer un groupe AD (seul ou sur tous les vCenters, avec aperçu), supprimer une attribution, recherche de groupes AD
+  - L'option serveur --read-only bloque toute modification ; audit dans le journal du serveur
+
+1.0.0  Première version web (lecture seule)
+  - Serveur central, connexion par admin avec son propre compte, plusieurs vCenters en parallèle
+  - Capacité/placement avec N+1, règles de ratio, contrôle vRAM, limite RAM des hôtes (p. ex. VM de 1,3 To pas sur un hôte de 1 To)
+  - Ajustement de VM (contrôle), vue des rôles avec détails
+  - Langues DE/EN/FR/PT par liste déroulante, aide par section (F1), tableaux triables, journal copiable
+  - Apparence CGI, mode démo

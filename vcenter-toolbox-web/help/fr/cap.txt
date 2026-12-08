@@ -1,0 +1,24 @@
+CAPACITÉ / PLACEMENT DE VM
+==========================
+Montre pour chaque cluster si de nouvelles VM tiennent encore - calcul N+1 (le plus grand hôte tombe en panne).
+
+Options
+  Compter les hyperthreads comme pCPU   threads au lieu de cœurs.
+  Inclure les VM éteintes               les VM éteintes occupent toujours de la capacité.
+  Facteur de surallocation RAM          1 = aucune surallocation.
+
+Nouvelle(s) VM
+  Choisir une taille T-shirt (1:4 / 1:8 / 1:32 de vRAM par vCPU) ou saisir vCPU/RAM librement, plus le nombre.
+  Les écarts par rapport au standard sont signalés ; les ratios vRAM invalides sont facturés au ratio valide suivant.
+
+Ratio du cluster (pCPU:vCPU)
+  Déduit du nom : HANA/MAX = 1:1, PERF = 1:2, STD = 1:5, sinon INCONNU = 1:1.
+  Cliquer sur un cluster puis « Définir le ratio manuellement » ; valable pour tous les admins. « Réinitialiser » supprime la valeur.
+
+Colonnes
+  Hôtes avec assez de RAM   nombre d'hôtes pouvant exécuter une VM de cette taille de RAM.
+  Convient ?                Oui (vert) / Limité (jaune) / Non (rouge).
+  Limité = un seul hôte a assez de RAM : pas de redémarrage HA après une panne d'hôte.
+  Exemple : une VM de 1,3 To de RAM ne peut tourner sur aucun hôte de 1 To.
+
+L'export CSV enregistre le tableau. Les données sont en cache 60 s ; « Actualiser » relit.

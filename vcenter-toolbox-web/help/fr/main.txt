@@ -1,0 +1,18 @@
+MENU PRINCIPAL / CONNEXIONS
+===========================
+Après la connexion, cette page liste tous les vCenters de la liste du serveur avec leur statut :
+  vert = connecté (version/build), rouge = échec (avec message d'erreur).
+
+Connexion
+  Votre compte AD/vCenter est utilisé pour tous les vCenters. Vos propres droits vCenter s'appliquent.
+  Le mot de passe n'est pas enregistré ; il reste uniquement en mémoire pour la session et est supprimé à la déconnexion ou à l'expiration.
+
+Utilisation
+  - Choisir les sections avec les onglets en haut.
+  - Langue : liste déroulante en haut à droite (Deutsch, English, Français, Português).
+  - Aide : menu « ? » ou touche F1 - affiche l'aide de la section en cours.
+  - Tableaux : un clic sur un en-tête trie par ordre croissant, un second clic par ordre décroissant.
+  - Journal en bas : le texte est sélectionnable et copiable (copier la sélection / tout copier / enregistrer).
+
+Fonctions : capacité, déploiement de VM, ajustement de VM (contrôle), rôles (vue, création/alignement, attribution).
+Les modifications (déploiement, rôles) sont appliquées immédiatement dans vCenter avec vos droits et confirmées au préalable. Avec --read-only sur le serveur, elles sont désactivées.

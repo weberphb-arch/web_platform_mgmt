@@ -1,0 +1,16 @@
+AJUSTEMENT DE VM
+================
+Vérifie si une VM avec une nouvelle taille (vCPU/RAM) tient encore dans son cluster. Rien n'est modifié.
+
+Étapes
+  1. Saisir le nom de la VM (une partie suffit, 2 caractères min.) et « Rechercher ».
+  2. Cliquer sur la VM dans la liste (colonnes triables).
+  3. Choisir la nouvelle taille (T-shirt ou libre) et « Vérifier la capacité ».
+
+Résultat
+  Verdict : TIENT / NE TIENT PAS dans le cluster (N+1).
+  Tableau : vCPU du cluster, RAM du cluster, plus grand hôte (vCPU, RAM), hôtes avec assez de RAM.
+  Résultat par ligne : OK (vert), Vérifier (jaune), INSUFFISANT (rouge).
+  Remarques : p. ex. un seul hôte avec assez de RAM, RAM supérieure au plus grand hôte, VM allumée (hot-add nécessaire).
+
+Une VM éteinte n'est pas comptée si « Inclure les VM éteintes » est désactivé.

@@ -1,0 +1,16 @@
+VM RESIZE
+=========
+Checks whether a VM with a new size (vCPU/RAM) still fits into its cluster. Nothing is changed.
+
+Steps
+  1. Enter a VM name (part is enough, at least 2 characters) and click "Search".
+  2. Click the VM in the hit list (columns are sortable).
+  3. Choose the new size (T-shirt or custom) and click "Check capacity".
+
+Result
+  Verdict: FITS / DOES NOT FIT in the cluster (N+1).
+  Table: cluster vCPU, cluster RAM, largest host (vCPU, RAM), hosts with enough RAM.
+  Result per row: OK (green), Check (yellow), NOT SUFFICIENT (red).
+  Notes: e.g. only one host with enough RAM, RAM larger than the largest host, VM powered on (hot-add needed).
+
+A powered-off VM does not count towards utilization if "Include powered-off VMs" is off.

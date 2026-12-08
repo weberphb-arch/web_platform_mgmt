@@ -1,0 +1,20 @@
+ROLLEN
+======
+Ansicht aller Rollen der verbundenen vCenter, dazu Anlegen/Angleichen und Zuweisen. Änderungen wirken sofort im vCenter mit Ihren Rechten; jede Aktion wird vorher bestätigt und im Server-Log festgehalten.
+
+Status
+  OK = entspricht der Matrix, Abweichend = Privileges fehlen oder sind zu viel,
+  Fehlt = Matrix-Rolle existiert nicht, Bestehend = Rolle außerhalb der Matrix.
+
+Ansicht
+  Suche filtert Rolle, vCenter und Zuweisungen. "nur Matrix-Rollen" blendet System-/Sonstige Rollen aus.
+  "bedingte Rechte aufnehmen" wertet Matrix-Einträge mit Warnsymbol mit aus.
+  Zeile anklicken: Details (Zuweisungen, fehlende/überzählige Privileges).
+
+Anlegen / Angleichen
+  "Anlegen / Angleichen (Auswahl)" bzw. "Alle ...": Rollen mit Status Fehlt werden angelegt, abweichende angeglichen. Überzählige Privileges werden entfernt; System-Rechte der Rolle bleiben erhalten. Die Bestätigung nennt die Anzahl.
+
+Gruppe zuweisen
+  Zeile markieren, "Gruppe zuweisen ..." - AD-Gruppe suchen (Domäne + Teil des Namens), Auswahl übernehmen. Zugewiesen wird am Root des vCenters, wahlweise propagiert. Hat die Gruppe am Root schon eine andere Rolle, wird diese ersetzt - die Bestätigung weist darauf hin.
+  "Auf allen vCentern zuweisen ...": Funktion und Gruppe wählen, es erscheint eine Vorschau je vCenter (neu / bereits vorhanden / ersetzt / Rolle fehlt).
+  Entfernen: In den Details die Zuweisung mit "Entfernen" löschen (mit Bestätigung).

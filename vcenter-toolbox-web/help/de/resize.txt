@@ -1,0 +1,16 @@
+VM-ANPASSUNG
+============
+Prueft, ob eine VM mit neuer Groesse (vCPU/RAM) noch in ihren Cluster passt. Es wird nichts geaendert.
+
+Ablauf
+  1. VM-Namen (Teil genuegt, mind. 2 Zeichen) eingeben und "Suchen".
+  2. VM in der Trefferliste anklicken (Spalten sortierbar).
+  3. Neue Groesse waehlen (T-Shirt oder frei) und "Kapazitaet pruefen".
+
+Ergebnis
+  Urteil: PASST / PASST NICHT in den Cluster (N+1).
+  Tabelle: Cluster-vCPU, Cluster-RAM, groesster Host (vCPU, RAM), Hosts mit genug RAM.
+  Ergebnis je Zeile: OK (gruen), Pruefen (gelb), NICHT AUSREICHEND (rot).
+  Hinweise: z. B. nur ein Host mit genug RAM, RAM groesser als der groesste Host, VM eingeschaltet (Hot-Add noetig).
+
+Eine ausgeschaltete VM zaehlt nicht zur Auslastung, wenn "ausgeschaltete VMs mitzaehlen" aus ist.

@@ -1,0 +1,24 @@
+KAPAZITAET / VM-PLACEMENT
+=========================
+Zeigt je Cluster, ob neue VMs noch Platz haben - gerechnet mit N+1 (groesster Host faellt aus).
+
+Optionen
+  Hyperthreads als pCPU zaehlen   Threads statt Cores als pCPU.
+  Ausgeschaltete VMs mitzaehlen   Ausgeschaltete VMs belegen weiter Kapazitaet.
+  RAM-Overcommit-Faktor           1 = kein Overcommit.
+
+Neue VM(s)
+  T-Shirt-Size waehlen (1:4 / 1:8 / 1:32 vRAM je vCPU) oder vCPU/RAM frei eingeben, dazu die Anzahl.
+  Abweichungen vom Standard werden markiert; ungueltige vRAM-Verhaeltnisse werden als naechstes gueltiges Verhaeltnis abgerechnet.
+
+Cluster-Ratio (pCPU:vCPU)
+  Aus dem Clusternamen: HANA/MAX = 1:1, PERF = 1:2, STD = 1:5, sonst UNBEKANNT = 1:1.
+  Cluster anklicken und "Ratio manuell setzen" waehlen; gilt fuer alle Admins. "Ratio zuruecksetzen" entfernt die Vorgabe.
+
+Spalten
+  Hosts mit genug RAM   Anzahl Hosts, auf denen eine VM dieser RAM-Groesse laufen kann.
+  Passt?                Ja (gruen) / Eingeschraenkt (gelb) / Nein (rot).
+  Eingeschraenkt = nur ein Host hat genug RAM: bei Hostausfall kein HA-Neustart.
+  Beispiel: Eine VM mit 1,3 TB RAM kann auf keinem Host mit 1 TB laufen.
+
+CSV-Export speichert die Tabelle. Daten werden 60 s gecacht; "Aktualisieren" liest neu.

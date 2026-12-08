@@ -1,0 +1,13 @@
+CHANGELOG
+=========
+1.1.0  Funções de escrita
+  - Implementação de VMs a partir de template (verificar, confirmar, criar; regra de RAM do host, datastore, DRS, capacidade)
+  - Criar/alinhar funções, atribuir grupo AD (individual ou em todos os vCenters, com pré-visualização), remover atribuição, pesquisa de grupos AD
+  - A opção de servidor --read-only bloqueia todas as alterações; auditoria no log do servidor
+
+1.0.0  Primeira versão web (só leitura)
+  - Servidor central, início de sessão por admin com conta própria, vários vCenters em paralelo
+  - Capacidade/colocação com N+1, regras de rácio, verificação vRAM, limite de RAM do host (p. ex. VM de 1,3 TB não em host de 1 TB)
+  - Ajuste de VM (verificação), vista de funções com detalhes
+  - Idiomas DE/EN/FR/PT por lista pendente, ajuda por secção (F1), tabelas ordenáveis, registo copiável
+  - Aspeto CGI, modo demo

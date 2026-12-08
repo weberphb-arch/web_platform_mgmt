@@ -1,0 +1,18 @@
+MAIN MENU / CONNECTIONS
+=======================
+After sign-in this page lists all vCenters of the server list with status:
+  green = connected (with version/build), red = failed (with error message).
+
+Sign-in
+  Your AD/vCenter account is used for all vCenters. Your own vCenter permissions apply.
+  The password is not stored; it is only kept in memory for the session and discarded on sign-out or timeout.
+
+Usage
+  - Choose sections with the tabs above.
+  - Language: dropdown at the top right (Deutsch, English, Francais, Portugues).
+  - Help: "?" menu or F1 - shows help for the current section.
+  - Tables: click a column header to sort ascending, click again for descending.
+  - Log at the bottom: text is selectable and copyable (copy selection / copy all / save as file).
+
+Functions: capacity, VM deployment, VM resize (check), roles (view, create/align, assign).
+Changes (deployment, roles) take effect immediately in vCenter with your permissions and are confirmed first. If the server runs with --read-only they are disabled.

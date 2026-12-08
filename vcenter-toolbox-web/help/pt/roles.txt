@@ -1,0 +1,20 @@
+FUNÇÕES
+=======
+Vista de todas as funções dos vCenters ligados, com criar/alinhar e atribuir. As alterações têm efeito imediato no vCenter com as suas permissões; cada ação é confirmada antes e registada no log do servidor.
+
+Estado
+  OK = igual à matriz, Diferente = privilégios em falta ou em excesso,
+  Em falta = a função da matriz não existe, Existente = função fora da matriz.
+
+Vista
+  A pesquisa filtra função, vCenter e atribuições. "Mostrar apenas funções da matriz" oculta as restantes.
+  "Incluir privilégios condicionais" avalia também entradas com símbolo de aviso.
+  Clicar numa linha: detalhes (atribuições, privilégios em falta/em excesso).
+
+Criar / alinhar
+  "Criar / alinhar (seleção)" ou "... todas": as funções em falta são criadas, as diferentes alinhadas. Os privilégios em excesso são removidos; os privilégios de sistema da função mantêm-se. A confirmação indica os números.
+
+Atribuir grupo
+  Selecionar uma linha, "Atribuir grupo ..." - procurar o grupo AD (domínio + parte do nome) e aplicar. A atribuição é feita na raiz do vCenter, opcionalmente propagada. Se o grupo já tiver outra função na raiz, esta é substituída - a confirmação avisa.
+  "Atribuir em todos os vCenters ...": escolher função e grupo; mostra-se uma pré-visualização por vCenter (novo / já existe / substituído / função em falta).
+  Remover: nos detalhes, apagar a atribuição com "Remover" (com confirmação).

@@ -1,0 +1,13 @@
+CHANGELOG
+=========
+1.1.0  Write functions
+  - VM deployment from template (check, confirm, create; host RAM rule, datastore, DRS, capacity)
+  - Create/align roles, assign AD group (single or on all vCenters, with preview), remove assignment, AD group search
+  - Server option --read-only disables all changes; audit in the server log
+
+1.0.0  First web version (read-only)
+  - Central server, per-admin sign-in with own account, several vCenters in parallel
+  - Capacity/placement with N+1, ratio rules, vRAM check, host RAM limit (e.g. 1.3 TB VM not on 1 TB host)
+  - VM resize (check), role view with details
+  - Languages DE/EN/FR/PT via dropdown, help per section (F1), sortable tables, copyable log
+  - CGI look, demo mode

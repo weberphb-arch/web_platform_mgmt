@@ -1,0 +1,13 @@
+CHANGELOG
+=========
+1.1.0  Schreibfunktionen
+  - VM-Deployment aus Template (Prüfen, Bestätigen, Erstellen; Host-RAM-Regel, Datastore, DRS, Kapazität)
+  - Rollen anlegen/angleichen, AD-Gruppe zuweisen (einzeln oder auf allen vCentern, mit Vorschau), Zuweisung entfernen, AD-Gruppensuche
+  - Server-Option --read-only sperrt alle Änderungen; Audit im Server-Log
+
+1.0.0  Erste Web-Version (nur lesend)
+  - Zentraler Server, Anmeldung je Admin mit eigenem Konto, mehrere vCenter parallel
+  - Kapazitaet/Placement mit N+1, Ratio-Regeln, vRAM-Pruefung, Host-RAM-Limit (z. B. 1,3-TB-VM nicht auf 1-TB-Host)
+  - VM-Anpassung (Check), Rollen-Ansicht mit Details
+  - Sprachen DE/EN/FR/PT per Dropdown, Hilfe je Bereich (F1), sortierbare Tabellen, kopierbares Protokoll
+  - CGI-Look, Demo-Modus

@@ -57,7 +57,7 @@ class VsphereConn:
     # ---- Kapazitaet
     def _inventory(self):
         vim, vmodl, si = self._vim, self._vmodl, self._si
-        clusters = _collect(si, vim, vmodl, vim.ClusterComputeResource, ["name", "configurationEx.group"])
+        clusters = _collect(si, vim, vmodl, vim.ClusterComputeResource, ["name", "configurationEx"])
         hosts = _collect(si, vim, vmodl, vim.HostSystem,
                          ["name", "parent", "runtime.connectionState", "hardware.cpuInfo.numCpuCores",
                           "hardware.cpuInfo.numCpuThreads", "hardware.memorySize"])
@@ -70,7 +70,7 @@ class VsphereConn:
     def read_capacity(self) -> list[dict]:
         vim = self._vim
         clusters, hosts, vms = self._inventory()
-        by_cl: dict[str, dict] = {c["_moid"]: {"name": c["name"], "hosts": [], "vms": [], "groups": c.get("configurationEx.group") or []}
+        by_cl: dict[str, dict] = {c["_moid"]: {"name": c["name"], "hosts": [], "vms": [], "groups": getattr(c.get("configurationEx"), "group", None) or []}
                                   for c in clusters}
         host_cl: dict[str, str] = {}
         for h in hosts:
@@ -392,7 +392,11 @@ class VsphereBackend:
 
     def _ctx(self):
         if self.verify_ssl:
-            return ssl.create_default_context(cafile=self.ca_file)
+            # System-Zertifikatsspeicher (unter Windows der Windows-Speicher) UND zusaetzlich das CA-Bundle
+            ctx = ssl.create_default_context()
+            if self.ca_file:
+                ctx.load_verify_locations(cafile=self.ca_file)
+            return ctx
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
         ctx.check_hostname = False
         ctx.verify_mode = ssl.CERT_NONE

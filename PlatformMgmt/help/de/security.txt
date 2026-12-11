@@ -1,0 +1,9 @@
+SICHERHEIT
+
+- Kennwörter: nur im Arbeitsspeicher der Sitzung, nie in Dateien oder im Log. Sitzungs-Timeout Standard 30 Minuten.
+- Für Produktion HTTPS verwenden (--cert/--key oder Reverse Proxy). Ohne HTTPS werden Kennwörter im Klartext übertragen.
+- Anmeldeschutz: 5 Fehlversuche je IP = 10 Minuten Sperre; bei falschem Kennwort wird nur der erste Server angesprochen (Schutz vor AD-Kontosperrung).
+- CSRF-Schutz (Header + SameSite=Strict), strenge Content-Security-Policy, alle Eingaben werden serverseitig geprüft (Namen, Change-Nummer, Hostnamen, Präfixe).
+- PowerShell: Parameter werden als JSON-Literal übergeben, nicht in Befehle eingesetzt. Kennwörter für den zweiten Hop stehen nur im verschlüsselten WinRM-Kanal; ist PowerShell-ScriptBlock-Logging aktiv, können sie im Ereignisprotokoll des SCVMM-Servers erscheinen - dann Kerberos-Delegierung statt --hop-user verwenden.
+- NetBox-Token: nur auf dem Server (Umgebung/Datei), nie im Browser.
+- Mit --read-only sind alle Änderungen gesperrt.

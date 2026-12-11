@@ -1,0 +1,183 @@
+{
+ "_doc": "Menuebaum. 'needs' = Faehigkeit aus den Plattform-Rechten (rights.json: view, resize, deploy, roles, affinity, network, hostsetup, hostupdate, billing); sie gilt fuer die Seite des Knotens, Kinder bleiben unabhaengig sichtbar. 'groups' (optional) = zusaetzliche AD-Gruppen-Beschraenkung fuer den Knoten und alle Kinder. 'page' = vorhandene Funktion (cap, resize, deploy, roles, aff, nb, ns, upd, hu); ohne 'page' = Platzhalter. 'scope': server|desktop = nur VMs mit Server- bzw. Windows-Client-OS. 'template_regex'/'template_exclude' filtern Vorlagen nach Namen. 'category' (firmware|driver|os) bei page upd = nur diese Update-Tabelle; ohne = alle drei.",
+ "show_placeholders": true,
+ "tree": [
+  {
+   "id": "HypervisorPlatform",
+   "page": "roles",
+   "children": [
+    {
+     "id": "HypervisorCluster",
+     "page": "aff",
+     "children": [
+      {
+       "id": "HypervisorRessources",
+       "page": "cap",
+       "needs": "view"
+      },
+      {
+       "id": "HypervisorNetworking",
+       "page": "nb",
+       "needs": "network"
+      },
+      {
+       "id": "HypervisorHosts",
+       "page": "ns",
+       "children": [
+        {
+         "id": "HypervisorHostUpdates",
+         "children": [
+          {
+           "id": "ClusterUpdate",
+           "page": "hu",
+           "needs": "hostupdate"
+          },
+          {
+           "id": "Firmware",
+           "page": "upd",
+           "needs": "view",
+           "category": "firmware"
+          },
+          {
+           "id": "Driver",
+           "page": "upd",
+           "needs": "view",
+           "category": "driver"
+          },
+          {
+           "id": "OS",
+           "page": "upd",
+           "needs": "view",
+           "category": "os"
+          }
+         ],
+         "page": "upd",
+         "needs": "view"
+        }
+       ],
+       "needs": "hostsetup"
+      }
+     ],
+     "needs": "affinity"
+    }
+   ],
+   "needs": "roles"
+  },
+  {
+   "id": "ContainerServices",
+   "children": [
+    {
+     "id": "ContainerDeployment"
+    },
+    {
+     "id": "ContainerNodes"
+    },
+    {
+     "id": "ContainerUpdates"
+    }
+   ]
+  },
+  {
+   "id": "VirtualServers",
+   "children": [
+    {
+     "id": "VirtualServerDeployment",
+     "page": "deploy",
+     "needs": "deploy",
+     "scope": "server",
+     "template_exclude": "windows\\s*(10|11)|w1[01]|win1[01]|client|vdi|horizon|desktop"
+    },
+    {
+     "id": "VirtualHardware",
+     "children": [
+      {
+       "id": "VirtualCompute",
+       "page": "resize",
+       "needs": "resize",
+       "scope": "server"
+      },
+      {
+       "id": "VirtualStorage"
+      },
+      {
+       "id": "VirtualNetwork"
+      }
+     ]
+    },
+    {
+     "id": "VirtualServerUpdates",
+     "children": [
+      {
+       "id": "VirtualHardwareVersion"
+      },
+      {
+       "id": "VirtualServerIntegrationServices"
+      },
+      {
+       "id": "VirtualServerOSUpdates"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "VirtualDesktops",
+   "children": [
+    {
+     "id": "VirtualDesktopDeployment",
+     "page": "deploy",
+     "needs": "deploy",
+     "scope": "desktop",
+     "template_regex": "windows\\s*(10|11)|w1[01]|win1[01]|client|vdi|horizon|desktop"
+    },
+    {
+     "id": "VirtualDesktop",
+     "children": [
+      {
+       "id": "VirtualDesktopHardware",
+       "page": "resize",
+       "needs": "resize",
+       "scope": "desktop"
+      },
+      {
+       "id": "SessionManagement"
+      },
+      {
+       "id": "ProfileManagement"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Billing",
+   "children": [
+    {
+     "id": "RateCards",
+     "needs": "billing"
+    },
+    {
+     "id": "Customer",
+     "children": [
+      {
+       "id": "Service Costs",
+       "children": [
+        {
+         "id": "Detail Compute Costs",
+         "needs": "billing"
+        },
+        {
+         "id": "Detail Storage Costs",
+         "needs": "billing"
+        }
+       ],
+       "needs": "billing"
+      }
+     ],
+     "needs": "billing"
+    }
+   ],
+   "needs": "billing"
+  }
+ ]
+}

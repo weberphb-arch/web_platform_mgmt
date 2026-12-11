@@ -1,0 +1,9 @@
+ROLES
+
+"Refresh" reads the roles of all connected servers. Clicking a row shows details and allows assigning/removing AD groups.
+
+vCenter: roles per matrix (matrix.json) - create missing roles, align differing privileges. Assignment at the root object (optionally propagating).
+SCVMM: user roles <short>_Role_<function> with profile (e.g. Administrator, FabricAdmin) per roles_hv.json. Roles without scope get "All Hosts". The profile of an existing role cannot be changed in SCVMM - delete the role manually and create it again.
+Hyper-V: local groups (Administrators, Hyper-V Administrators, Performance Monitor Users, Event Log Readers) on all cluster nodes; "Different" = nodes have different members. Assign/remove acts on all nodes.
+
+"Assign AD group on all servers": choose function, enter group, preview, then execute (vCenter and SCVMM; Hyper-V groups are maintained individually).

@@ -1,0 +1,25 @@
+UPDATES (Firmware / Treiber / Betriebssystem)
+
+Menü: HypervisorHosts > HypervisorHostUpdates (alle drei Tabellen) bzw. Firmware, Driver, OS (je eine Tabelle).
+Die Seite ist rein lesend. Sie braucht nur das Recht "view" und keine Change-Nummer.
+
+"Update-Scan starten" fragt ab:
+  - OS und Treiber der Hyper-V-/SCVMM-Hosts: Windows Update Agent auf dem Host (per Remote-PowerShell). Es zählt, was der Host
+    selbst konfiguriert hat (Microsoft Update oder eine WSUS-Richtlinie). Es wird nichts heruntergeladen oder installiert.
+  - Optional "Auch Windows-VMs prüfen": dieselbe Suche in laufenden Windows-VMs (WinRM der VM muss erreichbar sein; Limit
+    --updates-max-vms je Verbindung). Nicht erreichbare VMs werden gemeldet.
+  - Firmware (und Treiber) der Server: Dell OpenManage Enterprise (--ome-url). Geräte werden über den Hostnamen (oder per
+    --ome-map) zugeordnet.
+  - ESXi-Hosts: Build-Vergleich mit der Datei esxi-builds.json (--esxi-builds), die ihr selbst pflegt.
+  - CVEs und Score: NVD-API. Ohne API-Key (NVD_API_KEY) sind nur 5 Abfragen je 30 s erlaubt; der erste Scan kann also dauern.
+    Ergebnisse werden in data/nvd-cache.json gemerkt.
+
+Score und Farben (CVSS-Basiswert, höchster Wert der CVEs eines Updates):
+  9,0 - 10  Kritisch (dunkelrot)   7,0 - 8,9  Hoch (orange)   4,0 - 6,9  Mittel (gelb)   unter 4,0  Niedrig (blau)   Kein Score (grau)
+Gibt es keinen CVSS-Wert, wird die Herstellerstufe (MSRC bzw. Dell-Kritikalität) angezeigt und mit * markiert.
+Der Score bewertet die Schwachstelle, nicht die tatsächliche Ausnutzbarkeit bei euch. CVE-Nummern öffnen die NVD-Seite.
+
+Grenzen:
+  - Windows Update nennt CVEs nur, wenn Microsoft sie im Update hinterlegt hat (nicht bei allen).
+  - Dell OME liefert keine CVEs. Sie werden aus der Beschreibung gelesen oder aus --fw-cves ergänzt (eigene Zuordnung nach Komponentenname).
+  - Die Zuordnung ESXi-Build -> CVEs in esxi-builds.json müsst ihr aus den VMware-Release-Notes/Advisories selbst eintragen.

@@ -1,0 +1,7 @@
+{
+ "_doc": "Je Hauptversion (Major.Minor) die Releases mit Build-Nummer, Name und behobenen CVEs (aus den VMware-Advisories). Hosts mit kleinerem Build gelten als nicht aktuell. Werte unten sind PLATZHALTER.",
+ "8.0": {"releases": [
+  {"build": 11111111, "name": "ESXi 8.0 Update X (Platzhalter)", "fixes": ["CVE-0000-00000"]},
+  {"build": 22222222, "name": "ESXi 8.0 Update Y (Platzhalter)", "fixes": []}
+ ]}
+}

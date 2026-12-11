@@ -1,0 +1,7 @@
+NODE SETUP
+
+Richtet einen neuen Hyper-V-Host ein. Die Schritte laufen per Remote-PowerShell auf dem gewählten Verwaltungs-Host (SCVMM-Server), der sich per WinRM mit dem neuen Host verbindet (zweiter Hop - siehe Betrieb/README).
+
+Schritte: Hyper-V-Rolle und Features installieren (Hyper-V, Failover-Clustering, MPIO, DCB) · Firewall-Logging · SCVMM-Firewallregeln · Installationsdateien kopieren · CWA/Flexera-Agent · Dell Networker · Hosts-Datei ergänzen · Neustart.
+Quellordner und Feature-Liste sind vorbelegt (Server-Optionen --ns-source, --ns-features). Das Protokoll läuft live mit; ein Neustart des Zielhosts wird nur auf Wunsch ausgelöst (20 Sekunden Verzögerung).
+Das Setup ändert den Zielhost - Change-Nummer ist Pflicht.

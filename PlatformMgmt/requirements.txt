@@ -1,0 +1,3 @@
+pyvmomi>=8.0.1
+pypsrp>=0.8.1
+# optional: pypsrp[credssp] (--ps-auth credssp) bzw. pypsrp[kerberos] (--ps-auth kerberos, Linux: krb5-Pakete noetig)

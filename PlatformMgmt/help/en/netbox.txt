@@ -1,0 +1,7 @@
+NETBOX → SCVMM
+
+Reads VLANs and IPv4 prefixes from NetBox (read-only) and creates per VLAN in SCVMM: logical network (LN_<tenant>_<name>_<VID>), network site (NETSITE_...), VM network with subnet (VMNET_...) and IP pool (IP_...). Optionally the VLAN is bound to uplink port profiles.
+
+NetBox URL and token live on the server (option --netbox-url, environment variable NETBOX_TOKEN or --netbox-token-file); the token never reaches the browser. The mapping NetBox tenant -> short name is in --netbox-tenant-map (JSON).
+
+Flow: search values (VLAN ID, NetBox ID or name) -> "Load VLANs" -> select rows -> "Check existing" -> change number -> "Create selected". Rows without an IPv4 prefix or tenant cannot be selected; with several prefixes the first is used, IPv6 is ignored. Existing logical networks are skipped.

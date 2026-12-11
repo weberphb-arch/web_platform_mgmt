@@ -1,0 +1,9 @@
+DEPLOYMENT
+
+Server und Cluster wählen, Vorlage, Speicherort und Netzwerk festlegen, Größe und Namen eingeben, "Prüfen (Testlauf)". Erst wenn keine Probleme gemeldet werden, ist "VMs erstellen" aktiv.
+
+vCenter: Klon aus Template; VM-Ordner, Spec, Thin Provisioning.
+SCVMM / Hyper-V: Vorlage = VHDX-Datei im Vorlagenordner (Server-Option --tpl-folder oder Feld "VHDX-Vorlagenordner"); die VM wird aus einer Kopie der VHDX erzeugt (Generation 1/2). "Hochverfügbar" legt sie als Cluster-Rolle an (nur wenn die Verbindung ein Cluster ist). Zielknoten ist der mit dem meisten freien RAM.
+
+Geprüft werden u. a.: Namen (doppelt, >15 Zeichen NetBIOS, vorhanden), Host-RAM, Speicherplatz, DRS, Kapazität (N+1), Platzierung nach Workload, T-Shirt-Size.
+Mehrere VMs: Präfix, Startnummer und Anzahl -> "Namen erzeugen". Jede VM wird einzeln erstellt und einzeln gemeldet.

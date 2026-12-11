@@ -1,0 +1,7 @@
+AFFINITÄT (nur SCVMM)
+
+Cluster wählen, mindestens 2 VMs markieren, Name vergeben.
+  Getrennt = Availability Set in SCVMM: die VMs sollen nicht auf demselben Host laufen.
+  Zusammen = Cluster-Affinitätsregel (SameNode): die VMs sollen auf demselben Host laufen. Benötigt Windows Server 2022+ und die Failover-Cluster-Cmdlets auf dem Verwaltungs-Host (oder einem Cluster-Knoten); die VMs müssen hochverfügbare Cluster-Rollen sein.
+Vor dem Anwenden werden Gegenregeln geprüft (z. B. zwei VMs sollen zusammen laufen, sind aber im selben Availability Set); bei Konflikt kann bewusst fortgefahren werden.
+Die VMs werden nicht automatisch verschoben. Bestehende Regeln lassen sich in der Liste ansehen, Mitglieder entfernen (×) und Cluster-Regeln löschen.

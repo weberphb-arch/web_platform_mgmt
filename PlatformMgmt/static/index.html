@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtualisierungs-Toolbox</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=__V__">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><span class="logo">CGI</span><span id="app-title" data-t="w.title"></span><span class="ver">v__V__</span></div>
+  <div class="spacer"></div>
+  <div id="conns"></div>
+  <select id="lang" aria-label="Language"><option value="de">Deutsch</option><option value="en">English</option><option value="fr">Français</option><option value="pt">Português</option></select>
+  <span id="whoami"></span>
+  <button id="btn-logout" class="ghost" data-t="w.logout"></button>
+</header>
+<div id="banner"></div>
+
+<main id="login-view" hidden>
+  <form id="login-form" class="card narrow" autocomplete="off">
+    <h2 data-t="w.login"></h2>
+    <label><span data-t="w.user"></span><input id="lg-user" name="username" autocomplete="username" required></label>
+    <label><span data-t="w.pass"></span><input id="lg-pass" name="password" type="password" autocomplete="current-password" required></label>
+    <button type="submit" class="primary" data-t="w.login"></button>
+    <p id="lg-err" class="err"></p>
+    <p class="muted" data-t="w.login.hint"></p>
+    <div id="lg-status"></div>
+  </form>
+</main>
+
+<main id="app-view" hidden>
+  <div id="layout"><aside id="side"></aside><section id="page"></section></div>
+</main>
+<script src="app.js?v=__V__"></script>
+</body>
+</html>

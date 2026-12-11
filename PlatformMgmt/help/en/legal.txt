@@ -1,0 +1,5 @@
+LEGAL NOTICE
+
+This toolbox is provided without warranty ("as is"). Use is at your own risk. No liability is accepted for damage caused by its use, in particular by creating, changing or deleting VMs, roles, permissions, networks or hosts. Changes should first be verified in a test environment.
+
+The connection to real vCenter, SCVMM and Hyper-V environments was not tested during development (see README).

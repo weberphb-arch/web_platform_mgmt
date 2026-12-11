@@ -1,0 +1,10 @@
+CAPACITY / VM PLACEMENT (N+1)
+
+Enter the requirement (vCPU, RAM, count) - the table shows per cluster whether the new VMs fit when the largest host fails (N+1).
+
+RATIO pCPU:vCPU by cluster type in the name: HANA/MAX 1:1, PERF 1:2, STD 1:5, otherwise 1:1. Click the ratio to set a manual value (applies to all admins; empty = back to default). Hyper-V clusters usually have no type in the name - set the ratio manually there.
+OVERCOMMIT: factor on vCPU capacity. HYPERTHREADING: count threads instead of cores. COUNT POWERED-OFF VMs: includes powered-off VMs in the usage.
+RESERVE per host (GB): RAM for the host operating system (Hyper-V/SCVMM); deducted from N+1 RAM.
+WORKLOAD: clusters with WIN/UNIX/VDI in the name are preferred for that workload. MIR in the name = mirrored (N+1 per fire section).
+FITS? yes = fits, limited = only on single hosts or tight, no = does not fit.
+T-shirt sizes and vRAM ratios (1:4, 1:8, 1:32) are checked; other sizes are shown with a hint.

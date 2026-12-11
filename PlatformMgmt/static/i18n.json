@@ -1,0 +1,4142 @@
+{
+"btn.connfile": {
+"de": "Mit Server-Liste (Datei) verbinden",
+"en": "Connect using server list (file)",
+"fr": "Se connecter via liste (fichier)",
+"pt": "Ligar com lista de servidores (ficheiro)"
+},
+"btn.connvmm": {
+"de": "Mit SCVMM-Server verbinden",
+"en": "Connect to SCVMM server",
+"fr": "Se connecter au serveur SCVMM",
+"pt": "Ligar ao servidor SCVMM"
+},
+"btn.connhv": {
+"de": "Mit Hyper-V Cluster / Host verbinden",
+"en": "Connect to Hyper-V cluster / host",
+"fr": "Se connecter au cluster / hôte Hyper-V",
+"pt": "Ligar ao cluster / anfitrião Hyper-V"
+},
+"btn.disc": {
+"de": "Verbindung trennen",
+"en": "Disconnect",
+"fr": "Déconnecter",
+"pt": "Desligar"
+},
+"btn.discall": {
+"de": "Alle trennen",
+"en": "Disconnect all",
+"fr": "Tout déconnecter",
+"pt": "Desligar tudo"
+},
+"btn.credreset": {
+"de": "Anmeldedaten zurücksetzen",
+"en": "Reset credentials",
+"fr": "Réinitialiser les identifiants",
+"pt": "Repor credenciais"
+},
+"chk.altcred": {
+"de": "Alternative Anmeldedaten verwenden (statt aktuellem Windows-Konto)",
+"en": "Use alternative credentials (instead of current Windows account)",
+"fr": "Utiliser d'autres identifiants (au lieu du compte Windows actuel)",
+"pt": "Usar credenciais alternativas (em vez da conta Windows atual)"
+},
+"lbl.log": {
+"de": "Protokoll",
+"en": "Log",
+"fr": "Journal",
+"pt": "Registo"
+},
+"btn.apply": {
+"de": "Übernehmen",
+"en": "Apply",
+"fr": "Appliquer",
+"pt": "Aplicar"
+},
+"btn.cancel": {
+"de": "Abbrechen",
+"en": "Cancel",
+"fr": "Annuler",
+"pt": "Cancelar"
+},
+"btn.save": {
+"de": "Speichern",
+"en": "Save",
+"fr": "Enregistrer",
+"pt": "Guardar"
+},
+"btn.preview": {
+"de": "Vorschau",
+"en": "Preview",
+"fr": "Aperçu",
+"pt": "Pré-visualização"
+},
+"btn.refresh": {
+"de": "Aktualisieren",
+"en": "Refresh",
+"fr": "Actualiser",
+"pt": "Atualizar"
+},
+"btn.csv": {
+"de": "CSV-Export",
+"en": "CSV export",
+"fr": "Export CSV",
+"pt": "Exportar CSV"
+},
+"btn.setratio": {
+"de": "Ratio manuell setzen...",
+"en": "Set ratio manually...",
+"fr": "Définir le ratio manuellement...",
+"pt": "Definir rácio manualmente..."
+},
+"btn.setratio.short": {
+"de": "Ratio manuell setzen",
+"en": "Set ratio manually",
+"fr": "Définir le ratio manuellement",
+"pt": "Definir rácio manualmente"
+},
+"btn.resetratio": {
+"de": "Ratio zurücksetzen",
+"en": "Reset ratio",
+"fr": "Réinitialiser le ratio",
+"pt": "Repor rácio"
+},
+"btn.depplan": {
+"de": "VM-Deployment mit Planung",
+"en": "VM deployment with plan",
+"fr": "Déploiement de VM avec plan",
+"pt": "Implementação de VMs com plano"
+},
+"btn.checkplace": {
+"de": "Platzierung prüfen",
+"en": "Check placement",
+"fr": "Vérifier le placement",
+"pt": "Verificar colocação"
+},
+"btn.check": {
+"de": "Prüfen (Testlauf)",
+"en": "Check (dry run)",
+"fr": "Vérifier (test à blanc)",
+"pt": "Verificar (simulação)"
+},
+"btn.deploy": {
+"de": "VMs erstellen",
+"en": "Create VMs",
+"fr": "Créer les VM",
+"pt": "Criar VMs"
+},
+"btn.genames": {
+"de": "Namen erzeugen",
+"en": "Generate names",
+"fr": "Générer les noms",
+"pt": "Gerar nomes"
+},
+"btn.load": {
+"de": "Laden",
+"en": "Load",
+"fr": "Charger",
+"pt": "Carregar"
+},
+"btn.checkcap": {
+"de": "Kapazität prüfen",
+"en": "Check capacity",
+"fr": "Vérifier la capacité",
+"pt": "Verificar capacidade"
+},
+"btn.search": {
+"de": "Suchen",
+"en": "Search",
+"fr": "Rechercher",
+"pt": "Pesquisar"
+},
+"btn.searchgroup": {
+"de": "Suchen...",
+"en": "Search...",
+"fr": "Rechercher...",
+"pt": "Pesquisar..."
+},
+"btn.applysel": {
+"de": "Auswahl anwenden",
+"en": "Apply selection",
+"fr": "Appliquer la sélection",
+"pt": "Aplicar seleção"
+},
+"btn.applyall": {
+"de": "Alle abweichenden anwenden",
+"en": "Apply all differing",
+"fr": "Appliquer toutes les différences",
+"pt": "Aplicar todas as diferenças"
+},
+"btn.applyroles": {
+"de": "Rollen anwenden",
+"en": "Apply roles",
+"fr": "Appliquer les rôles",
+"pt": "Aplicar funções"
+},
+"btn.assign": {
+"de": "AD-Gruppe zuweisen",
+"en": "Assign AD group",
+"fr": "Attribuer un groupe AD",
+"pt": "Atribuir grupo AD"
+},
+"btn.assign.dots": {
+"de": "AD-Gruppe zuweisen...",
+"en": "Assign AD group...",
+"fr": "Attribuer un groupe AD...",
+"pt": "Atribuir grupo AD..."
+},
+"btn.remove.short": {
+"de": "AD-Gruppe entfernen",
+"en": "Remove AD group",
+"fr": "Retirer un groupe AD",
+"pt": "Remover grupo AD"
+},
+"btn.remove.dots": {
+"de": "AD-Gruppe entfernen...",
+"en": "Remove AD group...",
+"fr": "Retirer un groupe AD...",
+"pt": "Remover grupo AD..."
+},
+"btn.assignall.short": {
+"de": "AD-Gruppe auf allen Servern zuweisen",
+"en": "Assign AD group on all servers",
+"fr": "Attribuer le groupe AD sur tous les serveurs",
+"pt": "Atribuir grupo AD em todos os servidores"
+},
+"btn.assignall.dots": {
+"de": "AD-Gruppe auf allen Servern zuweisen...",
+"en": "Assign AD group on all servers...",
+"fr": "Attribuer le groupe AD sur tous les serveurs...",
+"pt": "Atribuir grupo AD em todos os servidores..."
+},
+"chk.ht": {
+"de": "Hyperthreading berücksichtigen (Threads statt Cores)",
+"en": "Include hyperthreading (threads instead of cores)",
+"fr": "Tenir compte de l'hyperthreading (threads au lieu de cœurs)",
+"pt": "Considerar hyperthreading (threads em vez de cores)"
+},
+"chk.ht.short": {
+"de": "Hyperthreading berücksichtigen",
+"en": "Include hyperthreading",
+"fr": "Tenir compte de l'hyperthreading",
+"pt": "Considerar hyperthreading"
+},
+"chk.off": {
+"de": "Ausgeschaltete VMs mitzählen",
+"en": "Count powered-off VMs",
+"fr": "Compter les VM éteintes",
+"pt": "Contar VMs desligadas"
+},
+"chk.ha": {
+"de": "Hochverfügbar (Cluster-Rolle)",
+"en": "Highly available (cluster role)",
+"fr": "Haute disponibilité (rôle de cluster)",
+"pt": "Alta disponibilidade (função de cluster)"
+},
+"chk.poweron": {
+"de": "Nach dem Erstellen einschalten",
+"en": "Power on after creation",
+"fr": "Démarrer après la création",
+"pt": "Ligar após a criação"
+},
+"chk.matrixonly": {
+"de": "Nur Matrix-Rollen",
+"en": "Matrix roles only",
+"fr": "Rôles de la matrice uniquement",
+"pt": "Apenas funções da matriz"
+},
+"lbl.oc": {
+"de": "Overcommit (vCPU):",
+"en": "Overcommit (vCPU):",
+"fr": "Surallocation (vCPU) :",
+"pt": "Overcommit (vCPU):"
+},
+"lbl.reserve": {
+"de": "Reserve je Host (GB RAM):",
+"en": "Reserve per host (GB RAM):",
+"fr": "Réserve par hôte (Go RAM) :",
+"pt": "Reserva por anfitrião (GB RAM):"
+},
+"lbl.newvm": {
+"de": "Neue VM:",
+"en": "New VM:",
+"fr": "Nouvelle VM :",
+"pt": "Nova VM:"
+},
+"lbl.vcpu": {
+"de": "vCPU:",
+"en": "vCPU:",
+"fr": "vCPU :",
+"pt": "vCPU:"
+},
+"lbl.ram": {
+"de": "RAM (GB):",
+"en": "RAM (GB):",
+"fr": "RAM (Go) :",
+"pt": "RAM (GB):"
+},
+"lbl.count": {
+"de": "Anzahl:",
+"en": "Count:",
+"fr": "Nombre :",
+"pt": "Quantidade:"
+},
+"lbl.server": {
+"de": "Server:",
+"en": "Server:",
+"fr": "Serveur :",
+"pt": "Servidor:"
+},
+"lbl.cluster": {
+"de": "Cluster:",
+"en": "Cluster:",
+"fr": "Cluster :",
+"pt": "Cluster:"
+},
+"lbl.template": {
+"de": "Vorlage:",
+"en": "Template:",
+"fr": "Modèle :",
+"pt": "Modelo:"
+},
+"lbl.store": {
+"de": "Speicherort:",
+"en": "Storage:",
+"fr": "Stockage :",
+"pt": "Armazenamento:"
+},
+"lbl.network": {
+"de": "Netzwerk:",
+"en": "Network:",
+"fr": "Réseau :",
+"pt": "Rede:"
+},
+"lbl.tplfolder": {
+"de": "VHDX-Vorlagenordner:",
+"en": "VHDX template folder:",
+"fr": "Dossier des modèles VHDX :",
+"pt": "Pasta de modelos VHDX:"
+},
+"lbl.generation": {
+"de": "Generation (VHDX):",
+"en": "Generation (VHDX):",
+"fr": "Génération (VHDX) :",
+"pt": "Geração (VHDX):"
+},
+"lbl.tshirt": {
+"de": "T-Shirt-Size:",
+"en": "T-shirt size:",
+"fr": "Taille T-shirt :",
+"pt": "Tamanho T-shirt:"
+},
+"lbl.vcpuram": {
+"de": "vCPU / RAM (GB):",
+"en": "vCPU / RAM (GB):",
+"fr": "vCPU / RAM (Go) :",
+"pt": "vCPU / RAM (GB):"
+},
+"lbl.vmcount": {
+"de": "Anzahl VMs:",
+"en": "Number of VMs:",
+"fr": "Nombre de VM :",
+"pt": "Número de VMs:"
+},
+"lbl.prefix": {
+"de": "Namenspräfix:",
+"en": "Name prefix:",
+"fr": "Préfixe de nom :",
+"pt": "Prefixo do nome:"
+},
+"lbl.startdigits": {
+"de": "Startnummer:",
+"en": "Start number:",
+"fr": "Numéro de départ :",
+"pt": "Número inicial:"
+},
+"lbl.vmnames": {
+"de": "VM-Namen (einer pro Zeile):",
+"en": "VM names (one per line):",
+"fr": "Noms de VM (un par ligne) :",
+"pt": "Nomes das VMs (um por linha):"
+},
+"lbl.notes": {
+"de": "Hinweis: Namen max. 15 Zeichen (NetBIOS).",
+"en": "Note: names max. 15 characters (NetBIOS).",
+"fr": "Remarque : noms de 15 caractères max. (NetBIOS).",
+"pt": "Nota: nomes com máx. 15 caracteres (NetBIOS)."
+},
+"lbl.type": {
+"de": "Typ",
+"en": "Type",
+"fr": "Type",
+"pt": "Tipo"
+},
+"lbl.vmname": {
+"de": "VM-Name:",
+"en": "VM name:",
+"fr": "Nom de la VM :",
+"pt": "Nome da VM:"
+},
+"lbl.newsize": {
+"de": "Neue Größe:",
+"en": "New size:",
+"fr": "Nouvelle taille :",
+"pt": "Novo tamanho:"
+},
+"lbl.domain": {
+"de": "Domäne:",
+"en": "Domain:",
+"fr": "Domaine :",
+"pt": "Domínio:"
+},
+"lbl.adgroup": {
+"de": "AD-Gruppe (DOMÄNE\\Gruppe):",
+"en": "AD group (DOMAIN\\Group):",
+"fr": "Groupe AD (DOMAINE\\Groupe) :",
+"pt": "Grupo AD (DOMÍNIO\\Grupo):"
+},
+"lbl.rolefunc": {
+"de": "Rolle:",
+"en": "Role:",
+"fr": "Rôle :",
+"pt": "Função:"
+},
+"lbl.prefix.role": {
+"de": "Präfix für Rollennamen (optional):",
+"en": "Prefix for role names (optional):",
+"fr": "Préfixe des noms de rôle (facultatif) :",
+"pt": "Prefixo dos nomes das funções (opcional):"
+},
+"lbl.search": {
+"de": "Suche / Filter:",
+"en": "Search / filter:",
+"fr": "Recherche / filtre :",
+"pt": "Pesquisa / filtro:"
+},
+"lbl.selection": {
+"de": "Auswahl:",
+"en": "Selection:",
+"fr": "Sélection :",
+"pt": "Seleção:"
+},
+"chk.capcpu": {
+"de": "Cluster hat nur {1} freie vCPU, benötigt werden {0}.",
+"en": "Cluster has only {1} free vCPU, {0} required.",
+"fr": "Le cluster n'a que {1} vCPU libres, {0} requis.",
+"pt": "O cluster tem apenas {1} vCPU livres, são necessários {0}."
+},
+"chk.capram": {
+"de": "Cluster hat nur {1} GB freien RAM, benötigt werden {0} GB.",
+"en": "Cluster has only {1} GB free RAM, {0} GB required.",
+"fr": "Le cluster n'a que {1} Go de RAM libre, {0} Go requis.",
+"pt": "O cluster tem apenas {1} GB de RAM livre, são necessários {0} GB."
+},
+"chk.capnone": {
+"de": "Keine Kapazitätsdaten für diesen Cluster verfügbar.",
+"en": "No capacity data available for this cluster.",
+"fr": "Aucune donnée de capacité disponible pour ce cluster.",
+"pt": "Sem dados de capacidade para este cluster."
+},
+"chk.capnotfound": {
+"de": "Cluster in den Kapazitätsdaten nicht gefunden.",
+"en": "Cluster not found in capacity data.",
+"fr": "Cluster introuvable dans les données de capacité.",
+"pt": "Cluster não encontrado nos dados de capacidade."
+},
+"chk.checkerr": {
+"de": "Prüfung fehlgeschlagen: {0}",
+"en": "Check failed: {0}",
+"fr": "Échec de la vérification : {0}",
+"pt": "A verificação falhou: {0}"
+},
+"chk.dups": {
+"de": "Doppelte Namen in der Liste: {0}",
+"en": "Duplicate names in the list: {0}",
+"fr": "Noms en double dans la liste : {0}",
+"pt": "Nomes duplicados na lista: {0}"
+},
+"chk.exist": {
+"de": "VM(s) existieren bereits: {0}",
+"en": "VM(s) already exist: {0}",
+"fr": "VM déjà existantes : {0}",
+"pt": "VM(s) já existem: {0}"
+},
+"chk.name15": {
+"de": "Name länger als 15 Zeichen (NetBIOS): {0}",
+"en": "Name longer than 15 characters (NetBIOS): {0}",
+"fr": "Nom de plus de 15 caractères (NetBIOS) : {0}",
+"pt": "Nome com mais de 15 caracteres (NetBIOS): {0}"
+},
+"chk.nocluster": {
+"de": "Kein Cluster bzw. Host ausgewählt.",
+"en": "No cluster or host selected.",
+"fr": "Aucun cluster ou hôte sélectionné.",
+"pt": "Nenhum cluster ou anfitrião selecionado."
+},
+"chk.nocluster.ha": {
+"de": "Hochverfügbarkeit nicht möglich: die Verbindung ist kein Cluster - VM wird nicht als Cluster-Rolle angelegt.",
+"en": "High availability not possible: the connection is not a cluster - VM will not be created as cluster role.",
+"fr": "Haute disponibilité impossible : la connexion n'est pas un cluster - la VM ne sera pas créée comme rôle de cluster.",
+"pt": "Alta disponibilidade não possível: a ligação não é um cluster - a VM não será criada como função de cluster."
+},
+"chk.nohost": {
+"de": "Kein Host verfügbar.",
+"en": "No host available.",
+"fr": "Aucun hôte disponible.",
+"pt": "Nenhum anfitrião disponível."
+},
+"chk.nonames": {
+"de": "Keine VM-Namen angegeben.",
+"en": "No VM names given.",
+"fr": "Aucun nom de VM indiqué.",
+"pt": "Nenhum nome de VM indicado."
+},
+"chk.nostore": {
+"de": "Kein Speicherort angegeben.",
+"en": "No storage location given.",
+"fr": "Aucun emplacement de stockage indiqué.",
+"pt": "Nenhum local de armazenamento indicado."
+},
+"chk.notpl": {
+"de": "Keine Vorlage ausgewählt.",
+"en": "No template selected.",
+"fr": "Aucun modèle sélectionné.",
+"pt": "Nenhum modelo selecionado."
+},
+"chk.size": {
+"de": "Größe: {0}",
+"en": "Size: {0}",
+"fr": "Taille : {0}",
+"pt": "Tamanho: {0}"
+},
+"rs.cur": {
+"de": "aktuell",
+"en": "current",
+"fr": "actuel",
+"pt": "atual"
+},
+"rs.new": {
+"de": "neu",
+"en": "new",
+"fr": "nouveau",
+"pt": "novo"
+},
+"rs.freeincl": {
+"de": "frei (inkl. dieser VM)",
+"en": "free (incl. this VM)",
+"fr": "libre (VM incluse)",
+"pt": "livre (incl. esta VM)"
+},
+"rs.after": {
+"de": "danach",
+"en": "after",
+"fr": "après",
+"pt": "depois"
+},
+"rs.ok": {
+"de": "OK",
+"en": "OK",
+"fr": "OK",
+"pt": "OK"
+},
+"rs.notenough": {
+"de": "NICHT AUSREICHEND",
+"en": "NOT ENOUGH",
+"fr": "INSUFFISANT",
+"pt": "INSUFICIENTE"
+},
+"rs.cluster": {
+"de": "Cluster {0}  (Typ {1}, pCPU:vCPU 1:{2}, {3} von {4} Hosts aktiv)",
+"en": "Cluster {0}  (type {1}, pCPU:vCPU 1:{2}, {3} of {4} hosts active)",
+"fr": "Cluster {0}  (type {1}, pCPU:vCPU 1:{2}, {3} hôtes actifs sur {4})",
+"pt": "Cluster {0}  (tipo {1}, pCPU:vCPU 1:{2}, {3} de {4} anfitriões ativos)"
+},
+"rs.cur1": {
+"de": "VM {0}  (Server {1}, Status {2})",
+"en": "VM {0}  (server {1}, state {2})",
+"fr": "VM {0}  (serveur {1}, état {2})",
+"pt": "VM {0}  (servidor {1}, estado {2})"
+},
+"rs.cur2": {
+"de": "Cluster: {0}",
+"en": "Cluster: {0}",
+"fr": "Cluster : {0}",
+"pt": "Cluster: {0}"
+},
+"rs.cur3": {
+"de": "Aktuell: {0} vCPU / {1} GB RAM  -  {2}",
+"en": "Current: {0} vCPU / {1} GB RAM  -  {2}",
+"fr": "Actuel : {0} vCPU / {1} Go RAM  -  {2}",
+"pt": "Atual: {0} vCPU / {1} GB RAM  -  {2}"
+},
+"rs.fits": {
+"de": "Die Änderung passt in den Cluster (N+1).",
+"en": "The change fits into the cluster (N+1).",
+"fr": "La modification tient dans le cluster (N+1).",
+"pt": "A alteração cabe no cluster (N+1)."
+},
+"rs.nofit": {
+"de": "Die Änderung passt NICHT in den Cluster.",
+"en": "The change does NOT fit into the cluster.",
+"fr": "La modification ne tient PAS dans le cluster.",
+"pt": "A alteração NÃO cabe no cluster."
+},
+"rs.hints": {
+"de": "Hinweise:",
+"en": "Notes:",
+"fr": "Remarques :",
+"pt": "Notas:"
+},
+"rs.h.ram": {
+"de": "Neue RAM-Größe ({0} GB) übersteigt den größten Host ({1} GB).",
+"en": "New RAM size ({0} GB) exceeds the largest host ({1} GB).",
+"fr": "La nouvelle taille de RAM ({0} Go) dépasse le plus grand hôte ({1} Go).",
+"pt": "O novo tamanho de RAM ({0} GB) excede o maior anfitrião ({1} GB)."
+},
+"rs.h.cpu": {
+"de": "Neue vCPU-Anzahl ({0}) übersteigt die Threads des größten Hosts ({1}).",
+"en": "New vCPU count ({0}) exceeds the threads of the largest host ({1}).",
+"fr": "Le nouveau nombre de vCPU ({0}) dépasse les threads du plus grand hôte ({1}).",
+"pt": "O novo número de vCPU ({0}) excede os threads do maior anfitrião ({1})."
+},
+"rs.h.size": {
+"de": "Größe: {0}",
+"en": "Size: {0}",
+"fr": "Taille : {0}",
+"pt": "Tamanho: {0}"
+},
+"rs.h.off": {
+"de": "VM ist ausgeschaltet und zählt nicht zur Belegung - Prüfung erfolgt als Neuzugang.",
+"en": "VM is powered off and not counted as used - checked as a new addition.",
+"fr": "La VM est éteinte et n'est pas comptée - contrôle comme nouvel ajout.",
+"pt": "A VM está desligada e não conta como ocupada - verificada como nova adição."
+},
+"rs.h.on": {
+"de": "Eine Änderung von vCPU/RAM erfordert bei laufenden VMs ggf. einen Neustart.",
+"en": "Changing vCPU/RAM may require a restart for running VMs.",
+"fr": "Modifier vCPU/RAM peut nécessiter un redémarrage pour les VM en cours d'exécution.",
+"pt": "Alterar vCPU/RAM pode exigir reinício nas VMs em execução."
+},
+"rs.h.n1": {
+"de": "Weniger als 2 aktive Hosts - N+1 ist nicht gegeben.",
+"en": "Fewer than 2 active hosts - N+1 is not given.",
+"fr": "Moins de 2 hôtes actifs - N+1 n'est pas assuré.",
+"pt": "Menos de 2 anfitriões ativos - N+1 não está garantido."
+},
+"st.ready": {
+"de": "Bereit.",
+"en": "Ready.",
+"fr": "Prêt.",
+"pt": "Pronto."
+},
+"st.error": {
+"de": "Fehler: {0}",
+"en": "Error: {0}",
+"fr": "Erreur : {0}",
+"pt": "Erro: {0}"
+},
+"st.cancelled": {
+"de": "Abgebrochen.",
+"en": "Cancelled.",
+"fr": "Annulé.",
+"pt": "Cancelado."
+},
+"st.reading": {
+"de": "Lese {0} ({1}/{2}) ...",
+"en": "Reading {0} ({1}/{2}) ...",
+"fr": "Lecture de {0} ({1}/{2}) ...",
+"pt": "A ler {0} ({1}/{2}) ..."
+},
+"st.capdone": {
+"de": "{0} Cluster/Hosts von {1} Verbindung(en) - Stand {2}",
+"en": "{0} clusters/hosts from {1} connection(s) - as of {2}",
+"fr": "{0} clusters/hôtes de {1} connexion(s) - état au {2}",
+"pt": "{0} clusters/anfitriões de {1} ligação(ões) - estado a {2}"
+},
+"st.noratio": {
+"de": "Kein Ratio-Wert eingegeben.",
+"en": "No ratio value entered.",
+"fr": "Aucune valeur de ratio saisie.",
+"pt": "Nenhum valor de rácio introduzido."
+},
+"st.ratioset": {
+"de": "Ratio für {0} auf 1:{1} gesetzt (gespeichert in {2}).",
+"en": "Ratio for {0} set to 1:{1} (saved in {2}).",
+"fr": "Ratio de {0} défini sur 1:{1} (enregistré dans {2}).",
+"pt": "Rácio de {0} definido para 1:{1} (guardado em {2})."
+},
+"st.ratioreset": {
+"de": "Manuelles Ratio zurückgesetzt.",
+"en": "Manual ratio reset.",
+"fr": "Ratio manuel réinitialisé.",
+"pt": "Rácio manual reposto."
+},
+"st.hits": {
+"de": "{0} Treffer.",
+"en": "{0} hit(s).",
+"fr": "{0} résultat(s).",
+"pt": "{0} resultado(s)."
+},
+"st.searchin": {
+"de": "Suche in {0} ...",
+"en": "Searching in {0} ...",
+"fr": "Recherche dans {0} ...",
+"pt": "A pesquisar em {0} ..."
+},
+"st.readcluster": {
+"de": "Lese Clusterdaten für {0} ...",
+"en": "Reading cluster data for {0} ...",
+"fr": "Lecture des données du cluster {0} ...",
+"pt": "A ler dados do cluster {0} ..."
+},
+"st.checked": {
+"de": "Kapazitätsprüfung abgeschlossen ({0}).",
+"en": "Capacity check completed ({0}).",
+"fr": "Contrôle de capacité terminé ({0}).",
+"pt": "Verificação de capacidade concluída ({0})."
+},
+"st.readroles": {
+"de": "Lese Rollen von {0} ...",
+"en": "Reading roles from {0} ...",
+"fr": "Lecture des rôles de {0} ...",
+"pt": "A ler funções de {0} ..."
+},
+"st.rolesdone": {
+"de": "{0} Rollen auf {1} Server(n) gelesen - Stand {2}",
+"en": "{0} roles read on {1} server(s) - as of {2}",
+"fr": "{0} rôles lus sur {1} serveur(s) - état au {2}",
+"pt": "{0} funções lidas em {1} servidor(es) - estado a {2}"
+},
+"st.rolesapplied": {
+"de": "{0} Rolle(n) angewendet ({1}).",
+"en": "{0} role(s) applied ({1}).",
+"fr": "{0} rôle(s) appliqué(s) ({1}).",
+"pt": "{0} função(ões) aplicada(s) ({1})."
+},
+"st.assigned": {
+"de": "Gruppe {0} der Rolle {1} auf {2} zugewiesen.",
+"en": "Group {0} assigned to role {1} on {2}.",
+"fr": "Groupe {0} attribué au rôle {1} sur {2}.",
+"pt": "Grupo {0} atribuído à função {1} em {2}."
+},
+"st.assignedall": {
+"de": "Gruppe {0} auf {1} Server(n) zugewiesen ({2}).",
+"en": "Group {0} assigned on {1} server(s) ({2}).",
+"fr": "Groupe {0} attribué sur {1} serveur(s) ({2}).",
+"pt": "Grupo {0} atribuído em {1} servidor(es) ({2})."
+},
+"st.removed": {
+"de": "Gruppe {0} aus Rolle {1} entfernt.",
+"en": "Group {0} removed from role {1}.",
+"fr": "Groupe {0} retiré du rôle {1}.",
+"pt": "Grupo {0} removido da função {1}."
+},
+"st.notassigned": {
+"de": "Gruppe {0} ist dieser Rolle nicht zugewiesen.",
+"en": "Group {0} is not assigned to this role.",
+"fr": "Le groupe {0} n'est pas attribué à ce rôle.",
+"pt": "O grupo {0} não está atribuído a esta função."
+},
+"st.adhits": {
+"de": "{0} Gruppe(n) in {1} gefunden.",
+"en": "{0} group(s) found in {1}.",
+"fr": "{0} groupe(s) trouvé(s) dans {1}.",
+"pt": "{0} grupo(s) encontrado(s) em {1}."
+},
+"role.desc": {
+"de": "Angelegt durch die Hyper-V Toolbox (CGI-Rollenmatrix)",
+"en": "Created by the Hyper-V Toolbox (CGI role matrix)",
+"fr": "Créé par la Hyper-V Toolbox (matrice de rôles CGI)",
+"pt": "Criado pela Hyper-V Toolbox (matriz de funções CGI)"
+},
+"role.noscope": {
+"de": "Rolle hat keinen Geltungsbereich (Scope).",
+"en": "Role has no scope.",
+"fr": "Le rôle n'a pas d'étendue (scope).",
+"pt": "A função não tem âmbito (scope)."
+},
+"role.profilediff": {
+"de": "Profil ist {0}, Soll {1}.",
+"en": "Profile is {0}, expected {1}.",
+"fr": "Le profil est {0}, attendu {1}.",
+"pt": "O perfil é {0}, esperado {1}."
+},
+"role.profilefix": {
+"de": "Das Profil einer bestehenden SCVMM-Rolle ({0}) kann nicht geändert werden (Soll: {1}). Rolle bitte manuell neu anlegen.",
+"en": "The profile of an existing SCVMM role ({0}) cannot be changed (expected: {1}). Please recreate the role manually.",
+"fr": "Le profil d'un rôle SCVMM existant ({0}) ne peut pas être modifié (attendu : {1}). Veuillez recréer le rôle manuellement.",
+"pt": "O perfil de uma função SCVMM existente ({0}) não pode ser alterado (esperado: {1}). Recrie a função manualmente."
+},
+"role.d.server": {
+"de": "Server:  {0}",
+"en": "Server:  {0}",
+"fr": "Serveur :  {0}",
+"pt": "Servidor:  {0}"
+},
+"role.d.role": {
+"de": "Rolle:   {0}",
+"en": "Role:    {0}",
+"fr": "Rôle :   {0}",
+"pt": "Função:  {0}"
+},
+"role.d.status": {
+"de": "Status:  {0}",
+"en": "Status:  {0}",
+"fr": "État :    {0}",
+"pt": "Estado:  {0}"
+},
+"role.d.profile": {
+"de": "Profil:  {0}",
+"en": "Profile: {0}",
+"fr": "Profil :  {0}",
+"pt": "Perfil:  {0}"
+},
+"role.d.members": {
+"de": "Zuweisungen ({0}):",
+"en": "Assignments ({0}):",
+"fr": "Attributions ({0}) :",
+"pt": "Atribuições ({0}):"
+},
+"role.d.nodes": {
+"de": "Knoten erreicht: {0}",
+"en": "Nodes reached: {0}",
+"fr": "Nœuds atteints : {0}",
+"pt": "Nós alcançados: {0}"
+},
+"vram.ok": {
+"de": "vRAM-Ratio 1:{0} (zulässig)",
+"en": "vRAM ratio 1:{0} (allowed)",
+"fr": "Ratio vRAM 1:{0} (autorisé)",
+"pt": "Rácio vRAM 1:{0} (permitido)"
+},
+"vram.billed": {
+"de": "vRAM-Ratio nicht zulässig - wird als 1:{0} abgerechnet ({1} vCPU x {0} = {2} GB)",
+"en": "vRAM ratio not allowed - billed as 1:{0} ({1} vCPU x {0} = {2} GB)",
+"fr": "Ratio vRAM non autorisé - facturé comme 1:{0} ({1} vCPU x {0} = {2} Go)",
+"pt": "Rácio vRAM não permitido - faturado como 1:{0} ({1} vCPU x {0} = {2} GB)"
+},
+"vram.toomuch": {
+"de": "vRAM-Ratio über 1:32 - nicht zulässig",
+"en": "vRAM ratio above 1:32 - not allowed",
+"fr": "Ratio vRAM supérieur à 1:32 - non autorisé",
+"pt": "Rácio vRAM acima de 1:32 - não permitido"
+},
+"size.tshirt": {
+"de": "T-Shirt-Size {0}; {1}",
+"en": "T-shirt size {0}; {1}",
+"fr": "Taille T-shirt {0} ; {1}",
+"pt": "Tamanho T-shirt {0}; {1}"
+},
+"size.custom.warn": {
+"de": "Keine Standard-T-Shirt-Size; {0}",
+"en": "Not a standard T-shirt size; {0}",
+"fr": "Pas une taille T-shirt standard ; {0}",
+"pt": "Não é um tamanho T-shirt padrão; {0}"
+},
+"size.custom.bad": {
+"de": "Keine Standard-T-Shirt-Size und {0}",
+"en": "Not a standard T-shirt size and {0}",
+"fr": "Pas une taille T-shirt standard et {0}",
+"pt": "Não é um tamanho T-shirt padrão e {0}"
+},
+"col.Server": {
+"de": "Server",
+"en": "Server",
+"fr": "Serveur",
+"pt": "Servidor"
+},
+"col.Cluster": {
+"de": "Cluster",
+"en": "Cluster",
+"fr": "Cluster",
+"pt": "Cluster"
+},
+"col.Typ": {
+"de": "Typ",
+"en": "Type",
+"fr": "Type",
+"pt": "Tipo"
+},
+"col.Ratio": {
+"de": "Ratio",
+"en": "Ratio",
+"fr": "Ratio",
+"pt": "Rácio"
+},
+"col.Ratio aktuell": {
+"de": "Ratio aktuell",
+"en": "Current ratio",
+"fr": "Ratio actuel",
+"pt": "Rácio atual"
+},
+"col.Hosts": {
+"de": "Hosts",
+"en": "Hosts",
+"fr": "Hôtes",
+"pt": "Anfitriões"
+},
+"col.Hosts aktiv": {
+"de": "Hosts aktiv",
+"en": "Active hosts",
+"fr": "Hôtes actifs",
+"pt": "Anfitriões ativos"
+},
+"col.pCPU gesamt": {
+"de": "pCPU gesamt",
+"en": "pCPU total",
+"fr": "pCPU total",
+"pt": "pCPU total"
+},
+"col.pCPU N+1": {
+"de": "pCPU N+1",
+"en": "pCPU N+1",
+"fr": "pCPU N+1",
+"pt": "pCPU N+1"
+},
+"col.vCPU max": {
+"de": "vCPU max",
+"en": "vCPU max",
+"fr": "vCPU max",
+"pt": "vCPU máx"
+},
+"col.vCPU belegt": {
+"de": "vCPU belegt",
+"en": "vCPU used",
+"fr": "vCPU utilisés",
+"pt": "vCPU usados"
+},
+"col.vCPU frei": {
+"de": "vCPU frei",
+"en": "vCPU free",
+"fr": "vCPU libres",
+"pt": "vCPU livres"
+},
+"col.RAM gesamt GB": {
+"de": "RAM gesamt GB",
+"en": "RAM total GB",
+"fr": "RAM totale Go",
+"pt": "RAM total GB"
+},
+"col.RAM N+1 GB": {
+"de": "RAM N+1 GB",
+"en": "RAM N+1 GB",
+"fr": "RAM N+1 Go",
+"pt": "RAM N+1 GB"
+},
+"col.RAM belegt GB": {
+"de": "RAM belegt GB",
+"en": "RAM used GB",
+"fr": "RAM utilisée Go",
+"pt": "RAM usada GB"
+},
+"col.RAM frei GB": {
+"de": "RAM frei GB",
+"en": "RAM free GB",
+"fr": "RAM libre Go",
+"pt": "RAM livre GB"
+},
+"col.VMs": {
+"de": "VMs",
+"en": "VMs",
+"fr": "VM",
+"pt": "VMs"
+},
+"col.Max. VMs dieser Groesse": {
+"de": "Max. VMs dieser Größe",
+"en": "Max. VMs of this size",
+"fr": "Max. VM de cette taille",
+"pt": "Máx. VMs deste tamanho"
+},
+"col.Passt?": {
+"de": "Passt?",
+"en": "Fits?",
+"fr": "Tient ?",
+"pt": "Cabe?"
+},
+"col.Rolle": {
+"de": "Rolle",
+"en": "Role",
+"fr": "Rôle",
+"pt": "Função"
+},
+"col.Status": {
+"de": "Status",
+"en": "Status",
+"fr": "État",
+"pt": "Estado"
+},
+"col.Zuweisungen": {
+"de": "Zuweisungen",
+"en": "Assignments",
+"fr": "Attributions",
+"pt": "Atribuições"
+},
+"col.Profil Ist": {
+"de": "Profil Ist",
+"en": "Profile actual",
+"fr": "Profil actuel",
+"pt": "Perfil atual"
+},
+"col.Profil Soll": {
+"de": "Profil Soll",
+"en": "Profile expected",
+"fr": "Profil attendu",
+"pt": "Perfil esperado"
+},
+"col.Name": {
+"de": "Name",
+"en": "Name",
+"fr": "Nom",
+"pt": "Nome"
+},
+"col.Version": {
+"de": "Version",
+"en": "Version",
+"fr": "Version",
+"pt": "Versão"
+},
+"col.Sel": {
+"de": "Auswahl",
+"en": "Select",
+"fr": "Sél.",
+"pt": "Sel."
+},
+"col.NetboxID": {
+"de": "NetBox-ID",
+"en": "NetBox ID",
+"fr": "ID NetBox",
+"pt": "ID NetBox"
+},
+"col.Tenant": {
+"de": "Tenant",
+"en": "Tenant",
+"fr": "Tenant",
+"pt": "Tenant"
+},
+"col.VID": {
+"de": "VID",
+"en": "VID",
+"fr": "VID",
+"pt": "VID"
+},
+"col.Prefix": {
+"de": "Prefix",
+"en": "Prefix",
+"fr": "Préfixe",
+"pt": "Prefixo"
+},
+"col.Role": {
+"de": "Rolle",
+"en": "Role",
+"fr": "Rôle",
+"pt": "Função"
+},
+"col.Group": {
+"de": "Gruppe",
+"en": "Group",
+"fr": "Groupe",
+"pt": "Grupo"
+},
+"col.Desc": {
+"de": "Beschreibung",
+"en": "Description",
+"fr": "Description",
+"pt": "Descrição"
+},
+"val.Ja": {
+"de": "Ja",
+"en": "Yes",
+"fr": "Oui",
+"pt": "Sim"
+},
+"val.Nein": {
+"de": "Nein",
+"en": "No",
+"fr": "Non",
+"pt": "Não"
+},
+"val.OK": {
+"de": "OK",
+"en": "OK",
+"fr": "OK",
+"pt": "OK"
+},
+"val.Abweichend": {
+"de": "Abweichend",
+"en": "Different",
+"fr": "Différent",
+"pt": "Diferente"
+},
+"val.Fehlt": {
+"de": "Fehlt",
+"en": "Missing",
+"fr": "Manquant",
+"pt": "Em falta"
+},
+"val.Bestehend": {
+"de": "Bestehend",
+"en": "Existing",
+"fr": "Existant",
+"pt": "Existente"
+},
+"val.Matrix": {
+"de": "Matrix",
+"en": "Matrix",
+"fr": "Matrice",
+"pt": "Matriz"
+},
+"val.Sonstige": {
+"de": "Sonstige",
+"en": "Other",
+"fr": "Autre",
+"pt": "Outro"
+},
+"val.UNBEKANNT": {
+"de": "UNBEKANNT",
+"en": "UNKNOWN",
+"fr": "INCONNU",
+"pt": "DESCONHECIDO"
+},
+"val.MANUELL": {
+"de": "MANUELL",
+"en": "MANUAL",
+"fr": "MANUEL",
+"pt": "MANUAL"
+},
+"val.connected": {
+"de": "Verbunden",
+"en": "Connected",
+"fr": "Connecté",
+"pt": "Ligado"
+},
+"val.disconnected": {
+"de": "Getrennt",
+"en": "Disconnected",
+"fr": "Déconnecté",
+"pt": "Desligado"
+},
+"val.Fehler": {
+"de": "Fehler",
+"en": "Error",
+"fr": "Erreur",
+"pt": "Erro"
+},
+"val.Hinweis": {
+"de": "Hinweis",
+"en": "Notice",
+"fr": "Remarque",
+"pt": "Aviso"
+},
+"ns.host": {
+"de": "Hyper-V Host (FQDN):",
+"en": "Hyper-V host (FQDN):",
+"fr": "Hôte Hyper-V (FQDN) :",
+"pt": "Anfitrião Hyper-V (FQDN):"
+},
+"ns.scvmm": {
+"de": "SCVMM-Server (FQDN):",
+"en": "SCVMM server (FQDN):",
+"fr": "Serveur SCVMM (FQDN) :",
+"pt": "Servidor SCVMM (FQDN):"
+},
+"ns.source": {
+"de": "Quellordner (Install-Dateien):",
+"en": "Source folder (install files):",
+"fr": "Dossier source (fichiers d'installation) :",
+"pt": "Pasta de origem (ficheiros de instalação):"
+},
+"ns.steps": {
+"de": "Auszuführende Schritte",
+"en": "Steps to run",
+"fr": "Étapes à exécuter",
+"pt": "Passos a executar"
+},
+"ns.c.hv": {
+"de": "Hyper-V Rolle und Features installieren",
+"en": "Install Hyper-V role and features",
+"fr": "Installer le rôle Hyper-V et les fonctionnalités",
+"pt": "Instalar a função Hyper-V e funcionalidades"
+},
+"ns.features": {
+"de": "Features (Kommagetrennt):",
+"en": "Features (comma-separated):",
+"fr": "Fonctionnalités (séparées par des virgules) :",
+"pt": "Funcionalidades (separadas por vírgulas):"
+},
+"ns.c.fwlog": {
+"de": "Firewall-Logging aktivieren (Domain-Profil)",
+"en": "Enable firewall logging (domain profile)",
+"fr": "Activer la journalisation du pare-feu (profil de domaine)",
+"pt": "Ativar registo da firewall (perfil de domínio)"
+},
+"ns.c.fwscvmm": {
+"de": "SCVMM-Firewallregeln anlegen",
+"en": "Create SCVMM firewall rules",
+"fr": "Créer les règles de pare-feu SCVMM",
+"pt": "Criar regras de firewall SCVMM"
+},
+"ns.c.copy": {
+"de": "Installationsdateien nach C:\\Install kopieren (CWA, Networker, Barcode)",
+"en": "Copy install files to C:\\Install (CWA, Networker, Barcode)",
+"fr": "Copier les fichiers d'installation vers C:\\Install (CWA, Networker, Barcode)",
+"pt": "Copiar ficheiros de instalação para C:\\Install (CWA, Networker, Barcode)"
+},
+"ns.c.cwa": {
+"de": "CWA / Flexera Agent installieren",
+"en": "Install CWA / Flexera agent",
+"fr": "Installer CWA / agent Flexera",
+"pt": "Instalar CWA / agente Flexera"
+},
+"ns.c.nw": {
+"de": "Dell Networker installieren (lgtoclnt, lgtoxtdclnt, NWVSS)",
+"en": "Install Dell Networker (lgtoclnt, lgtoxtdclnt, NWVSS)",
+"fr": "Installer Dell Networker (lgtoclnt, lgtoxtdclnt, NWVSS)",
+"pt": "Instalar Dell Networker (lgtoclnt, lgtoxtdclnt, NWVSS)"
+},
+"ns.c.hosts": {
+"de": "Hosts-Datei ergänzen (nur wenn DNS-Auflösung fehlschlägt)",
+"en": "Extend hosts file (only if DNS resolution fails)",
+"fr": "Compléter le fichier hosts (uniquement si la résolution DNS échoue)",
+"pt": "Completar ficheiro hosts (apenas se a resolução DNS falhar)"
+},
+"ns.c.restart": {
+"de": "Server nach der Installation neu starten",
+"en": "Restart server after installation",
+"fr": "Redémarrer le serveur après l'installation",
+"pt": "Reiniciar o servidor após a instalação"
+},
+"ns.c.cred": {
+"de": "Andere Anmeldedaten verwenden (statt aktuellem Benutzer)",
+"en": "Use other credentials (instead of current user)",
+"fr": "Utiliser d'autres identifiants (au lieu de l'utilisateur actuel)",
+"pt": "Usar outras credenciais (em vez do utilizador atual)"
+},
+"ns.start": {
+"de": "Setup starten",
+"en": "Start setup",
+"fr": "Démarrer l'installation",
+"pt": "Iniciar instalação"
+},
+"ns.clearlog": {
+"de": "Log leeren",
+"en": "Clear log",
+"fr": "Vider le journal",
+"pt": "Limpar registo"
+},
+"ns.missing": {
+"de": "Angaben fehlen",
+"en": "Missing input",
+"fr": "Informations manquantes",
+"pt": "Dados em falta"
+},
+"ns.needhost": {
+"de": "Bitte den Hyper-V Host angeben.",
+"en": "Please enter the Hyper-V host.",
+"fr": "Veuillez indiquer l'hôte Hyper-V.",
+"pt": "Indique o anfitrião Hyper-V."
+},
+"ns.needscvmm": {
+"de": "Für die SCVMM-Firewallregeln wird der SCVMM-Server benötigt.",
+"en": "The SCVMM server is required for the SCVMM firewall rules.",
+"fr": "Le serveur SCVMM est requis pour les règles de pare-feu SCVMM.",
+"pt": "O servidor SCVMM é necessário para as regras de firewall SCVMM."
+},
+"ns.needsource": {
+"de": "Für das Kopieren wird ein Quellordner benötigt.",
+"en": "A source folder is required for copying.",
+"fr": "Un dossier source est requis pour la copie.",
+"pt": "É necessária uma pasta de origem para copiar."
+},
+"ns.needfeat": {
+"de": "Bitte mindestens ein Windows-Feature angeben.",
+"en": "Please specify at least one Windows feature.",
+"fr": "Veuillez indiquer au moins une fonctionnalité Windows.",
+"pt": "Indique pelo menos uma funcionalidade do Windows."
+},
+"ns.nosel": {
+"de": "Keine Auswahl",
+"en": "No selection",
+"fr": "Aucune sélection",
+"pt": "Sem seleção"
+},
+"ns.nostep": {
+"de": "Bitte mindestens einen Schritt auswählen.",
+"en": "Please select at least one step.",
+"fr": "Veuillez sélectionner au moins une étape.",
+"pt": "Selecione pelo menos um passo."
+},
+"ns.credmsg": {
+"de": "Anmeldedaten für {0}",
+"en": "Credentials for {0}",
+"fr": "Identifiants pour {0}",
+"pt": "Credenciais para {0}"
+},
+"ns.confirmtitle": {
+"de": "Bestätigung",
+"en": "Confirmation",
+"fr": "Confirmation",
+"pt": "Confirmação"
+},
+"ns.confirm": {
+"de": "Die ausgewählten Schritte jetzt auf {0} ausführen?",
+"en": "Run the selected steps on {0} now?",
+"fr": "Exécuter maintenant les étapes sélectionnées sur {0} ?",
+"pt": "Executar agora os passos selecionados em {0}?"
+},
+"ns.running": {
+"de": "Läuft auf {0} ...",
+"en": "Running on {0} ...",
+"fr": "En cours sur {0} ...",
+"pt": "A executar em {0} ..."
+},
+"ns.finished": {
+"de": "Fertig.",
+"en": "Finished.",
+"fr": "Terminé.",
+"pt": "Concluído."
+},
+"ns.active": {
+"de": "Setup aktiv",
+"en": "Setup active",
+"fr": "Installation active",
+"pt": "Instalação ativa"
+},
+"ns.stillrunning": {
+"de": "Das Setup läuft noch. Fenster trotzdem schließen?",
+"en": "The setup is still running. Close the window anyway?",
+"fr": "L'installation est encore en cours. Fermer quand même la fenêtre ?",
+"pt": "A instalação ainda está em curso. Fechar a janela mesmo assim?"
+},
+"nb.grp.netbox": {
+"de": "NetBox / Token",
+"en": "NetBox / token",
+"fr": "NetBox / jeton",
+"pt": "NetBox / token"
+},
+"nb.grp.search": {
+"de": "Suche",
+"en": "Search",
+"fr": "Recherche",
+"pt": "Pesquisa"
+},
+"nb.grp.vmm": {
+"de": "SCVMM",
+"en": "SCVMM",
+"fr": "SCVMM",
+"pt": "SCVMM"
+},
+"nb.api": {
+"de": "NetBox-URL:",
+"en": "NetBox URL:",
+"fr": "URL NetBox :",
+"pt": "URL NetBox:"
+},
+"nb.tokensrc": {
+"de": "Token-Quelle:",
+"en": "Token source:",
+"fr": "Source du jeton :",
+"pt": "Origem do token:"
+},
+"nb.src.vault": {
+"de": "SecretManagement (Vault)",
+"en": "SecretManagement (vault)",
+"fr": "SecretManagement (coffre)",
+"pt": "SecretManagement (cofre)"
+},
+"nb.src.dpapi": {
+"de": "Datei (DPAPI-verschlüsselt)",
+"en": "File (DPAPI encrypted)",
+"fr": "Fichier (chiffré DPAPI)",
+"pt": "Ficheiro (cifrado DPAPI)"
+},
+"nb.src.manual": {
+"de": "Manuell eingeben",
+"en": "Enter manually",
+"fr": "Saisie manuelle",
+"pt": "Introduzir manualmente"
+},
+"nb.vault": {
+"de": "Vault / Secret:",
+"en": "Vault / secret:",
+"fr": "Coffre / secret :",
+"pt": "Cofre / segredo:"
+},
+"nb.secret": {
+"de": "Secret:",
+"en": "Secret:",
+"fr": "Secret :",
+"pt": "Segredo:"
+},
+"nb.token": {
+"de": "Token:",
+"en": "Token:",
+"fr": "Jeton :",
+"pt": "Token:"
+},
+"nb.savetoken": {
+"de": "Token speichern",
+"en": "Save token",
+"fr": "Enregistrer le jeton",
+"pt": "Guardar token"
+},
+"nb.test": {
+"de": "Verbindung testen",
+"en": "Test connection",
+"fr": "Tester la connexion",
+"pt": "Testar ligação"
+},
+"nb.mode.vid": {
+"de": "VLAN-ID(s)",
+"en": "VLAN ID(s)",
+"fr": "ID VLAN",
+"pt": "ID(s) VLAN"
+},
+"nb.mode.id": {
+"de": "NetBox-ID(s)",
+"en": "NetBox ID(s)",
+"fr": "ID NetBox",
+"pt": "ID(s) NetBox"
+},
+"nb.mode.name": {
+"de": "VLAN-Name(n)",
+"en": "VLAN name(s)",
+"fr": "Nom(s) de VLAN",
+"pt": "Nome(s) de VLAN"
+},
+"nb.vmmserver": {
+"de": "SCVMM-Server:",
+"en": "SCVMM server:",
+"fr": "Serveur SCVMM :",
+"pt": "Servidor SCVMM:"
+},
+"nb.uplinks": {
+"de": "Uplink-Profile:",
+"en": "Uplink profiles:",
+"fr": "Profils d'uplink :",
+"pt": "Perfis de uplink:"
+},
+"nb.dry.chk": {
+"de": "Testlauf (nichts anlegen)",
+"en": "Dry run (create nothing)",
+"fr": "Test à blanc (ne rien créer)",
+"pt": "Simulação (não criar nada)"
+},
+"nb.create": {
+"de": "Ausgewählte anlegen",
+"en": "Create selected",
+"fr": "Créer la sélection",
+"pt": "Criar selecionados"
+},
+"nb.ready": {
+"de": "Bereit. Token-Quelle wählen, Verbindung testen, VLANs laden.",
+"en": "Ready. Choose token source, test connection, load VLANs.",
+"fr": "Prêt. Choisir la source du jeton, tester la connexion, charger les VLAN.",
+"pt": "Pronto. Escolha a origem do token, teste a ligação e carregue as VLANs."
+},
+"nb.nomod": {
+"de": "Modul Microsoft.PowerShell.SecretManagement ist nicht installiert.",
+"en": "Module Microsoft.PowerShell.SecretManagement is not installed.",
+"fr": "Le module Microsoft.PowerShell.SecretManagement n'est pas installé.",
+"pt": "O módulo Microsoft.PowerShell.SecretManagement não está instalado."
+},
+"nb.notokenfile": {
+"de": "Keine Token-Datei gefunden: {0}",
+"en": "No token file found: {0}",
+"fr": "Aucun fichier de jeton trouvé : {0}",
+"pt": "Nenhum ficheiro de token encontrado: {0}"
+},
+"nb.entertoken": {
+"de": "Bitte Token eingeben.",
+"en": "Please enter the token.",
+"fr": "Veuillez saisir le jeton.",
+"pt": "Introduza o token."
+},
+"nb.entertoken2": {
+"de": "Bitte zuerst den Token im Feld \"Token\" eingeben.",
+"en": "Please enter the token in the \"Token\" field first.",
+"fr": "Veuillez d'abord saisir le jeton dans le champ « Jeton ».",
+"pt": "Introduza primeiro o token no campo \"Token\"."
+},
+"nb.manual": {
+"de": "Im Modus \"Manuell\" kann der Token nicht gespeichert werden.",
+"en": "The token cannot be saved in \"Enter manually\" mode.",
+"fr": "Le jeton ne peut pas être enregistré en mode « Saisie manuelle ».",
+"pt": "O token não pode ser guardado no modo \"Introduzir manualmente\"."
+},
+"nb.tokenvault": {
+"de": "Token im Vault gespeichert (Secret '{0}').",
+"en": "Token saved in vault (secret '{0}').",
+"fr": "Jeton enregistré dans le coffre (secret '{0}').",
+"pt": "Token guardado no cofre (segredo '{0}')."
+},
+"nb.tokendpapi": {
+"de": "Token DPAPI-verschlüsselt gespeichert: {0}",
+"en": "Token saved DPAPI-encrypted: {0}",
+"fr": "Jeton enregistré chiffré DPAPI : {0}",
+"pt": "Token guardado cifrado com DPAPI: {0}"
+},
+"nb.savefail": {
+"de": "Speichern fehlgeschlagen: {0}",
+"en": "Saving failed: {0}",
+"fr": "Échec de l'enregistrement : {0}",
+"pt": "Falha ao guardar: {0}"
+},
+"nb.conn.ok": {
+"de": "Verbindung OK (NetBox {0})",
+"en": "Connection OK (NetBox {0})",
+"fr": "Connexion OK (NetBox {0})",
+"pt": "Ligação OK (NetBox {0})"
+},
+"nb.conn.fail": {
+"de": "Verbindungstest fehlgeschlagen: {0}",
+"en": "Connection test failed: {0}",
+"fr": "Échec du test de connexion : {0}",
+"pt": "Falha no teste de ligação: {0}"
+},
+"nb.enter": {
+"de": "Bitte Suchwerte eingeben.",
+"en": "Please enter search values.",
+"fr": "Veuillez saisir des valeurs de recherche.",
+"pt": "Introduza valores de pesquisa."
+},
+"nb.fetchfail": {
+"de": "Abruf '{0}' fehlgeschlagen: {1}",
+"en": "Fetching '{0}' failed: {1}",
+"fr": "Échec de la récupération de '{0}' : {1}",
+"pt": "Falha ao obter '{0}': {1}"
+},
+"nb.ipv6": {
+"de": "VLAN {0} (NetBox-ID {1}): IPv6-Prefix(e) werden ignoriert (nur IPv4 unterstützt).",
+"en": "VLAN {0} (NetBox ID {1}): IPv6 prefix(es) are ignored (IPv4 only).",
+"fr": "VLAN {0} (ID NetBox {1}) : les préfixes IPv6 sont ignorés (IPv4 uniquement).",
+"pt": "VLAN {0} (ID NetBox {1}): prefixos IPv6 ignorados (apenas IPv4)."
+},
+"nb.multi": {
+"de": "VLAN {0} (NetBox-ID {1}): {2} IPv4-Prefixe gefunden, verwendet wird {3}.",
+"en": "VLAN {0} (NetBox ID {1}): {2} IPv4 prefixes found, using {3}.",
+"fr": "VLAN {0} (ID NetBox {1}) : {2} préfixes IPv4 trouvés, utilisation de {3}.",
+"pt": "VLAN {0} (ID NetBox {1}): {2} prefixos IPv4 encontrados, a usar {3}."
+},
+"nb.prefixfail": {
+"de": "Prefix-Abruf für VLAN {0} fehlgeschlagen: {1}",
+"en": "Prefix lookup for VLAN {0} failed: {1}",
+"fr": "Échec de la récupération du préfixe pour le VLAN {0} : {1}",
+"pt": "Falha ao obter o prefixo do VLAN {0}: {1}"
+},
+"nb.noprefix": {
+"de": "VLAN {0} (NetBox-ID {1}): kein Prefix zugeordnet.",
+"en": "VLAN {0} (NetBox ID {1}): no prefix assigned.",
+"fr": "VLAN {0} (ID NetBox {1}) : aucun préfixe attribué.",
+"pt": "VLAN {0} (ID NetBox {1}): nenhum prefixo atribuído."
+},
+"nb.notenant": {
+"de": "VLAN {0} (NetBox-ID {1}): kein Tenant zugeordnet.",
+"en": "VLAN {0} (NetBox ID {1}): no tenant assigned.",
+"fr": "VLAN {0} (ID NetBox {1}) : aucun tenant attribué.",
+"pt": "VLAN {0} (ID NetBox {1}): nenhum tenant atribuído."
+},
+"nb.loaded": {
+"de": "{0} VLAN(s) geladen.",
+"en": "{0} VLAN(s) loaded.",
+"fr": "{0} VLAN chargé(s).",
+"pt": "{0} VLAN(s) carregada(s)."
+},
+"nb.err": {
+"de": "Fehler: {0}",
+"en": "Error: {0}",
+"fr": "Erreur : {0}",
+"pt": "Erro: {0}"
+},
+"nb.badprefix": {
+"de": "Ungültiger oder nicht unterstützter Prefix '{0}'.",
+"en": "Invalid or unsupported prefix '{0}'.",
+"fr": "Préfixe '{0}' invalide ou non pris en charge.",
+"pt": "Prefixo '{0}' inválido ou não suportado."
+},
+"nb.fin": {
+"de": "Fertig: {0}",
+"en": "Done: {0}",
+"fr": "Terminé : {0}",
+"pt": "Concluído: {0}"
+},
+"nb.dry": {
+"de": "  [Testlauf] Es wurde nichts angelegt.",
+"en": "  [Dry run] Nothing was created.",
+"fr": "  [Test à blanc] Rien n'a été créé.",
+"pt": "  [Simulação] Nada foi criado."
+},
+"nb.exists": {
+"de": "Logical Network '{0}' existiert bereits - übersprungen.",
+"en": "Logical network '{0}' already exists - skipped.",
+"fr": "Le réseau logique '{0}' existe déjà - ignoré.",
+"pt": "A rede lógica '{0}' já existe - ignorada."
+},
+"nb.uplinkbound": {
+"de": "  VLAN an Uplink Port Profile '{0}' gebunden.",
+"en": "  VLAN bound to uplink port profile '{0}'.",
+"fr": "  VLAN lié au profil de port uplink '{0}'.",
+"pt": "  VLAN associada ao perfil de porta uplink '{0}'."
+},
+"nb.uplinkmissing": {
+"de": "  Uplink Port Profile '{0}' nicht gefunden - übersprungen.",
+"en": "  Uplink port profile '{0}' not found - skipped.",
+"fr": "  Profil de port uplink '{0}' introuvable - ignoré.",
+"pt": "  Perfil de porta uplink '{0}' não encontrado - ignorado."
+},
+"nb.nosel": {
+"de": "Keine Zeile ausgewählt.",
+"en": "No row selected.",
+"fr": "Aucune ligne sélectionnée.",
+"pt": "Nenhuma linha selecionada."
+},
+"nb.noconn": {
+"de": "Keine SCVMM-Verbindung - bitte im Hauptmenü verbinden.",
+"en": "No SCVMM connection - please connect in the main menu.",
+"fr": "Aucune connexion SCVMM - veuillez vous connecter dans le menu principal.",
+"pt": "Sem ligação SCVMM - ligue no menu principal."
+},
+"nb.q": {
+"de": "{0} Netzwerk(e) in SCVMM {1} anlegen?",
+"en": "Create {0} network(s) in SCVMM {1}?",
+"fr": "Créer {0} réseau(x) dans SCVMM {1} ?",
+"pt": "Criar {0} rede(s) no SCVMM {1}?"
+},
+"nb.vlanerr": {
+"de": "Fehler bei VLAN {0}: {1}",
+"en": "Error for VLAN {0}: {1}",
+"fr": "Erreur pour le VLAN {0} : {1}",
+"pt": "Erro na VLAN {0}: {1}"
+},
+"nb.end": {
+"de": "Durchlauf beendet.",
+"en": "Run finished.",
+"fr": "Exécution terminée.",
+"pt": "Execução concluída."
+},
+"aff.Title": {
+"de": "Hyper-V VM Affinität (SCVMM)",
+"en": "Hyper-V VM Affinity (SCVMM)",
+"fr": "Affinité des VM Hyper-V (SCVMM)",
+"pt": "Afinidade de VMs Hyper-V (SCVMM)"
+},
+"aff.Vmm": {
+"de": "VMM-Server:",
+"en": "VMM server:",
+"fr": "Serveur VMM :",
+"pt": "Servidor VMM:"
+},
+"aff.Connect": {
+"de": "Verbinden",
+"en": "Connect",
+"fr": "Se connecter",
+"pt": "Ligar"
+},
+"aff.Cluster": {
+"de": "Cluster:",
+"en": "Cluster:",
+"fr": "Cluster :",
+"pt": "Cluster:"
+},
+"aff.Vms": {
+"de": "VMs des Clusters (Host in Klammern):",
+"en": "VMs in cluster (host in brackets):",
+"fr": "VM du cluster (hôte entre parenthèses) :",
+"pt": "VMs do cluster (anfitrião entre parênteses):"
+},
+"aff.SelectAll": {
+"de": "Alle",
+"en": "All",
+"fr": "Toutes",
+"pt": "Todas"
+},
+"aff.SelectNone": {
+"de": "Keine",
+"en": "None",
+"fr": "Aucune",
+"pt": "Nenhuma"
+},
+"aff.Reload": {
+"de": "Neu laden",
+"en": "Reload",
+"fr": "Recharger",
+"pt": "Recarregar"
+},
+"aff.Mode": {
+"de": "Platzierung",
+"en": "Placement",
+"fr": "Placement",
+"pt": "Colocação"
+},
+"aff.Together": {
+"de": "A: Zusammen! (alle auf demselben Host)",
+"en": "A: Together! (all on the same host)",
+"fr": "A : Ensemble ! (toutes sur le même hôte)",
+"pt": "A: Juntas! (todas no mesmo anfitrião)"
+},
+"aff.Separate": {
+"de": "B: Getrennt! (nicht auf demselben Host)",
+"en": "B: Separate! (not on the same host)",
+"fr": "B : Séparées ! (pas sur le même hôte)",
+"pt": "B: Separadas! (não no mesmo anfitrião)"
+},
+"aff.RuleName": {
+"de": "Name der Regel / des Availability Sets:",
+"en": "Rule / availability set name:",
+"fr": "Nom de la règle / du groupe de disponibilité :",
+"pt": "Nome da regra / do conjunto de disponibilidade:"
+},
+"aff.Apply": {
+"de": "Anwenden",
+"en": "Apply",
+"fr": "Appliquer",
+"pt": "Aplicar"
+},
+"aff.Close": {
+"de": "Schließen",
+"en": "Close",
+"fr": "Fermer",
+"pt": "Fechar"
+},
+"aff.Connected": {
+"de": "Verbunden mit VMM-Server {0}.",
+"en": "Connected to VMM server {0}.",
+"fr": "Connecté au serveur VMM {0}.",
+"pt": "Ligado ao servidor VMM {0}."
+},
+"aff.ConnectFail": {
+"de": "Verbindung zum VMM-Server fehlgeschlagen: {0}",
+"en": "Connection to VMM server failed: {0}",
+"fr": "Échec de la connexion au serveur VMM : {0}",
+"pt": "Falha na ligação ao servidor VMM: {0}"
+},
+"aff.NoVmmModule": {
+"de": "Das Modul VirtualMachineManager wurde nicht gefunden. Bitte die VMM-Konsole installieren.",
+"en": "The VirtualMachineManager module was not found. Please install the VMM console.",
+"fr": "Le module VirtualMachineManager est introuvable. Veuillez installer la console VMM.",
+"pt": "O módulo VirtualMachineManager não foi encontrado. Instale a consola VMM."
+},
+"aff.ClustersLoaded": {
+"de": "{0} Cluster geladen.",
+"en": "{0} clusters loaded.",
+"fr": "{0} clusters chargés.",
+"pt": "{0} clusters carregados."
+},
+"aff.VmsLoaded": {
+"de": "{0} VMs im Cluster {1} geladen.",
+"en": "{0} VMs loaded from cluster {1}.",
+"fr": "{0} VM chargées depuis le cluster {1}.",
+"pt": "{0} VMs carregadas do cluster {1}."
+},
+"aff.NeedConnect": {
+"de": "Bitte zuerst mit dem VMM-Server verbinden.",
+"en": "Please connect to the VMM server first.",
+"fr": "Veuillez d'abord vous connecter au serveur VMM.",
+"pt": "Ligue-se primeiro ao servidor VMM."
+},
+"aff.NeedCluster": {
+"de": "Bitte einen Cluster auswählen.",
+"en": "Please select a cluster.",
+"fr": "Veuillez sélectionner un cluster.",
+"pt": "Selecione um cluster."
+},
+"aff.NeedTwoVms": {
+"de": "Bitte mindestens 2 VMs auswählen.",
+"en": "Please select at least 2 VMs.",
+"fr": "Veuillez sélectionner au moins 2 VM.",
+"pt": "Selecione pelo menos 2 VMs."
+},
+"aff.NeedName": {
+"de": "Bitte einen Namen für die Regel angeben.",
+"en": "Please enter a name for the rule.",
+"fr": "Veuillez saisir un nom pour la règle.",
+"pt": "Indique um nome para a regra."
+},
+"aff.NoAffinityCmd": {
+"de": "Die Cluster-Affinitäts-Cmdlets (New-ClusterAffinityRule) sind weder lokal noch auf einem Clusterknoten per PowerShell-Remoting verfügbar (benötigt Windows Server 2022+).",
+"en": "The cluster affinity cmdlets (New-ClusterAffinityRule) are available neither locally nor on a cluster node via PowerShell remoting (requires Windows Server 2022+).",
+"fr": "Les applets de commande d'affinité de cluster (New-ClusterAffinityRule) ne sont disponibles ni localement ni sur un nœud du cluster via PowerShell Remoting (nécessite Windows Server 2022+).",
+"pt": "Os cmdlets de afinidade de cluster (New-ClusterAffinityRule) não estão disponíveis nem localmente nem num nó do cluster através do PowerShell Remoting (requer Windows Server 2022+)."
+},
+"aff.Confirm": {
+"de": "Regel \"{0}\" ({1}) für {2} VMs anlegen?",
+"en": "Create rule \"{0}\" ({1}) for {2} VMs?",
+"fr": "Créer la règle « {0} » ({1}) pour {2} VM ?",
+"pt": "Criar a regra \"{0}\" ({1}) para {2} VMs?"
+},
+"aff.ModeTogether": {
+"de": "Zusammen",
+"en": "Together",
+"fr": "Ensemble",
+"pt": "Juntas"
+},
+"aff.ModeSeparate": {
+"de": "Getrennt",
+"en": "Separate",
+"fr": "Séparées",
+"pt": "Separadas"
+},
+"aff.AsCreated": {
+"de": "Availability Set \"{0}\" wurde angelegt.",
+"en": "Availability set \"{0}\" created.",
+"fr": "Groupe de disponibilité « {0} » créé.",
+"pt": "Conjunto de disponibilidade \"{0}\" criado."
+},
+"aff.AsExists": {
+"de": "Availability Set \"{0}\" existiert bereits, wird verwendet.",
+"en": "Availability set \"{0}\" already exists, using it.",
+"fr": "Le groupe de disponibilité « {0} » existe déjà, il est utilisé.",
+"pt": "O conjunto de disponibilidade \"{0}\" já existe, será utilizado."
+},
+"aff.VmAdded": {
+"de": "VM {0} zum Availability Set hinzugefügt.",
+"en": "VM {0} added to the availability set.",
+"fr": "VM {0} ajoutée au groupe de disponibilité.",
+"pt": "VM {0} adicionada ao conjunto de disponibilidade."
+},
+"aff.VmAlready": {
+"de": "VM {0} ist bereits Mitglied.",
+"en": "VM {0} is already a member.",
+"fr": "La VM {0} en est déjà membre.",
+"pt": "A VM {0} já é membro."
+},
+"aff.RuleCreated": {
+"de": "Cluster-Affinitätsregel \"{0}\" (SameNode) wurde angelegt.",
+"en": "Cluster affinity rule \"{0}\" (SameNode) created.",
+"fr": "Règle d'affinité de cluster « {0} » (SameNode) créée.",
+"pt": "Regra de afinidade de cluster \"{0}\" (SameNode) criada."
+},
+"aff.RuleExists": {
+"de": "Cluster-Affinitätsregel \"{0}\" existiert bereits, wird erweitert.",
+"en": "Cluster affinity rule \"{0}\" already exists, extending it.",
+"fr": "La règle d'affinité de cluster « {0} » existe déjà, elle est étendue.",
+"pt": "A regra de afinidade de cluster \"{0}\" já existe, será alargada."
+},
+"aff.GroupAdded": {
+"de": "Cluster-Gruppe {0} zur Regel hinzugefügt.",
+"en": "Cluster group {0} added to the rule.",
+"fr": "Groupe de cluster {0} ajouté à la règle.",
+"pt": "Grupo de cluster {0} adicionado à regra."
+},
+"aff.GroupMissing": {
+"de": "Cluster-Gruppe für VM {0} nicht gefunden (nicht hochverfügbar?) - übersprungen.",
+"en": "Cluster group for VM {0} not found (not highly available?) - skipped.",
+"fr": "Groupe de cluster de la VM {0} introuvable (pas en haute disponibilité ?) - ignoré.",
+"pt": "Grupo de cluster da VM {0} não encontrado (sem alta disponibilidade?) - ignorado."
+},
+"aff.Error": {
+"de": "FEHLER bei {0}: {1}",
+"en": "ERROR during {0}: {1}",
+"fr": "ERREUR pendant {0} : {1}",
+"pt": "ERRO durante {0}: {1}"
+},
+"aff.HostsNow": {
+"de": "Aktuelle Hosts:",
+"en": "Current hosts:",
+"fr": "Hôtes actuels :",
+"pt": "Anfitriões atuais:"
+},
+"aff.TogetherHint": {
+"de": "Hinweis: Die VMs werden nicht automatisch verschoben. Die Regel greift bei Failover/Neustart/Live-Migration. SCVMM Dynamic Optimization kennt Cluster-Affinitätsregeln ggf. nicht.",
+"en": "Note: VMs are not moved automatically. The rule applies on failover/restart/live migration. SCVMM Dynamic Optimization may not be aware of cluster affinity rules.",
+"fr": "Remarque : les VM ne sont pas déplacées automatiquement. La règle s'applique lors d'un basculement, d'un redémarrage ou d'une migration dynamique. SCVMM Dynamic Optimization peut ignorer les règles d'affinité du cluster.",
+"pt": "Nota: as VMs não são movidas automaticamente. A regra aplica-se em failover/reinício/migração em direto. O SCVMM Dynamic Optimization pode não conhecer as regras de afinidade do cluster."
+},
+"aff.SeparateHint": {
+"de": "Hinweis: Bereits ungünstig platzierte VMs werden erst bei Migration/Optimierung getrennt. Hart erzwungen wird nur mit ClusterEnforcedAntiAffinity=1.",
+"en": "Note: VMs that are already badly placed are only separated on migration/optimization. Hard enforcement requires ClusterEnforcedAntiAffinity=1.",
+"fr": "Remarque : les VM déjà mal placées ne sont séparées que lors d'une migration/optimisation. L'application stricte nécessite ClusterEnforcedAntiAffinity=1.",
+"pt": "Nota: VMs já mal colocadas só são separadas numa migração/otimização. A imposição estrita requer ClusterEnforcedAntiAffinity=1."
+},
+"aff.Done": {
+"de": "Fertig.",
+"en": "Done.",
+"fr": "Terminé.",
+"pt": "Concluído."
+},
+"aff.Working": {
+"de": "Bitte warten ...",
+"en": "Please wait ...",
+"fr": "Veuillez patienter ...",
+"pt": "Aguarde ..."
+},
+"aff.InstallRsat": {
+"de": "RSAT installieren",
+"en": "Install RSAT",
+"fr": "Installer RSAT",
+"pt": "Instalar RSAT"
+},
+"aff.InstallAsk": {
+"de": "Die Failover-Cluster-PowerShell-Tools (RSAT) fehlen lokal. Jetzt installieren?\n\nAdministratorrechte sind nötig. Unter Windows 10/11 wird dafür eine Internetverbindung bzw. WSUS benötigt.",
+"en": "The Failover Clustering PowerShell tools (RSAT) are missing locally. Install them now?\n\nAdministrator rights are required. On Windows 10/11 an internet connection or WSUS is needed.",
+"fr": "Les outils PowerShell de clustering de basculement (RSAT) sont absents en local. Les installer maintenant ?\n\nLes droits administrateur sont requis. Sous Windows 10/11, une connexion Internet ou WSUS est nécessaire.",
+"pt": "As ferramentas PowerShell de Clustering de Ativação Pós-Falha (RSAT) não existem localmente. Instalar agora?\n\nSão necessários direitos de administrador. No Windows 10/11 é necessária ligação à Internet ou WSUS."
+},
+"aff.InstallNotAdmin": {
+"de": "Für die Installation muss das Skript als Administrator laufen.",
+"en": "The script must run as administrator to install.",
+"fr": "Le script doit sexécuter en tant quadministrateur pour linstallation.",
+"pt": "O script tem de ser executado como administrador para instalar."
+},
+"aff.InstallRunning": {
+"de": "RSAT Failover-Cluster-Tools werden installiert ...",
+"en": "Installing RSAT Failover Clustering tools ...",
+"fr": "Installation des outils RSAT de clustering de basculement ...",
+"pt": "A instalar as ferramentas RSAT de Clustering de Ativação Pós-Falha ..."
+},
+"aff.InstallOk": {
+"de": "Installation abgeschlossen, die Cluster-Cmdlets sind jetzt verfügbar.",
+"en": "Installation finished, the cluster cmdlets are now available.",
+"fr": "Installation terminée, les applets de commande de cluster sont disponibles.",
+"pt": "Instalação concluída, os cmdlets de cluster estão agora disponíveis."
+},
+"aff.InstallFail": {
+"de": "Installation fehlgeschlagen: {0}",
+"en": "Installation failed: {0}",
+"fr": "Échec de linstallation : {0}",
+"pt": "Falha na instalação: {0}"
+},
+"aff.InstallStillMissing": {
+"de": "Installiert, aber New-ClusterAffinityRule fehlt weiterhin. Dieses Windows ist vermutlich älter als Server 2022. Cluster-Regeln gehen dann nur per Remoting auf einen Knoten mit Server 2022 oder neuer.",
+"en": "Installed, but New-ClusterAffinityRule is still missing. This Windows is probably older than Server 2022. Cluster rules then only work via remoting to a node running Server 2022 or newer.",
+"fr": "Installé, mais New-ClusterAffinityRule est toujours absent. Ce Windows est probablement antérieur à Server 2022. Les règles de cluster ne fonctionnent alors que via Remoting vers un nœud sous Server 2022 ou plus récent.",
+"pt": "Instalado, mas New-ClusterAffinityRule continua em falta. Este Windows é provavelmente anterior ao Server 2022. As regras de cluster só funcionam então através de remoting para um nó com Server 2022 ou superior."
+},
+"aff.ConflictHead": {
+"de": "Konflikt mit bestehenden Regeln:",
+"en": "Conflict with existing rules:",
+"fr": "Conflit avec des règles existantes :",
+"pt": "Conflito com regras existentes:"
+},
+"aff.ConflictAsk": {
+"de": "Trotzdem fortfahren?",
+"en": "Continue anyway?",
+"fr": "Continuer quand même ?",
+"pt": "Continuar mesmo assim?"
+},
+"aff.Rules": {
+"de": "Bestehende Regeln (ausgewählter Cluster)",
+"en": "Existing rules (selected cluster)",
+"fr": "Règles existantes (cluster sélectionné)",
+"pt": "Regras existentes (cluster selecionado)"
+},
+"aff.ColType": {
+"de": "Typ",
+"en": "Type",
+"fr": "Type",
+"pt": "Tipo"
+},
+"aff.ColName": {
+"de": "Name",
+"en": "Name",
+"fr": "Nom",
+"pt": "Nome"
+},
+"aff.ColMode": {
+"de": "Modus",
+"en": "Mode",
+"fr": "Mode",
+"pt": "Modo"
+},
+"aff.ColVms": {
+"de": "VMs / Cluster-Gruppen",
+"en": "VMs / cluster groups",
+"fr": "VM / groupes de cluster",
+"pt": "VMs / grupos do cluster"
+},
+"aff.RefreshRules": {
+"de": "Aktualisieren",
+"en": "Refresh",
+"fr": "Actualiser",
+"pt": "Atualizar"
+},
+"aff.DeleteRule": {
+"de": "Regel löschen",
+"en": "Delete rule",
+"fr": "Supprimer la règle",
+"pt": "Eliminar regra"
+},
+"aff.RemoveVms": {
+"de": "VMs entfernen ...",
+"en": "Remove VMs ...",
+"fr": "Retirer des VM ...",
+"pt": "Remover VMs ..."
+},
+"aff.KindAs": {
+"de": "Availability Set",
+"en": "Availability set",
+"fr": "Groupe de disponibilité",
+"pt": "Conjunto de disponibilidade"
+},
+"aff.KindCl": {
+"de": "Cluster-Regel",
+"en": "Cluster rule",
+"fr": "Règle de cluster",
+"pt": "Regra de cluster"
+},
+"aff.NeedRule": {
+"de": "Bitte zuerst eine Regel in der Liste auswählen.",
+"en": "Please select a rule in the list first.",
+"fr": "Veuillez d'abord sélectionner une règle dans la liste.",
+"pt": "Selecione primeiro uma regra na lista."
+},
+"aff.ConfirmDelete": {
+"de": "Regel \"{0}\" ({1} Mitglieder) wirklich löschen?",
+"en": "Really delete rule \"{0}\" ({1} members)?",
+"fr": "Supprimer vraiment la règle « {0} » ({1} membres) ?",
+"pt": "Eliminar mesmo a regra \"{0}\" ({1} membros)?"
+},
+"aff.ConfirmRemove": {
+"de": "{0} VM(s) aus Regel \"{1}\" entfernen?",
+"en": "Remove {0} VM(s) from rule \"{1}\"?",
+"fr": "Retirer {0} VM de la règle « {1} » ?",
+"pt": "Remover {0} VM(s) da regra \"{1}\"?"
+},
+"aff.RemoveTitle": {
+"de": "VMs aus Regel \"{0}\" entfernen",
+"en": "Remove VMs from rule \"{0}\"",
+"fr": "Retirer des VM de la règle « {0} »",
+"pt": "Remover VMs da regra \"{0}\""
+},
+"aff.Ok": {
+"de": "OK",
+"en": "OK",
+"fr": "OK",
+"pt": "OK"
+},
+"aff.Cancel": {
+"de": "Abbrechen",
+"en": "Cancel",
+"fr": "Annuler",
+"pt": "Cancelar"
+},
+"aff.RuleDeleted": {
+"de": "Regel \"{0}\" gelöscht.",
+"en": "Rule \"{0}\" deleted.",
+"fr": "Règle « {0} » supprimée.",
+"pt": "Regra \"{0}\" eliminada."
+},
+"aff.VmRemoved": {
+"de": "{0} aus Regel \"{1}\" entfernt.",
+"en": "{0} removed from rule \"{1}\".",
+"fr": "{0} retirée de la règle « {1} ».",
+"pt": "{0} removida da regra \"{1}\"."
+},
+"aff.RulesLoaded": {
+"de": "{0} Regeln geladen.",
+"en": "{0} rules loaded.",
+"fr": "{0} règles chargées.",
+"pt": "{0} regras carregadas."
+},
+"aff.NoClusterRules": {
+"de": "Die Cluster-Affinitäts-Cmdlets (New-ClusterAffinityRule) sind weder lokal noch auf einem Clusterknoten per PowerShell-Remoting verfügbar (benötigt Windows Server 2022+).",
+"en": "The cluster affinity cmdlets (New-ClusterAffinityRule) are available neither locally nor on a cluster node via PowerShell remoting (requires Windows Server 2022+).",
+"fr": "Les applets de commande d'affinité de cluster (New-ClusterAffinityRule) ne sont disponibles ni localement ni sur un nœud du cluster via PowerShell Remoting (nécessite Windows Server 2022+).",
+"pt": "Os cmdlets de afinidade de cluster (New-ClusterAffinityRule) não estão disponíveis nem localmente nem num nó do cluster através do PowerShell Remoting (requer Windows Server 2022+)."
+},
+"aff.RulesHint": {
+"de": "Tipp: Ein Klick auf eine Regel übernimmt Name und Modus. Mit \"Anwenden\" werden die links markierten VMs der Regel hinzugefügt.",
+"en": "Tip: clicking a rule copies its name and mode. \"Apply\" then adds the VMs checked on the left to that rule.",
+"fr": "Astuce : un clic sur une règle reprend son nom et son mode. « Appliquer » ajoute ensuite à cette règle les VM cochées à gauche.",
+"pt": "Dica: ao clicar numa regra, o nome e o modo são copiados. \"Aplicar\" adiciona depois à regra as VMs marcadas à esquerda."
+},
+"w.help.hostupdate": {
+"de": "ClusterUpdate",
+"en": "ClusterUpdate",
+"fr": "ClusterUpdate",
+"pt": "ClusterUpdate"
+},
+"w.hu.none": {
+"de": "Keine Cluster mit mindestens zwei Knoten gefunden (oder das Recht \"hostupdate\" fehlt).",
+"en": "No clusters with at least two nodes found (or the \"hostupdate\" right is missing).",
+"fr": "Aucun cluster avec au moins deux nœuds (ou le droit « hostupdate » manque).",
+"pt": "Nenhum cluster com pelo menos dois nós (ou falta o direito \"hostupdate\")."
+},
+"w.hu.intro": {
+"de": "Rollierendes Update, ein Host nach dem anderen: VMs wegmigrieren, Wartung, Treiber und OS-Updates (mit Neustart), Prüfung der Hypervisor-Dienste, Wartung beenden, Dummy-VM zurückmigrieren, Wartezeit mit Ping, dann der nächste Host. Bei jedem Fehler stoppt der Lauf und der Host bleibt in Wartung. Firmware wird nicht automatisch eingespielt. Beginne mit einem Probelauf.",
+"en": "Rolling update, one host after the other: migrate VMs away, maintenance, driver and OS updates (with reboot), check the hypervisor services, end maintenance, migrate the dummy VM back, wait with ping, then the next host. On any error the run stops and the host stays in maintenance. Firmware is not installed automatically. Start with a dry run.",
+"fr": "Mise à jour progressive, un hôte après l'autre : migrer les VM, maintenance, pilotes et mises à jour OS (avec redémarrage), contrôle des services de l'hyperviseur, fin de maintenance, retour de la VM factice, attente avec ping, puis l'hôte suivant. À chaque erreur l'exécution s'arrête et l'hôte reste en maintenance. Le firmware n'est pas installé automatiquement. Commencez par un essai à blanc.",
+"pt": "Atualização contínua, um host de cada vez: migrar VMs, manutenção, drivers e atualizações do SO (com reinício), verificação dos serviços do hipervisor, terminar manutenção, migrar a VM fictícia de volta, espera com ping e depois o host seguinte. Em caso de erro a execução pára e o host fica em manutenção. O firmware não é instalado automaticamente. Comece com uma simulação."
+},
+"w.hu.cluster": {
+"de": "Cluster",
+"en": "Cluster",
+"fr": "Cluster",
+"pt": "Cluster"
+},
+"w.hu.dummy": {
+"de": "Dummy-VM (Name)",
+"en": "Dummy VM (name)",
+"fr": "VM factice (nom)",
+"pt": "VM fictícia (nome)"
+},
+"w.hu.ping": {
+"de": "Ping-Ziel der Dummy-VM",
+"en": "Ping target of the dummy VM",
+"fr": "Cible ping de la VM factice",
+"pt": "Alvo de ping da VM fictícia"
+},
+"w.hu.ping.ph": {
+"de": "leer = VM-Name",
+"en": "empty = VM name",
+"fr": "vide = nom de la VM",
+"pt": "vazio = nome da VM"
+},
+"w.hu.wait": {
+"de": "Beobachtung (min)",
+"en": "Observation (min)",
+"fr": "Observation (min)",
+"pt": "Observação (min)"
+},
+"w.hu.hosts": {
+"de": "Hosts in dieser Reihenfolge aktualisieren (mindestens ein Knoten bleibt ohne Update):",
+"en": "Update hosts in this order (at least one node stays without update):",
+"fr": "Mettre à jour les hôtes dans cet ordre (au moins un nœud reste sans mise à jour) :",
+"pt": "Atualizar hosts por esta ordem (pelo menos um nó fica sem atualização):"
+},
+"w.hu.dry": {
+"de": "Probelauf (nur Vorprüfung, ändert nichts)",
+"en": "Dry run (pre-check only, changes nothing)",
+"fr": "Essai à blanc (contrôle préalable seulement)",
+"pt": "Simulação (só verificação prévia)"
+},
+"w.hu.start": {
+"de": "Starten",
+"en": "Start",
+"fr": "Démarrer",
+"pt": "Iniciar"
+},
+"w.hu.cancel": {
+"de": "Abbrechen (nach dem laufenden Schritt)",
+"en": "Cancel (after the current step)",
+"fr": "Annuler (après l'étape en cours)",
+"pt": "Cancelar (após o passo atual)"
+},
+"w.hu.cancelreq": {
+"de": "Abbruch angefordert - der Lauf endet nach dem aktuellen Schritt, ein Host in Wartung bleibt dort.",
+"en": "Cancel requested - the run ends after the current step; a host in maintenance stays there.",
+"fr": "Annulation demandée - l'exécution s'arrête après l'étape en cours ; un hôte en maintenance y reste.",
+"pt": "Cancelamento pedido - a execução termina após o passo atual; um host em manutenção fica assim."
+},
+"w.hu.nohost": {
+"de": "Mindestens einen Host auswählen.",
+"en": "Select at least one host.",
+"fr": "Sélectionnez au moins un hôte.",
+"pt": "Selecione pelo menos um host."
+},
+"w.hu.nodummy": {
+"de": "Name der Dummy-VM angeben.",
+"en": "Enter the name of the dummy VM.",
+"fr": "Indiquez le nom de la VM factice.",
+"pt": "Indique o nome da VM fictícia."
+},
+"w.hu.confirm": {
+"de": "{n} Host(s) in {c} nacheinander aktualisieren (Neustarts, {m} min Beobachtung je Host)? Bei einem Fehler bleibt der Host in Wartung.",
+"en": "Update {n} host(s) in {c} one after the other (reboots, {m} min observation per host)? On an error the host stays in maintenance.",
+"fr": "Mettre à jour {n} hôte(s) dans {c} l'un après l'autre (redémarrages, {m} min d'observation par hôte) ? En cas d'erreur l'hôte reste en maintenance.",
+"pt": "Atualizar {n} host(s) em {c} um após o outro (reinícios, {m} min de observação por host)? Em caso de erro o host fica em manutenção."
+},
+"w.hu.drydone": {
+"de": "Probelauf erfolgreich.",
+"en": "Dry run successful.",
+"fr": "Essai à blanc réussi.",
+"pt": "Simulação bem-sucedida."
+},
+"w.hu.done": {
+"de": "Alle ausgewählten Hosts aktualisiert.",
+"en": "All selected hosts updated.",
+"fr": "Tous les hôtes sélectionnés sont à jour.",
+"pt": "Todos os hosts selecionados atualizados."
+},
+"w.hu.failed": {
+"de": "Lauf gestoppt - Details im Protokoll. Ein Host in Wartung bleibt dort.",
+"en": "Run stopped - see the log. A host in maintenance stays there.",
+"fr": "Exécution arrêtée - voir le journal. Un hôte en maintenance y reste.",
+"pt": "Execução parada - ver registo. Um host em manutenção fica assim."
+},
+"w.err.hu_bad_hosts": {
+"de": "Ungültige oder doppelte Host-Auswahl.",
+"en": "Invalid or duplicate host selection.",
+"fr": "Sélection d'hôtes invalide ou en double.",
+"pt": "Seleção de hosts inválida ou duplicada."
+},
+"w.err.hu_bad_dummy": {
+"de": "Ungültiger Name der Dummy-VM.",
+"en": "Invalid dummy VM name.",
+"fr": "Nom de VM factice invalide.",
+"pt": "Nome da VM fictícia inválido."
+},
+"w.err.hu_bad_ping": {
+"de": "Ungültiges Ping-Ziel.",
+"en": "Invalid ping target.",
+"fr": "Cible ping invalide.",
+"pt": "Alvo de ping inválido."
+},
+"w.err.hu_bad_wait": {
+"de": "Beobachtungszeit muss zwischen 1 und 240 min liegen.",
+"en": "Observation time must be between 1 and 240 min.",
+"fr": "Le temps d'observation doit être entre 1 et 240 min.",
+"pt": "O tempo de observação deve estar entre 1 e 240 min."
+},
+"w.err.hu_running": {
+"de": "Für diesen Cluster läuft bereits ein Update.",
+"en": "An update is already running for this cluster.",
+"fr": "Une mise à jour est déjà en cours pour ce cluster.",
+"pt": "Já existe uma atualização em curso para este cluster."
+},
+"w.err.no_such_cluster": {
+"de": "Cluster nicht gefunden.",
+"en": "Cluster not found.",
+"fr": "Cluster introuvable.",
+"pt": "Cluster não encontrado."
+},
+"w.help.updates": {
+"de": "Updates",
+"en": "Updates",
+"fr": "Mises à jour",
+"pt": "Atualizações"
+},
+"w.upd.filter": {
+"de": "System, Cluster, CVE ...",
+"en": "System, cluster, CVE ...",
+"fr": "Système, cluster, CVE ...",
+"pt": "Sistema, cluster, CVE ..."
+},
+"w.upd.all": {
+"de": "Alle Stufen",
+"en": "All levels",
+"fr": "Tous les niveaux",
+"pt": "Todos os níveis"
+},
+"w.upd.min": {
+"de": "ab",
+"en": "from",
+"fr": "à partir de",
+"pt": "a partir de"
+},
+"w.upd.sev.critical": {
+"de": "Kritisch",
+"en": "Critical",
+"fr": "Critique",
+"pt": "Crítico"
+},
+"w.upd.sev.high": {
+"de": "Hoch",
+"en": "High",
+"fr": "Élevé",
+"pt": "Alto"
+},
+"w.upd.sev.medium": {
+"de": "Mittel",
+"en": "Medium",
+"fr": "Moyen",
+"pt": "Médio"
+},
+"w.upd.sev.low": {
+"de": "Niedrig",
+"en": "Low",
+"fr": "Faible",
+"pt": "Baixo"
+},
+"w.upd.sev.none": {
+"de": "Kein Score",
+"en": "No score",
+"fr": "Aucun score",
+"pt": "Sem pontuação"
+},
+"w.upd.vendor": {
+"de": "Kein CVSS-Wert bekannt: Stufe vom Hersteller (MSRC/Dell)",
+"en": "No CVSS value known: severity from the vendor (MSRC/Dell)",
+"fr": "Aucune valeur CVSS : gravité du fabricant (MSRC/Dell)",
+"pt": "Sem valor CVSS: gravidade do fabricante (MSRC/Dell)"
+},
+"w.upd.scan": {
+"de": "Update-Scan starten",
+"en": "Start update scan",
+"fr": "Lancer l'analyse des mises à jour",
+"pt": "Iniciar análise de atualizações"
+},
+"w.upd.vms": {
+"de": "Auch Windows-VMs prüfen (dauert länger)",
+"en": "Include Windows VMs (takes longer)",
+"fr": "Inclure les VM Windows (plus long)",
+"pt": "Incluir VMs Windows (demora mais)"
+},
+"w.upd.sevfilter": {
+"de": "Stufe",
+"en": "Level",
+"fr": "Niveau",
+"pt": "Nível"
+},
+"w.upd.none": {
+"de": "Noch kein Scan in dieser Sitzung. „Update-Scan starten“ fragt Hosts, Firmware und CVEs ab (lesend).",
+"en": "No scan in this session yet. \"Start update scan\" queries hosts, firmware and CVEs (read-only).",
+"fr": "Aucune analyse dans cette session. « Lancer l'analyse » interroge hôtes, firmware et CVE (lecture seule).",
+"pt": "Ainda sem análise nesta sessão. \"Iniciar análise\" consulta hosts, firmware e CVEs (só leitura)."
+},
+"w.upd.asof": {
+"de": "Stand: {ts} (Dauer {s} s)",
+"en": "As of: {ts} (took {s} s)",
+"fr": "État : {ts} (durée {s} s)",
+"pt": "Estado: {ts} (duração {s} s)"
+},
+"w.upd.skipped": {
+"de": "{n} VMs übersprungen (aus, kein Windows oder Limit)",
+"en": "{n} VMs skipped (off, not Windows or limit)",
+"fr": "{n} VM ignorées (éteintes, pas Windows ou limite)",
+"pt": "{n} VMs ignoradas (desligadas, não Windows ou limite)"
+},
+"w.upd.nonvd": {
+"de": "NVD ist abgeschaltet (--no-nvd): es gibt keine CVSS-Scores, nur Herstellerstufen.",
+"en": "NVD is switched off (--no-nvd): no CVSS scores, vendor levels only.",
+"fr": "NVD est désactivé (--no-nvd) : pas de scores CVSS, seulement les niveaux du fabricant.",
+"pt": "NVD desativado (--no-nvd): sem pontuações CVSS, apenas níveis do fabricante."
+},
+"w.upd.nvderr": {
+"de": "NVD nicht erreichbar bzw. abgebrochen ({m}). Nicht bewertete CVEs sind grau; ein erneuter Scan setzt fort.",
+"en": "NVD unreachable or aborted ({m}). Unscored CVEs are grey; a new scan continues.",
+"fr": "NVD injoignable ou interrompu ({m}). Les CVE sans score sont grises ; une nouvelle analyse reprend.",
+"pt": "NVD inacessível ou interrompido ({m}). CVEs sem pontuação ficam cinzentas; nova análise continua."
+},
+"w.upd.cvestat": {
+"de": "CVSS-Scores: {a} von {b} CVEs bewertet.",
+"en": "CVSS scores: {a} of {b} CVEs scored.",
+"fr": "Scores CVSS : {a} CVE sur {b} notées.",
+"pt": "Pontuações CVSS: {a} de {b} CVEs avaliadas."
+},
+"w.upd.noome": {
+"de": "Dell OME ist nicht konfiguriert (--ome-url, OME_USER, OME_PASSWORD): Firmware-Stände fehlen.",
+"en": "Dell OME is not configured (--ome-url, OME_USER, OME_PASSWORD): no firmware data.",
+"fr": "Dell OME n'est pas configuré (--ome-url, OME_USER, OME_PASSWORD) : pas de données firmware.",
+"pt": "Dell OME não configurado (--ome-url, OME_USER, OME_PASSWORD): sem dados de firmware."
+},
+"w.upd.unmatched": {
+"de": "{n} OME-Geräte keinem Host zugeordnet (siehe --ome-map)",
+"en": "{n} OME devices not matched to a host (see --ome-map)",
+"fr": "{n} appareils OME sans hôte associé (voir --ome-map)",
+"pt": "{n} dispositivos OME sem host associado (ver --ome-map)"
+},
+"w.upd.failed": {
+"de": "{n} Systeme nicht erreichbar",
+"en": "{n} systems unreachable",
+"fr": "{n} systèmes injoignables",
+"pt": "{n} sistemas inacessíveis"
+},
+"w.upd.noscore": {
+"de": "Kein CVSS-Wert in der NVD (noch nicht bewertet oder unbekannt)",
+"en": "No CVSS value in the NVD (not yet scored or unknown)",
+"fr": "Pas de valeur CVSS dans la NVD (pas encore notée ou inconnue)",
+"pt": "Sem valor CVSS na NVD (ainda não avaliada ou desconhecida)"
+},
+"w.upd.csv": {
+"de": "CSV",
+"en": "CSV",
+"fr": "CSV",
+"pt": "CSV"
+},
+"w.upd.cat.firmware": {
+"de": "Firmware",
+"en": "Firmware",
+"fr": "Firmware",
+"pt": "Firmware"
+},
+"w.upd.cat.driver": {
+"de": "Treiber",
+"en": "Drivers",
+"fr": "Pilotes",
+"pt": "Drivers"
+},
+"w.upd.cat.os": {
+"de": "Betriebssystem",
+"en": "Operating system",
+"fr": "Système d'exploitation",
+"pt": "Sistema operativo"
+},
+"w.upd.systems": {
+"de": "{n} Systeme betroffen",
+"en": "{n} systems affected",
+"fr": "{n} systèmes concernés",
+"pt": "{n} sistemas afetados"
+},
+"w.upd.col.system": {
+"de": "System",
+"en": "System",
+"fr": "Système",
+"pt": "Sistema"
+},
+"w.upd.col.cluster": {
+"de": "Cluster",
+"en": "Cluster",
+"fr": "Cluster",
+"pt": "Cluster"
+},
+"w.upd.col.update": {
+"de": "Update / Komponente",
+"en": "Update / component",
+"fr": "Mise à jour / composant",
+"pt": "Atualização / componente"
+},
+"w.upd.col.version": {
+"de": "Installiert → Verfügbar",
+"en": "Installed → available",
+"fr": "Installé → disponible",
+"pt": "Instalado → disponível"
+},
+"w.upd.col.reboot": {
+"de": "Neustart",
+"en": "Reboot",
+"fr": "Redémarrage",
+"pt": "Reinício"
+},
+"w.upd.col.score": {
+"de": "Score",
+"en": "Score",
+"fr": "Score",
+"pt": "Pontuação"
+},
+"w.upd.nomatch": {
+"de": "Keine Treffer für den Filter.",
+"en": "No matches for the filter.",
+"fr": "Aucun résultat pour le filtre.",
+"pt": "Sem resultados para o filtro."
+},
+"w.upd.uptodate": {
+"de": "Keine fehlenden Updates gefunden.",
+"en": "No missing updates found.",
+"fr": "Aucune mise à jour manquante.",
+"pt": "Nenhuma atualização em falta."
+},
+"w.upd.legend": {
+"de": "Score = höchster CVSS-Basiswert der CVEs (NVD): ab 9,0 kritisch, ab 7,0 hoch, ab 4,0 mittel, darunter niedrig. * = kein CVSS-Wert, Stufe vom Hersteller. Hinweis: Der Score bewertet die Schwachstelle, nicht die Ausnutzbarkeit in eurer Umgebung.",
+"en": "Score = highest CVSS base score of the CVEs (NVD): 9.0+ critical, 7.0+ high, 4.0+ medium, below low. * = no CVSS value, vendor level. Note: the score rates the vulnerability, not exploitability in your environment.",
+"fr": "Score = score de base CVSS le plus élevé des CVE (NVD) : 9,0+ critique, 7,0+ élevé, 4,0+ moyen, en dessous faible. * = pas de valeur CVSS, niveau du fabricant. Remarque : le score évalue la vulnérabilité, pas l'exploitabilité dans votre environnement.",
+"pt": "Pontuação = valor base CVSS mais alto das CVEs (NVD): 9,0+ crítico, 7,0+ alto, 4,0+ médio, abaixo baixo. * = sem valor CVSS, nível do fabricante. Nota: a pontuação avalia a vulnerabilidade, não a explorabilidade no seu ambiente."
+},
+"w.title": {
+"de": "Virtualisierungs-Toolbox",
+"en": "Virtualization Toolbox",
+"fr": "Boîte à outils de virtualisation",
+"pt": "Caixa de ferramentas de virtualização"
+},
+"w.login": {
+"de": "Anmelden",
+"en": "Sign in",
+"fr": "Se connecter",
+"pt": "Iniciar sessão"
+},
+"w.logout": {
+"de": "Abmelden",
+"en": "Sign out",
+"fr": "Se déconnecter",
+"pt": "Terminar sessão"
+},
+"w.user": {
+"de": "Benutzer (DOMÄNE\\Name oder name@domäne)",
+"en": "User (DOMAIN\name or name@domain)",
+"fr": "Utilisateur (DOMAINE\nom ou nom@domaine)",
+"pt": "Utilizador (DOMÍNIO\nome ou nome@domínio)"
+},
+"w.pass": {
+"de": "Kennwort",
+"en": "Password",
+"fr": "Mot de passe",
+"pt": "Palavra-passe"
+},
+"w.login.hint": {
+"de": "Die Anmeldung erfolgt mit Ihrem Admin-Konto. Das Kennwort wird nicht gespeichert.",
+"en": "You sign in with your admin account. The password is not stored.",
+"fr": "La connexion utilise votre compte administrateur. Le mot de passe n'est pas enregistré.",
+"pt": "O início de sessão usa a sua conta de administrador. A palavra-passe não é guardada."
+},
+"w.demo": {
+"de": "DEMO-MODUS: erfundene Daten, beliebiges Kennwort (außer Benutzer \"bad\").",
+"en": "DEMO MODE: made-up data, any password (except user \"bad\").",
+"fr": "MODE DÉMO : données fictives, mot de passe quelconque (sauf utilisateur « bad »).",
+"pt": "MODO DEMO: dados fictícios, qualquer palavra-passe (exceto o utilizador \"bad\")."
+},
+"w.readonly": {
+"de": "Nur-Lesen-Modus: Änderungen sind gesperrt.",
+"en": "Read-only mode: changes are disabled.",
+"fr": "Mode lecture seule : les modifications sont bloquées.",
+"pt": "Modo só de leitura: as alterações estão bloqueadas."
+},
+"w.lang": {
+"de": "Sprache",
+"en": "Language",
+"fr": "Langue",
+"pt": "Idioma"
+},
+"w.tab.cap": {
+"de": "Kapazität",
+"en": "Capacity",
+"fr": "Capacité",
+"pt": "Capacidade"
+},
+"w.tab.resize": {
+"de": "VM anpassen",
+"en": "Resize VM",
+"fr": "Redimensionner une VM",
+"pt": "Redimensionar VM"
+},
+"w.tab.deploy": {
+"de": "Deployment",
+"en": "Deployment",
+"fr": "Déploiement",
+"pt": "Implementação"
+},
+"w.tab.roles": {
+"de": "Rollen",
+"en": "Roles",
+"fr": "Rôles",
+"pt": "Funções"
+},
+"w.tab.aff": {
+"de": "Affinität",
+"en": "Affinity",
+"fr": "Affinité",
+"pt": "Afinidade"
+},
+"w.tab.nb": {
+"de": "NetBox → SCVMM",
+"en": "NetBox → SCVMM",
+"fr": "NetBox → SCVMM",
+"pt": "NetBox → SCVMM"
+},
+"w.tab.ns": {
+"de": "Node Setup",
+"en": "Node setup",
+"fr": "Configuration de nœud",
+"pt": "Configuração de nó"
+},
+"w.tab.help": {
+"de": "Hilfe",
+"en": "Help",
+"fr": "Aide",
+"pt": "Ajuda"
+},
+"w.type.vcenter": {
+"de": "vCenter",
+"en": "vCenter",
+"fr": "vCenter",
+"pt": "vCenter"
+},
+"w.type.scvmm": {
+"de": "SCVMM",
+"en": "SCVMM",
+"fr": "SCVMM",
+"pt": "SCVMM"
+},
+"w.type.hv": {
+"de": "Hyper-V",
+"en": "Hyper-V",
+"fr": "Hyper-V",
+"pt": "Hyper-V"
+},
+"w.connected": {
+"de": "verbunden",
+"en": "connected",
+"fr": "connecté",
+"pt": "ligado"
+},
+"w.failed": {
+"de": "fehlgeschlagen",
+"en": "failed",
+"fr": "échec",
+"pt": "falhou"
+},
+"w.change": {
+"de": "Change-Nr.",
+"en": "Change no.",
+"fr": "N° de change",
+"pt": "N.º de change"
+},
+"w.change.hint": {
+"de": "Für jede Änderung ist eine Change-Nummer Pflicht (wird im Audit-Log festgehalten).",
+"en": "A change number is required for every change (recorded in the audit log).",
+"fr": "Un numéro de change est obligatoire pour toute modification (consigné dans le journal d'audit).",
+"pt": "É obrigatório um número de change para cada alteração (registado no registo de auditoria)."
+},
+"w.loading": {
+"de": "Lade ...",
+"en": "Loading ...",
+"fr": "Chargement ...",
+"pt": "A carregar ..."
+},
+"w.nodata": {
+"de": "Keine Daten.",
+"en": "No data.",
+"fr": "Aucune donnée.",
+"pt": "Sem dados."
+},
+"w.stand": {
+"de": "Stand",
+"en": "As of",
+"fr": "État au",
+"pt": "Estado em"
+},
+"w.reload": {
+"de": "Neu laden",
+"en": "Reload",
+"fr": "Recharger",
+"pt": "Recarregar"
+},
+"w.close": {
+"de": "Schließen",
+"en": "Close",
+"fr": "Fermer",
+"pt": "Fechar"
+},
+"w.yes": {
+"de": "Ja",
+"en": "Yes",
+"fr": "Oui",
+"pt": "Sim"
+},
+"w.no": {
+"de": "Nein",
+"en": "No",
+"fr": "Non",
+"pt": "Não"
+},
+"w.ok": {
+"de": "OK",
+"en": "OK",
+"fr": "OK",
+"pt": "OK"
+},
+"w.cancel": {
+"de": "Abbrechen",
+"en": "Cancel",
+"fr": "Annuler",
+"pt": "Cancelar"
+},
+"w.confirm": {
+"de": "Bitte bestätigen",
+"en": "Please confirm",
+"fr": "Veuillez confirmer",
+"pt": "Por favor confirme"
+},
+"w.errors": {
+"de": "Fehler bei einzelnen Servern",
+"en": "Errors on individual servers",
+"fr": "Erreurs sur certains serveurs",
+"pt": "Erros em servidores individuais"
+},
+"w.all": {
+"de": "Alle",
+"en": "All",
+"fr": "Tous",
+"pt": "Todos"
+},
+"w.working": {
+"de": "Bitte warten ...",
+"en": "Please wait ...",
+"fr": "Veuillez patienter ...",
+"pt": "Aguarde ..."
+},
+"w.done": {
+"de": "Fertig.",
+"en": "Done.",
+"fr": "Terminé.",
+"pt": "Concluído."
+},
+"w.failed.x": {
+"de": "Fehlgeschlagen: {msg}",
+"en": "Failed: {msg}",
+"fr": "Échec : {msg}",
+"pt": "Falhou: {msg}"
+},
+"w.session.expired": {
+"de": "Die Sitzung ist abgelaufen. Bitte neu anmelden.",
+"en": "The session has expired. Please sign in again.",
+"fr": "La session a expiré. Veuillez vous reconnecter.",
+"pt": "A sessão expirou. Inicie sessão novamente."
+},
+"w.cap.need": {
+"de": "Bedarf (neue VM)",
+"en": "Requirement (new VM)",
+"fr": "Besoin (nouvelle VM)",
+"pt": "Necessidade (nova VM)"
+},
+"w.cap.wl": {
+"de": "Workload",
+"en": "Workload",
+"fr": "Charge de travail",
+"pt": "Carga de trabalho"
+},
+"w.wl.other": {
+"de": "beliebig",
+"en": "any",
+"fr": "quelconque",
+"pt": "qualquer"
+},
+"w.wl.windows": {
+"de": "Windows",
+"en": "Windows",
+"fr": "Windows",
+"pt": "Windows"
+},
+"w.wl.linux": {
+"de": "Linux/Unix",
+"en": "Linux/Unix",
+"fr": "Linux/Unix",
+"pt": "Linux/Unix"
+},
+"w.wl.vdi": {
+"de": "VDI",
+"en": "VDI",
+"fr": "VDI",
+"pt": "VDI"
+},
+"w.cap.reco": {
+"de": "Empfohlene Cluster",
+"en": "Recommended clusters",
+"fr": "Clusters recommandés",
+"pt": "Clusters recomendados"
+},
+"w.cap.none": {
+"de": "Kein Cluster passt.",
+"en": "No cluster fits.",
+"fr": "Aucun cluster ne convient.",
+"pt": "Nenhum cluster serve."
+},
+"w.cap.filter": {
+"de": "Filter (Server/Cluster)",
+"en": "Filter (server/cluster)",
+"fr": "Filtre (serveur/cluster)",
+"pt": "Filtro (servidor/cluster)"
+},
+"w.cap.type": {
+"de": "Alle Typen",
+"en": "All types",
+"fr": "Tous les types",
+"pt": "Todos os tipos"
+},
+"w.cap.hint": {
+"de": "N+1: der größte Host fällt aus. pCPU:vCPU-Ratio je Clustertyp (HANA/MAX 1:1, PERF 1:2, STD 1:5); Hyper-V-Cluster ohne Typ im Namen: Ratio manuell setzen.",
+"en": "N+1: the largest host fails. pCPU:vCPU ratio per cluster type (HANA/MAX 1:1, PERF 1:2, STD 1:5); Hyper-V clusters without a type in the name: set the ratio manually.",
+"fr": "N+1 : l'hôte le plus grand tombe. Ratio pCPU:vCPU par type de cluster (HANA/MAX 1:1, PERF 1:2, STD 1:5) ; clusters Hyper-V sans type dans le nom : définir le ratio manuellement.",
+"pt": "N+1: o maior anfitrião falha. Rácio pCPU:vCPU por tipo de cluster (HANA/MAX 1:1, PERF 1:2, STD 1:5); clusters Hyper-V sem tipo no nome: definir o rácio manualmente."
+},
+"w.cap.reservehint": {
+"de": "RAM, die das Host-Betriebssystem je Host benötigt (wird vom N+1-RAM abgezogen).",
+"en": "RAM the host operating system needs per host (deducted from N+1 RAM).",
+"fr": "RAM nécessaire au système hôte par hôte (déduite de la RAM N+1).",
+"pt": "RAM necessária ao sistema operativo do anfitrião por anfitrião (deduzida da RAM N+1)."
+},
+"w.fits.yes": {
+"de": "passt",
+"en": "fits",
+"fr": "convient",
+"pt": "serve"
+},
+"w.fits.limited": {
+"de": "eingeschränkt",
+"en": "limited",
+"fr": "limité",
+"pt": "limitado"
+},
+"w.fits.no": {
+"de": "passt nicht",
+"en": "does not fit",
+"fr": "ne convient pas",
+"pt": "não serve"
+},
+"w.place.preferred": {
+"de": "bevorzugt",
+"en": "preferred",
+"fr": "préféré",
+"pt": "preferido"
+},
+"w.place.possible": {
+"de": "möglich",
+"en": "possible",
+"fr": "possible",
+"pt": "possível"
+},
+"w.place.avoid": {
+"de": "vermeiden",
+"en": "avoid",
+"fr": "à éviter",
+"pt": "evitar"
+},
+"w.ratio.prompt": {
+"de": "Ratio pCPU:vCPU für {cluster} (1:n, ganze Zahl 1-50; leer = Standard):",
+"en": "pCPU:vCPU ratio for {cluster} (1:n, integer 1-50; empty = default):",
+"fr": "Ratio pCPU:vCPU pour {cluster} (1:n, entier 1-50 ; vide = défaut) :",
+"pt": "Rácio pCPU:vCPU para {cluster} (1:n, inteiro 1-50; vazio = predefinição):"
+},
+"w.ratio.saved": {
+"de": "Ratio gespeichert.",
+"en": "Ratio saved.",
+"fr": "Ratio enregistré.",
+"pt": "Rácio guardado."
+},
+"w.mirror": {
+"de": "gespiegelt",
+"en": "mirrored",
+"fr": "mis en miroir",
+"pt": "espelhado"
+},
+"w.size.size_tshirt": {
+"de": "T-Shirt-Size {name}",
+"en": "T-shirt size {name}",
+"fr": "Taille T-shirt {name}",
+"pt": "Tamanho T-shirt {name}"
+},
+"w.size.size_custom_warn": {
+"de": "Keine Standard-T-Shirt-Size, aber gültige vRAM-Ratio.",
+"en": "Not a standard T-shirt size, but a valid vRAM ratio.",
+"fr": "Pas une taille T-shirt standard, mais ratio vRAM valide.",
+"pt": "Não é um tamanho T-shirt padrão, mas o rácio vRAM é válido."
+},
+"w.size.size_custom_bad": {
+"de": "Keine Standard-T-Shirt-Size und keine zulässige vRAM-Ratio.",
+"en": "Not a standard T-shirt size and not a valid vRAM ratio.",
+"fr": "Ni taille T-shirt standard ni ratio vRAM valide.",
+"pt": "Nem tamanho T-shirt padrão nem rácio vRAM válido."
+},
+"w.size.vram_valid": {
+"de": "vRAM-Ratio {ratio} (zulässig)",
+"en": "vRAM ratio {ratio} (valid)",
+"fr": "Ratio vRAM {ratio} (valide)",
+"pt": "Rácio vRAM {ratio} (válido)"
+},
+"w.size.vram_billed": {
+"de": "vRAM-Ratio nicht zulässig – wird als {ratio} abgerechnet ({cpu} vCPU × {gb} GB)",
+"en": "vRAM ratio not valid – billed as {ratio} ({cpu} vCPU × {gb} GB)",
+"fr": "Ratio vRAM non valide – facturé comme {ratio} ({cpu} vCPU × {gb} Go)",
+"pt": "Rácio vRAM inválido – faturado como {ratio} ({cpu} vCPU × {gb} GB)"
+},
+"w.size.vram_over32": {
+"de": "vRAM-Ratio über 1:32 – nicht zulässig",
+"en": "vRAM ratio above 1:32 – not valid",
+"fr": "Ratio vRAM supérieur à 1:32 – non valide",
+"pt": "Rácio vRAM acima de 1:32 – inválido"
+},
+"w.pc.no_names": {
+"de": "Keine VM-Namen angegeben.",
+"en": "No VM names given.",
+"fr": "Aucun nom de VM indiqué.",
+"pt": "Nenhum nome de VM indicado."
+},
+"w.pc.no_cluster": {
+"de": "Kein Cluster bzw. Host ausgewählt.",
+"en": "No cluster or host selected.",
+"fr": "Aucun cluster ou hôte sélectionné.",
+"pt": "Nenhum cluster ou anfitrião selecionado."
+},
+"w.pc.no_template": {
+"de": "Keine Vorlage ausgewählt.",
+"en": "No template selected.",
+"fr": "Aucun modèle sélectionné.",
+"pt": "Nenhum modelo selecionado."
+},
+"w.pc.no_datastore": {
+"de": "Kein Speicherort angegeben.",
+"en": "No storage location given.",
+"fr": "Aucun emplacement de stockage indiqué.",
+"pt": "Nenhum local de armazenamento indicado."
+},
+"w.pc.no_folder": {
+"de": "Kein VM-Ordner ausgewählt.",
+"en": "No VM folder selected.",
+"fr": "Aucun dossier de VM sélectionné.",
+"pt": "Nenhuma pasta de VM selecionada."
+},
+"w.pc.dup_names": {
+"de": "Doppelte Namen in der Liste: {names}",
+"en": "Duplicate names in the list: {names}",
+"fr": "Noms en double dans la liste : {names}",
+"pt": "Nomes duplicados na lista: {names}"
+},
+"w.pc.name_too_long": {
+"de": "Name zu lang: {name}",
+"en": "Name too long: {name}",
+"fr": "Nom trop long : {name}",
+"pt": "Nome demasiado longo: {name}"
+},
+"w.pc.name_invalid": {
+"de": "Ungültige Zeichen im Namen: {name}",
+"en": "Invalid characters in name: {name}",
+"fr": "Caractères invalides dans le nom : {name}",
+"pt": "Carateres inválidos no nome: {name}"
+},
+"w.pc.name15": {
+"de": "Name länger als 15 Zeichen (NetBIOS): {name}",
+"en": "Name longer than 15 characters (NetBIOS): {name}",
+"fr": "Nom de plus de 15 caractères (NetBIOS) : {name}",
+"pt": "Nome com mais de 15 carateres (NetBIOS): {name}"
+},
+"w.pc.vm_exists": {
+"de": "VM(s) existieren bereits: {names}",
+"en": "VM(s) already exist: {names}",
+"fr": "VM déjà existantes : {names}",
+"pt": "VM(s) já existem: {names}"
+},
+"w.pc.no_host": {
+"de": "Kein aktiver Host im Cluster.",
+"en": "No active host in the cluster.",
+"fr": "Aucun hôte actif dans le cluster.",
+"pt": "Nenhum anfitrião ativo no cluster."
+},
+"w.pc.no_ha_cluster": {
+"de": "Hochverfügbarkeit nicht möglich: die Verbindung ist kein Cluster.",
+"en": "High availability not possible: the connection is not a cluster.",
+"fr": "Haute disponibilité impossible : la connexion n'est pas un cluster.",
+"pt": "Alta disponibilidade impossível: a ligação não é um cluster."
+},
+"w.pc.ram_gt_host": {
+"de": "RAM ({ram} GB) größer als der größte Host ({host} GB) – die VM passt auf keinen Host.",
+"en": "RAM ({ram} GB) exceeds the largest host ({host} GB) – the VM fits on no host.",
+"fr": "RAM ({ram} Go) supérieure au plus grand hôte ({host} Go) – la VM ne tient sur aucun hôte.",
+"pt": "RAM ({ram} GB) maior que o maior anfitrião ({host} GB) – a VM não cabe em nenhum anfitrião."
+},
+"w.pc.only_one_host": {
+"de": "Mit {ram} GB RAM passt die VM nur auf einen Host – kein N+1.",
+"en": "With {ram} GB RAM the VM fits on only one host – no N+1.",
+"fr": "Avec {ram} Go de RAM, la VM ne tient que sur un hôte – pas de N+1.",
+"pt": "Com {ram} GB de RAM a VM só cabe num anfitrião – sem N+1."
+},
+"w.pc.vcpu_gt_host": {
+"de": "{cpu} vCPU übersteigen die Zahl der Host-CPUs ({host}).",
+"en": "{cpu} vCPU exceed the number of host CPUs ({host}).",
+"fr": "{cpu} vCPU dépassent le nombre de CPU de l'hôte ({host}).",
+"pt": "{cpu} vCPU excedem o número de CPUs do anfitrião ({host})."
+},
+"w.pc.drs_off": {
+"de": "DRS ist aus – die VM landet auf Host {host}.",
+"en": "DRS is off – the VM will land on host {host}.",
+"fr": "DRS désactivé – la VM sera placée sur l'hôte {host}.",
+"pt": "DRS desativado – a VM ficará no anfitrião {host}."
+},
+"w.pc.ds_small": {
+"de": "Speicher knapp: frei {free} GB, benötigt {need} GB ({n} × {gb} GB).",
+"en": "Storage is tight: {free} GB free, {need} GB needed ({n} × {gb} GB).",
+"fr": "Stockage juste : {free} Go libres, {need} Go requis ({n} × {gb} Go).",
+"pt": "Armazenamento escasso: {free} GB livres, {need} GB necessários ({n} × {gb} GB)."
+},
+"w.pc.cap_cpu": {
+"de": "Cluster hat nur {free} freie vCPU, benötigt werden {need}.",
+"en": "Cluster has only {free} free vCPU, {need} required.",
+"fr": "Le cluster n'a que {free} vCPU libres, {need} requis.",
+"pt": "O cluster só tem {free} vCPU livres, são necessários {need}."
+},
+"w.pc.cap_ram": {
+"de": "Cluster hat nur {free} GB freien RAM, benötigt werden {need} GB.",
+"en": "Cluster has only {free} GB free RAM, {need} GB required.",
+"fr": "Le cluster n'a que {free} Go de RAM libres, {need} Go requis.",
+"pt": "O cluster só tem {free} GB de RAM livres, são necessários {need} GB."
+},
+"w.pc.cap_unknown": {
+"de": "Keine Kapazitätsdaten für diesen Cluster verfügbar.",
+"en": "No capacity data available for this cluster.",
+"fr": "Aucune donnée de capacité disponible pour ce cluster.",
+"pt": "Sem dados de capacidade para este cluster."
+},
+"w.pc.mirror_rz_missing": {
+"de": "Gespiegelter Cluster: Brandabschnitte (RZ) nicht erkannt – Spiegelung wird nicht geprüft.",
+"en": "Mirrored cluster: fire sections (RZ) not detected – mirroring is not checked.",
+"fr": "Cluster en miroir : sections incendie (RZ) non détectées – le miroir n'est pas vérifié.",
+"pt": "Cluster espelhado: secções (RZ) não detetadas – o espelhamento não é verificado."
+},
+"w.pc.placement_avoid": {
+"de": "Platzierung: Cluster {cluster} ist ein {kind}-Cluster und für diesen Workload ({wl}) nicht vorgesehen. Besser: {suggest}",
+"en": "Placement: cluster {cluster} is a {kind} cluster and not intended for this workload ({wl}). Better: {suggest}",
+"fr": "Placement : le cluster {cluster} est un cluster {kind} non prévu pour cette charge ({wl}). Mieux : {suggest}",
+"pt": "Colocação: o cluster {cluster} é um cluster {kind} e não se destina a esta carga ({wl}). Melhor: {suggest}"
+},
+"w.pc.size": {
+"de": "Größe: {hint}",
+"en": "Size: {hint}",
+"fr": "Taille : {hint}",
+"pt": "Tamanho: {hint}"
+},
+"w.pc.vm_off_not_counted": {
+"de": "VM ist ausgeschaltet und zählt nicht zur Belegung.",
+"en": "VM is powered off and not counted as used.",
+"fr": "La VM est éteinte et n'est pas comptée.",
+"pt": "A VM está desligada e não conta para a ocupação."
+},
+"w.pc.vm_on_hotadd": {
+"de": "Laufende VM: vCPU/RAM nur mit Hot-Add online änderbar, sonst Herunterfahren nötig.",
+"en": "Running VM: vCPU/RAM can be changed online only with hot-add, otherwise a shutdown is needed.",
+"fr": "VM en marche : vCPU/RAM modifiables à chaud uniquement avec hot-add, sinon arrêt nécessaire.",
+"pt": "VM em execução: vCPU/RAM só online com hot-add, caso contrário é preciso desligar."
+},
+"w.pc.cluster_lt2": {
+"de": "Weniger als 2 aktive Hosts – N+1 ist nicht gegeben.",
+"en": "Fewer than 2 active hosts – no N+1.",
+"fr": "Moins de 2 hôtes actifs – pas de N+1.",
+"pt": "Menos de 2 anfitriões ativos – sem N+1."
+},
+"w.rs.search": {
+"de": "VM-Name (mind. 2 Zeichen)",
+"en": "VM name (at least 2 characters)",
+"fr": "Nom de VM (2 caractères min.)",
+"pt": "Nome da VM (mín. 2 carateres)"
+},
+"w.rs.new": {
+"de": "Neue Größe",
+"en": "New size",
+"fr": "Nouvelle taille",
+"pt": "Novo tamanho"
+},
+"w.rs.check": {
+"de": "Prüfen",
+"en": "Check",
+"fr": "Vérifier",
+"pt": "Verificar"
+},
+"w.rs.apply": {
+"de": "Anpassung durchführen",
+"en": "Apply resize",
+"fr": "Appliquer",
+"pt": "Aplicar"
+},
+"w.rs.mode": {
+"de": "Vorgehen bei laufender VM",
+"en": "Procedure for a running VM",
+"fr": "Procédure pour une VM en marche",
+"pt": "Procedimento para uma VM em execução"
+},
+"w.rs.online": {
+"de": "Online (Hot-Add)",
+"en": "Online (hot-add)",
+"fr": "À chaud (hot-add)",
+"pt": "Online (hot-add)"
+},
+"w.rs.offline": {
+"de": "Herunterfahren – ändern – starten",
+"en": "Shut down – change – start",
+"fr": "Arrêter – modifier – démarrer",
+"pt": "Desligar – alterar – iniciar"
+},
+"w.rs.hvoffline": {
+"de": "Hyper-V kennt kein Hot-Add: laufende VMs werden heruntergefahren, angepasst und wieder gestartet.",
+"en": "Hyper-V has no hot-add: running VMs are shut down, changed and started again.",
+"fr": "Hyper-V n'a pas de hot-add : les VM en marche sont arrêtées, modifiées puis redémarrées.",
+"pt": "O Hyper-V não tem hot-add: as VMs em execução são desligadas, alteradas e reiniciadas."
+},
+"w.rs.current": {
+"de": "Aktuell",
+"en": "Current",
+"fr": "Actuel",
+"pt": "Atual"
+},
+"w.rs.metric": {
+"de": "Prüfung",
+"en": "Check",
+"fr": "Contrôle",
+"pt": "Verificação"
+},
+"w.rs.k.cpu_cluster": {
+"de": "vCPU im Cluster",
+"en": "vCPU in cluster",
+"fr": "vCPU dans le cluster",
+"pt": "vCPU no cluster"
+},
+"w.rs.k.ram_cluster": {
+"de": "RAM im Cluster (GB)",
+"en": "RAM in cluster (GB)",
+"fr": "RAM dans le cluster (Go)",
+"pt": "RAM no cluster (GB)"
+},
+"w.rs.k.host_cpu": {
+"de": "vCPU je Host",
+"en": "vCPU per host",
+"fr": "vCPU par hôte",
+"pt": "vCPU por anfitrião"
+},
+"w.rs.k.host_ram": {
+"de": "RAM je Host (GB)",
+"en": "RAM per host (GB)",
+"fr": "RAM par hôte (Go)",
+"pt": "RAM por anfitrião (GB)"
+},
+"w.rs.k.hosts_fit": {
+"de": "Hosts, auf die die VM passt",
+"en": "Hosts the VM fits on",
+"fr": "Hôtes sur lesquels la VM tient",
+"pt": "Anfitriões onde a VM cabe"
+},
+"w.rs.res.OK": {
+"de": "OK",
+"en": "OK",
+"fr": "OK",
+"pt": "OK"
+},
+"w.rs.res.NOT_ENOUGH": {
+"de": "NICHT AUSREICHEND",
+"en": "NOT ENOUGH",
+"fr": "INSUFFISANT",
+"pt": "INSUFICIENTE"
+},
+"w.rs.fits": {
+"de": "Die Änderung passt in den Cluster (N+1).",
+"en": "The change fits into the cluster (N+1).",
+"fr": "La modification tient dans le cluster (N+1).",
+"pt": "A alteração cabe no cluster (N+1)."
+},
+"w.rs.nofit": {
+"de": "Die Änderung passt NICHT in den Cluster.",
+"en": "The change does NOT fit into the cluster.",
+"fr": "La modification ne tient PAS dans le cluster.",
+"pt": "A alteração NÃO cabe no cluster."
+},
+"w.rs.ok.done": {
+"de": "VM {vm} wurde angepasst.",
+"en": "VM {vm} was resized.",
+"fr": "La VM {vm} a été redimensionnée.",
+"pt": "A VM {vm} foi redimensionada."
+},
+"w.rs.confirm": {
+"de": "VM {vm} auf {cpu} vCPU / {ram} GB RAM ändern{off}?",
+"en": "Change VM {vm} to {cpu} vCPU / {ram} GB RAM{off}?",
+"fr": "Modifier la VM {vm} en {cpu} vCPU / {ram} Go de RAM{off} ?",
+"pt": "Alterar a VM {vm} para {cpu} vCPU / {ram} GB de RAM{off}?"
+},
+"w.rs.offtxt": {
+"de": " (mit Herunterfahren und Neustart)",
+"en": " (with shutdown and restart)",
+"fr": " (avec arrêt et redémarrage)",
+"pt": " (com desligar e reiniciar)"
+},
+"w.job.shutdown_start": {
+"de": "Gast wird heruntergefahren ...",
+"en": "Shutting down the guest ...",
+"fr": "Arrêt de l'invité ...",
+"pt": "A desligar o convidado ..."
+},
+"w.job.shutdown_wait": {
+"de": "Warte auf Herunterfahren ({sec} s) ...",
+"en": "Waiting for shutdown ({sec} s) ...",
+"fr": "Attente de l'arrêt ({sec} s) ...",
+"pt": "A aguardar o encerramento ({sec} s) ..."
+},
+"w.job.shutdown_done": {
+"de": "VM ist ausgeschaltet.",
+"en": "VM is powered off.",
+"fr": "La VM est éteinte.",
+"pt": "A VM está desligada."
+},
+"w.job.reconfig": {
+"de": "Ändere auf {cpu} vCPU / {ram} GB ...",
+"en": "Changing to {cpu} vCPU / {ram} GB ...",
+"fr": "Modification en {cpu} vCPU / {ram} Go ...",
+"pt": "A alterar para {cpu} vCPU / {ram} GB ..."
+},
+"w.job.restore_poweron": {
+"de": "Änderung fehlgeschlagen – VM wird wieder gestartet.",
+"en": "Change failed – starting the VM again.",
+"fr": "Échec – redémarrage de la VM.",
+"pt": "A alteração falhou – a reiniciar a VM."
+},
+"w.job.poweron": {
+"de": "VM wird gestartet ...",
+"en": "Starting the VM ...",
+"fr": "Démarrage de la VM ...",
+"pt": "A iniciar a VM ..."
+},
+"w.job.done": {
+"de": "Abgeschlossen.",
+"en": "Completed.",
+"fr": "Terminé.",
+"pt": "Concluído."
+},
+"w.dp.server": {
+"de": "Server",
+"en": "Server",
+"fr": "Serveur",
+"pt": "Servidor"
+},
+"w.dp.names": {
+"de": "Namen",
+"en": "Names",
+"fr": "Noms",
+"pt": "Nomes"
+},
+"w.dp.gen": {
+"de": "Namen erzeugen",
+"en": "Generate names",
+"fr": "Générer les noms",
+"pt": "Gerar nomes"
+},
+"w.dp.tplhint": {
+"de": "Vorlage = VHDX-Datei im Vorlagenordner; die VM wird aus einer Kopie erzeugt.",
+"en": "Template = VHDX file in the template folder; the VM is created from a copy.",
+"fr": "Modèle = fichier VHDX du dossier de modèles ; la VM est créée à partir d'une copie.",
+"pt": "Modelo = ficheiro VHDX na pasta de modelos; a VM é criada a partir de uma cópia."
+},
+"w.dp.folder": {
+"de": "VM-Ordner",
+"en": "VM folder",
+"fr": "Dossier de VM",
+"pt": "Pasta de VMs"
+},
+"w.dp.thin": {
+"de": "Thin Provisioning",
+"en": "Thin provisioning",
+"fr": "Thin provisioning",
+"pt": "Thin provisioning"
+},
+"w.dp.check.ok": {
+"de": "Keine Probleme gefunden.",
+"en": "No problems found.",
+"fr": "Aucun problème détecté.",
+"pt": "Nenhum problema encontrado."
+},
+"w.dp.problems": {
+"de": "Probleme",
+"en": "Problems",
+"fr": "Problèmes",
+"pt": "Problemas"
+},
+"w.dp.warnings": {
+"de": "Hinweise",
+"en": "Warnings",
+"fr": "Avertissements",
+"pt": "Avisos"
+},
+"w.dp.confirm": {
+"de": "{n} VM(s) aus Vorlage {tpl} erstellen?\nNamen: {names}\nvCPU: {cpu}   RAM: {ram} GB\nCluster: {cluster}\nSpeicherort: {ds}",
+"en": "Create {n} VM(s) from template {tpl}?\nNames: {names}\nvCPU: {cpu}   RAM: {ram} GB\nCluster: {cluster}\nStorage: {ds}",
+"fr": "Créer {n} VM à partir du modèle {tpl} ?\nNoms : {names}\nvCPU : {cpu}   RAM : {ram} Go\nCluster : {cluster}\nStockage : {ds}",
+"pt": "Criar {n} VM(s) a partir do modelo {tpl}?\nNomes: {names}\nvCPU: {cpu}   RAM: {ram} GB\nCluster: {cluster}\nArmazenamento: {ds}"
+},
+"w.dp.created": {
+"de": "VM {name} erstellt.",
+"en": "VM {name} created.",
+"fr": "VM {name} créée.",
+"pt": "VM {name} criada."
+},
+"w.dp.failedvm": {
+"de": "VM {name} fehlgeschlagen: {msg}",
+"en": "VM {name} failed: {msg}",
+"fr": "VM {name} en échec : {msg}",
+"pt": "VM {name} falhou: {msg}"
+},
+"w.dp.needcheck": {
+"de": "Bitte zuerst prüfen.",
+"en": "Please check first.",
+"fr": "Veuillez d'abord vérifier.",
+"pt": "Verifique primeiro."
+},
+"w.ro.matrixonly": {
+"de": "Nur Matrix-/Standardrollen",
+"en": "Matrix/standard roles only",
+"fr": "Rôles matrice/standard uniquement",
+"pt": "Apenas funções matriz/padrão"
+},
+"w.ro.detail": {
+"de": "Details",
+"en": "Details",
+"fr": "Détails",
+"pt": "Detalhes"
+},
+"w.ro.status": {
+"de": "Status",
+"en": "Status",
+"fr": "Statut",
+"pt": "Estado"
+},
+"w.ro.st.OK": {
+"de": "OK",
+"en": "OK",
+"fr": "OK",
+"pt": "OK"
+},
+"w.ro.st.MISSING": {
+"de": "Fehlt",
+"en": "Missing",
+"fr": "Manquant",
+"pt": "Em falta"
+},
+"w.ro.st.DIFFERENT": {
+"de": "Abweichend",
+"en": "Different",
+"fr": "Différent",
+"pt": "Diferente"
+},
+"w.ro.st.EXISTING": {
+"de": "Bestehend",
+"en": "Existing",
+"fr": "Existant",
+"pt": "Existente"
+},
+"w.ro.k.Matrix": {
+"de": "Matrix",
+"en": "Matrix",
+"fr": "Matrice",
+"pt": "Matriz"
+},
+"w.ro.k.Other": {
+"de": "Sonstige",
+"en": "Other",
+"fr": "Autre",
+"pt": "Outra"
+},
+"w.ro.k.System": {
+"de": "System",
+"en": "System",
+"fr": "Système",
+"pt": "Sistema"
+},
+"w.ro.k.LocalGroup": {
+"de": "Lokale Gruppe",
+"en": "Local group",
+"fr": "Groupe local",
+"pt": "Grupo local"
+},
+"w.ro.apply": {
+"de": "Ausgewählte Rollen anlegen/angleichen",
+"en": "Create/align selected roles",
+"fr": "Créer/aligner les rôles sélectionnés",
+"pt": "Criar/alinhar funções selecionadas"
+},
+"w.ro.applyall": {
+"de": "Alle abweichenden anlegen/angleichen",
+"en": "Create/align all differing roles",
+"fr": "Créer/aligner tous les rôles différents",
+"pt": "Criar/alinhar todas as funções diferentes"
+},
+"w.ro.assign": {
+"de": "AD-Gruppe zuweisen",
+"en": "Assign AD group",
+"fr": "Attribuer un groupe AD",
+"pt": "Atribuir grupo AD"
+},
+"w.ro.assignall": {
+"de": "AD-Gruppe auf allen Servern zuweisen",
+"en": "Assign AD group on all servers",
+"fr": "Attribuer un groupe AD sur tous les serveurs",
+"pt": "Atribuir grupo AD em todos os servidores"
+},
+"w.ro.remove": {
+"de": "Zuweisung entfernen",
+"en": "Remove assignment",
+"fr": "Retirer l'attribution",
+"pt": "Remover atribuição"
+},
+"w.ro.propagate": {
+"de": "An Unterobjekte vererben (vCenter)",
+"en": "Propagate to children (vCenter)",
+"fr": "Propager aux objets enfants (vCenter)",
+"pt": "Propagar para objetos filhos (vCenter)"
+},
+"w.ro.principal": {
+"de": "AD-Gruppe (DOMÄNE\\Gruppe)",
+"en": "AD group (DOMAIN\\group)",
+"fr": "Groupe AD (DOMAINE\\groupe)",
+"pt": "Grupo AD (DOMÍNIO\\grupo)"
+},
+"w.ro.adsearch": {
+"de": "AD-Gruppen suchen",
+"en": "Search AD groups",
+"fr": "Rechercher des groupes AD",
+"pt": "Procurar grupos AD"
+},
+"w.ro.func": {
+"de": "Funktion",
+"en": "Function",
+"fr": "Fonction",
+"pt": "Função"
+},
+"w.ro.plan": {
+"de": "Vorschau",
+"en": "Preview",
+"fr": "Aperçu",
+"pt": "Pré-visualização"
+},
+"w.ro.exec": {
+"de": "Ausführen",
+"en": "Execute",
+"fr": "Exécuter",
+"pt": "Executar"
+},
+"w.ro.act.same": {
+"de": "bereits zugewiesen",
+"en": "already assigned",
+"fr": "déjà attribué",
+"pt": "já atribuído"
+},
+"w.ro.act.new": {
+"de": "neu zuweisen",
+"en": "assign",
+"fr": "attribuer",
+"pt": "atribuir"
+},
+"w.ro.act.replace": {
+"de": "Rolle ersetzen",
+"en": "replace role",
+"fr": "remplacer le rôle",
+"pt": "substituir função"
+},
+"w.ro.act.skip": {
+"de": "Rolle fehlt",
+"en": "role missing",
+"fr": "rôle manquant",
+"pt": "função em falta"
+},
+"w.ro.profile_mismatch": {
+"de": "Das Profil einer bestehenden SCVMM-Rolle lässt sich nicht ändern – Rolle manuell löschen und neu anlegen.",
+"en": "The profile of an existing SCVMM role cannot be changed – delete the role manually and create it again.",
+"fr": "Le profil d'un rôle SCVMM existant ne peut pas être modifié – supprimer le rôle manuellement et le recréer.",
+"pt": "O perfil de uma função SCVMM existente não pode ser alterado – elimine a função manualmente e crie-a novamente."
+},
+"w.ro.no_scope": {
+"de": "Rolle hat keinen Geltungsbereich (Scope) – wird auf „All Hosts\" gesetzt.",
+"en": "Role has no scope – will be set to \"All Hosts\".",
+"fr": "Le rôle n'a pas d'étendue – sera défini sur « All Hosts ».",
+"pt": "A função não tem âmbito – será definido como \"All Hosts\"."
+},
+"w.ro.profile_diff": {
+"de": "Profil weicht ab.",
+"en": "Profile differs.",
+"fr": "Le profil diffère.",
+"pt": "O perfil difere."
+},
+"w.ro.nodes": {
+"de": "Je Knoten",
+"en": "Per node",
+"fr": "Par nœud",
+"pt": "Por nó"
+},
+"w.ro.hvnote": {
+"de": "Hyper-V: lokale Gruppen (Administratoren, Hyper-V-Administratoren, …) auf allen Cluster-Knoten.",
+"en": "Hyper-V: local groups (Administrators, Hyper-V Administrators, …) on all cluster nodes.",
+"fr": "Hyper-V : groupes locaux (Administrateurs, Administrateurs Hyper-V, …) sur tous les nœuds du cluster.",
+"pt": "Hyper-V: grupos locais (Administradores, Administradores Hyper-V, …) em todos os nós do cluster."
+},
+"w.ro.result": {
+"de": "{ok} von {n} Rolle(n) erfolgreich.",
+"en": "{ok} of {n} role(s) succeeded.",
+"fr": "{ok} rôle(s) sur {n} réussi(s).",
+"pt": "{ok} de {n} função(ões) com sucesso."
+},
+"w.ro.confirmapply": {
+"de": "{n} Rolle(n) anlegen bzw. angleichen?",
+"en": "Create or align {n} role(s)?",
+"fr": "Créer ou aligner {n} rôle(s) ?",
+"pt": "Criar ou alinhar {n} função(ões)?"
+},
+"w.ro.confirmassign": {
+"de": "AD-Gruppe {g} der Rolle {r} auf {s} zuweisen?",
+"en": "Assign AD group {g} to role {r} on {s}?",
+"fr": "Attribuer le groupe AD {g} au rôle {r} sur {s} ?",
+"pt": "Atribuir o grupo AD {g} à função {r} em {s}?"
+},
+"w.ro.confirmremove": {
+"de": "{g} aus Rolle {r} auf {s} entfernen?",
+"en": "Remove {g} from role {r} on {s}?",
+"fr": "Retirer {g} du rôle {r} sur {s} ?",
+"pt": "Remover {g} da função {r} em {s}?"
+},
+"w.ro.noselect": {
+"de": "Bitte Zeilen auswählen.",
+"en": "Please select rows.",
+"fr": "Veuillez sélectionner des lignes.",
+"pt": "Selecione linhas."
+},
+"w.af.intro": {
+"de": "Nur SCVMM. „Getrennt\" = Availability Set (VMs nicht auf demselben Host), „Zusammen\" = Cluster-Affinitätsregel (SameNode, Windows Server 2022+).",
+"en": "SCVMM only. \"Separate\" = availability set (VMs not on the same host), \"Together\" = cluster affinity rule (SameNode, Windows Server 2022+).",
+"fr": "SCVMM uniquement. « Séparées » = availability set (VM pas sur le même hôte), « Ensemble » = règle d'affinité de cluster (SameNode, Windows Server 2022+).",
+"pt": "Só SCVMM. \"Separadas\" = availability set (VMs não no mesmo anfitrião), \"Juntas\" = regra de afinidade de cluster (SameNode, Windows Server 2022+)."
+},
+"w.af.rules": {
+"de": "Bestehende Regeln",
+"en": "Existing rules",
+"fr": "Règles existantes",
+"pt": "Regras existentes"
+},
+"w.af.noaff": {
+"de": "Hinweis: Auf dem Verwaltungs-Host sind die Cluster-Affinitäts-Cmdlets nicht verfügbar – „Zusammen\" ist nicht möglich.",
+"en": "Note: the cluster affinity cmdlets are not available on the management host – \"Together\" is not possible.",
+"fr": "Remarque : les cmdlets d'affinité de cluster ne sont pas disponibles sur l'hôte de gestion – « Ensemble » est impossible.",
+"pt": "Nota: os cmdlets de afinidade de cluster não estão disponíveis no anfitrião de gestão – \"Juntas\" não é possível."
+},
+"w.af.conflict": {
+"de": "Konflikt mit bestehenden Regeln:",
+"en": "Conflict with existing rules:",
+"fr": "Conflit avec des règles existantes :",
+"pt": "Conflito com regras existentes:"
+},
+"w.af.force": {
+"de": "Trotzdem anwenden",
+"en": "Apply anyway",
+"fr": "Appliquer quand même",
+"pt": "Aplicar mesmo assim"
+},
+"w.af.log.AsCreated": {
+"de": "Availability Set „{a}\" angelegt.",
+"en": "Availability set \"{a}\" created.",
+"fr": "Availability set « {a} » créé.",
+"pt": "Availability set \"{a}\" criado."
+},
+"w.af.log.AsExists": {
+"de": "Availability Set „{a}\" existiert bereits.",
+"en": "Availability set \"{a}\" already exists.",
+"fr": "L'availability set « {a} » existe déjà.",
+"pt": "O availability set \"{a}\" já existe."
+},
+"w.af.log.VmAdded": {
+"de": "VM {a} hinzugefügt.",
+"en": "VM {a} added.",
+"fr": "VM {a} ajoutée.",
+"pt": "VM {a} adicionada."
+},
+"w.af.log.VmAlready": {
+"de": "VM {a} ist bereits Mitglied.",
+"en": "VM {a} is already a member.",
+"fr": "La VM {a} est déjà membre.",
+"pt": "A VM {a} já é membro."
+},
+"w.af.log.RuleCreated": {
+"de": "Cluster-Regel „{a}\" (SameNode) angelegt.",
+"en": "Cluster rule \"{a}\" (SameNode) created.",
+"fr": "Règle de cluster « {a} » (SameNode) créée.",
+"pt": "Regra de cluster \"{a}\" (SameNode) criada."
+},
+"w.af.log.RuleExists": {
+"de": "Cluster-Regel „{a}\" existiert bereits.",
+"en": "Cluster rule \"{a}\" already exists.",
+"fr": "La règle de cluster « {a} » existe déjà.",
+"pt": "A regra de cluster \"{a}\" já existe."
+},
+"w.af.log.GroupAdded": {
+"de": "Cluster-Gruppe {a} zur Regel hinzugefügt.",
+"en": "Cluster group {a} added to the rule.",
+"fr": "Groupe de cluster {a} ajouté à la règle.",
+"pt": "Grupo de cluster {a} adicionado à regra."
+},
+"w.af.log.GroupMissing": {
+"de": "Cluster-Gruppe für VM {a} nicht gefunden (nicht hochverfügbar?).",
+"en": "Cluster group for VM {a} not found (not highly available?).",
+"fr": "Groupe de cluster de la VM {a} introuvable (pas en haute disponibilité ?).",
+"pt": "Grupo de cluster da VM {a} não encontrado (sem alta disponibilidade?)."
+},
+"w.af.log.Owner": {
+"de": "{a} läuft auf {b}.",
+"en": "{a} runs on {b}.",
+"fr": "{a} s'exécute sur {b}.",
+"pt": "{a} corre em {b}."
+},
+"w.af.log.Error": {
+"de": "FEHLER bei {a}: {b}",
+"en": "ERROR at {a}: {b}",
+"fr": "ERREUR pour {a} : {b}",
+"pt": "ERRO em {a}: {b}"
+},
+"w.af.hint.together": {
+"de": "Die VMs werden nicht automatisch verschoben; die Regel greift bei Neustart/Live-Migration.",
+"en": "The VMs are not moved automatically; the rule takes effect on restart/live migration.",
+"fr": "Les VM ne sont pas déplacées automatiquement ; la règle s'applique au redémarrage/à la migration à chaud.",
+"pt": "As VMs não são movidas automaticamente; a regra aplica-se no reinício/migração em direto."
+},
+"w.af.hint.separate": {
+"de": "Bereits ungünstig platzierte VMs werden nicht automatisch verschoben.",
+"en": "VMs that are already placed badly are not moved automatically.",
+"fr": "Les VM déjà mal placées ne sont pas déplacées automatiquement.",
+"pt": "As VMs já mal colocadas não são movidas automaticamente."
+},
+"w.af.removevm": {
+"de": "VM aus Regel entfernen",
+"en": "Remove VM from rule",
+"fr": "Retirer la VM de la règle",
+"pt": "Remover VM da regra"
+},
+"w.af.delrule": {
+"de": "Regel löschen",
+"en": "Delete rule",
+"fr": "Supprimer la règle",
+"pt": "Eliminar regra"
+},
+"w.af.confirmdel": {
+"de": "Regel „{n}\" wirklich löschen?",
+"en": "Really delete rule \"{n}\"?",
+"fr": "Supprimer vraiment la règle « {n} » ?",
+"pt": "Eliminar mesmo a regra \"{n}\"?"
+},
+"w.af.confirmapply": {
+"de": "Regel „{n}\" ({mode}) für {c} VMs anlegen?",
+"en": "Create rule \"{n}\" ({mode}) for {c} VMs?",
+"fr": "Créer la règle « {n} » ({mode}) pour {c} VM ?",
+"pt": "Criar a regra \"{n}\" ({mode}) para {c} VMs?"
+},
+"w.af.need2": {
+"de": "Bitte mindestens 2 VMs und einen Namen angeben.",
+"en": "Please select at least 2 VMs and give a name.",
+"fr": "Veuillez choisir au moins 2 VM et indiquer un nom.",
+"pt": "Selecione pelo menos 2 VMs e indique um nome."
+},
+"w.af.members": {
+"de": "Mitglieder",
+"en": "Members",
+"fr": "Membres",
+"pt": "Membros"
+},
+"w.af.host": {
+"de": "Host",
+"en": "Host",
+"fr": "Hôte",
+"pt": "Anfitrião"
+},
+"w.nb.intro": {
+"de": "Liest VLANs/Prefixe aus NetBox (nur lesend) und legt in SCVMM Logical Network, Network Site, VM-Netzwerk und IP-Pool an.",
+"en": "Reads VLANs/prefixes from NetBox (read-only) and creates logical network, network site, VM network and IP pool in SCVMM.",
+"fr": "Lit les VLAN/préfixes dans NetBox (lecture seule) et crée dans SCVMM le réseau logique, le site réseau, le réseau de VM et le pool IP.",
+"pt": "Lê VLANs/prefixos do NetBox (só leitura) e cria no SCVMM rede lógica, site de rede, rede de VMs e pool IP."
+},
+"w.nb.notconf": {
+"de": "NetBox ist auf dem Server nicht konfiguriert (--netbox-url und NETBOX_TOKEN).",
+"en": "NetBox is not configured on the server (--netbox-url and NETBOX_TOKEN).",
+"fr": "NetBox n'est pas configuré sur le serveur (--netbox-url et NETBOX_TOKEN).",
+"pt": "O NetBox não está configurado no servidor (--netbox-url e NETBOX_TOKEN)."
+},
+"w.nb.test": {
+"de": "Verbindung testen",
+"en": "Test connection",
+"fr": "Tester la connexion",
+"pt": "Testar ligação"
+},
+"w.nb.testok": {
+"de": "NetBox {v} erreichbar.",
+"en": "NetBox {v} reachable.",
+"fr": "NetBox {v} joignable.",
+"pt": "NetBox {v} acessível."
+},
+"w.nb.input": {
+"de": "Suchwerte (Leerzeichen/Komma)",
+"en": "Search values (space/comma)",
+"fr": "Valeurs de recherche (espace/virgule)",
+"pt": "Valores de pesquisa (espaço/vírgula)"
+},
+"w.nb.mode": {
+"de": "Suche nach",
+"en": "Search by",
+"fr": "Rechercher par",
+"pt": "Pesquisar por"
+},
+"w.nb.load": {
+"de": "VLANs laden",
+"en": "Load VLANs",
+"fr": "Charger les VLAN",
+"pt": "Carregar VLANs"
+},
+"w.nb.check": {
+"de": "Auf Bestand prüfen",
+"en": "Check existing",
+"fr": "Vérifier l'existant",
+"pt": "Verificar existentes"
+},
+"w.nb.createsel": {
+"de": "Ausgewählte anlegen",
+"en": "Create selected",
+"fr": "Créer la sélection",
+"pt": "Criar selecionadas"
+},
+"w.nb.uplinks": {
+"de": "Uplink-Port-Profile (Komma-getrennt)",
+"en": "Uplink port profiles (comma-separated)",
+"fr": "Profils de port uplink (séparés par des virgules)",
+"pt": "Perfis de porta uplink (separados por vírgulas)"
+},
+"w.nb.scvmm": {
+"de": "SCVMM-Server",
+"en": "SCVMM server",
+"fr": "Serveur SCVMM",
+"pt": "Servidor SCVMM"
+},
+"w.nb.msg.fetchfail": {
+"de": "Abruf „{a}\" fehlgeschlagen: {b}",
+"en": "Fetching \"{a}\" failed: {b}",
+"fr": "Échec de la récupération de « {a} » : {b}",
+"pt": "Falha ao obter \"{a}\": {b}"
+},
+"w.nb.msg.ipv6": {
+"de": "VLAN {a} (NetBox-ID {b}): IPv6-Prefixe werden ignoriert.",
+"en": "VLAN {a} (NetBox ID {b}): IPv6 prefixes are ignored.",
+"fr": "VLAN {a} (ID NetBox {b}) : les préfixes IPv6 sont ignorés.",
+"pt": "VLAN {a} (ID NetBox {b}): prefixos IPv6 são ignorados."
+},
+"w.nb.msg.multi": {
+"de": "VLAN {a} (NetBox-ID {b}): {c} IPv4-Prefixe, verwendet wird {d}.",
+"en": "VLAN {a} (NetBox ID {b}): {c} IPv4 prefixes, using {d}.",
+"fr": "VLAN {a} (ID NetBox {b}) : {c} préfixes IPv4, {d} utilisé.",
+"pt": "VLAN {a} (ID NetBox {b}): {c} prefixos IPv4, a usar {d}."
+},
+"w.nb.msg.prefixfail": {
+"de": "Prefix-Abruf für VLAN {a} fehlgeschlagen: {b}",
+"en": "Prefix lookup for VLAN {a} failed: {b}",
+"fr": "Échec de la recherche de préfixe pour le VLAN {a} : {b}",
+"pt": "Falha na pesquisa de prefixo para a VLAN {a}: {b}"
+},
+"w.nb.msg.noprefix": {
+"de": "VLAN {a} (NetBox-ID {b}): kein IPv4-Prefix zugeordnet – nicht auswählbar.",
+"en": "VLAN {a} (NetBox ID {b}): no IPv4 prefix assigned – not selectable.",
+"fr": "VLAN {a} (ID NetBox {b}) : aucun préfixe IPv4 – non sélectionnable.",
+"pt": "VLAN {a} (ID NetBox {b}): sem prefixo IPv4 – não selecionável."
+},
+"w.nb.msg.notenant": {
+"de": "VLAN {a} (NetBox-ID {b}): kein Tenant zugeordnet – nicht auswählbar.",
+"en": "VLAN {a} (NetBox ID {b}): no tenant assigned – not selectable.",
+"fr": "VLAN {a} (ID NetBox {b}) : aucun tenant – non sélectionnable.",
+"pt": "VLAN {a} (ID NetBox {b}): sem tenant – não selecionável."
+},
+"w.nb.log.exists": {
+"de": "Logical Network „{a}\" existiert bereits – übersprungen.",
+"en": "Logical network \"{a}\" already exists – skipped.",
+"fr": "Le réseau logique « {a} » existe déjà – ignoré.",
+"pt": "A rede lógica \"{a}\" já existe – ignorada."
+},
+"w.nb.log.created": {
+"de": "Netzwerk {a} angelegt.",
+"en": "Network {a} created.",
+"fr": "Réseau {a} créé.",
+"pt": "Rede {a} criada."
+},
+"w.nb.log.uplinkbound": {
+"de": "VLAN an Uplink-Port-Profile „{a}\" gebunden.",
+"en": "VLAN bound to uplink port profile \"{a}\".",
+"fr": "VLAN lié au profil de port uplink « {a} ».",
+"pt": "VLAN associada ao perfil de porta uplink \"{a}\"."
+},
+"w.nb.log.uplinkmissing": {
+"de": "Uplink-Port-Profile „{a}\" nicht gefunden – übersprungen.",
+"en": "Uplink port profile \"{a}\" not found – skipped.",
+"fr": "Profil de port uplink « {a} » introuvable – ignoré.",
+"pt": "Perfil de porta uplink \"{a}\" não encontrado – ignorado."
+},
+"w.nb.existing": {
+"de": "Bereits vorhanden: {x}",
+"en": "Already present: {x}",
+"fr": "Déjà présent : {x}",
+"pt": "Já existente: {x}"
+},
+"w.nb.confirm": {
+"de": "{n} Netzwerk(e) in SCVMM {s} anlegen?",
+"en": "Create {n} network(s) in SCVMM {s}?",
+"fr": "Créer {n} réseau(x) dans SCVMM {s} ?",
+"pt": "Criar {n} rede(s) no SCVMM {s}?"
+},
+"w.nb.names": {
+"de": "Objekte",
+"en": "Objects",
+"fr": "Objets",
+"pt": "Objetos"
+},
+"w.nb.noscvmm": {
+"de": "Keine SCVMM-Verbindung vorhanden.",
+"en": "No SCVMM connection available.",
+"fr": "Aucune connexion SCVMM disponible.",
+"pt": "Sem ligação SCVMM disponível."
+},
+"w.ns.intro": {
+"de": "Richtet einen neuen Hyper-V-Host ein (Rolle/Features, Firewall, Agenten, Hosts-Datei). Läuft per Remote-PowerShell auf dem Verwaltungs-Host.",
+"en": "Sets up a new Hyper-V host (role/features, firewall, agents, hosts file). Runs via remote PowerShell on the management host.",
+"fr": "Configure un nouvel hôte Hyper-V (rôle/fonctionnalités, pare-feu, agents, fichier hosts). S'exécute via PowerShell distant sur l'hôte de gestion.",
+"pt": "Configura um novo anfitrião Hyper-V (função/funcionalidades, firewall, agentes, ficheiro hosts). Executa via PowerShell remoto no anfitrião de gestão."
+},
+"w.ns.via": {
+"de": "Ausführen über (Verwaltungs-Host)",
+"en": "Run via (management host)",
+"fr": "Exécuter via (hôte de gestion)",
+"pt": "Executar através de (anfitrião de gestão)"
+},
+"w.ns.start": {
+"de": "Setup starten",
+"en": "Start setup",
+"fr": "Démarrer la configuration",
+"pt": "Iniciar configuração"
+},
+"w.ns.confirm": {
+"de": "Die ausgewählten Schritte jetzt auf {h} ausführen?",
+"en": "Run the selected steps on {h} now?",
+"fr": "Exécuter maintenant les étapes sélectionnées sur {h} ?",
+"pt": "Executar agora os passos selecionados em {h}?"
+},
+"w.ns.nostep": {
+"de": "Bitte mindestens einen Schritt auswählen.",
+"en": "Please select at least one step.",
+"fr": "Veuillez sélectionner au moins une étape.",
+"pt": "Selecione pelo menos um passo."
+},
+"w.ns.needhost": {
+"de": "Bitte den Hyper-V-Host angeben.",
+"en": "Please enter the Hyper-V host.",
+"fr": "Veuillez indiquer l'hôte Hyper-V.",
+"pt": "Indique o anfitrião Hyper-V."
+},
+"w.ns.log": {
+"de": "Protokoll",
+"en": "Log",
+"fr": "Journal",
+"pt": "Registo"
+},
+"w.ns.finished": {
+"de": "Setup beendet.",
+"en": "Setup finished.",
+"fr": "Configuration terminée.",
+"pt": "Configuração concluída."
+},
+"w.ns.finished.err": {
+"de": "Setup mit Fehlern beendet: {msg}",
+"en": "Setup finished with errors: {msg}",
+"fr": "Configuration terminée avec erreurs : {msg}",
+"pt": "Configuração concluída com erros: {msg}"
+},
+"w.ns.opt.restart": {
+"de": "Neustart nach der Installation",
+"en": "Restart after installation",
+"fr": "Redémarrer après l'installation",
+"pt": "Reiniciar após a instalação"
+},
+"w.help.main": {
+"de": "Übersicht",
+"en": "Overview",
+"fr": "Aperçu",
+"pt": "Resumo"
+},
+"w.help.cap": {
+"de": "Kapazität",
+"en": "Capacity",
+"fr": "Capacité",
+"pt": "Capacidade"
+},
+"w.help.deploy": {
+"de": "Deployment",
+"en": "Deployment",
+"fr": "Déploiement",
+"pt": "Implementação"
+},
+"w.help.resize": {
+"de": "VM anpassen",
+"en": "Resize VM",
+"fr": "Redimensionner",
+"pt": "Redimensionar"
+},
+"w.help.roles": {
+"de": "Rollen",
+"en": "Roles",
+"fr": "Rôles",
+"pt": "Funções"
+},
+"w.help.affinity": {
+"de": "Affinität",
+"en": "Affinity",
+"fr": "Affinité",
+"pt": "Afinidade"
+},
+"w.help.netbox": {
+"de": "NetBox",
+"en": "NetBox",
+"fr": "NetBox",
+"pt": "NetBox"
+},
+"w.help.nodesetup": {
+"de": "Node Setup",
+"en": "Node setup",
+"fr": "Configuration de nœud",
+"pt": "Configuração de nó"
+},
+"w.help.readme": {
+"de": "Betrieb / Installation",
+"en": "Operation / installation",
+"fr": "Exploitation / installation",
+"pt": "Operação / instalação"
+},
+"w.help.security": {
+"de": "Sicherheit",
+"en": "Security",
+"fr": "Sécurité",
+"pt": "Segurança"
+},
+"w.help.legal": {
+"de": "Rechtliches",
+"en": "Legal",
+"fr": "Mentions légales",
+"pt": "Informação legal"
+},
+"w.help.changelog": {
+"de": "Änderungen",
+"en": "Changelog",
+"fr": "Historique",
+"pt": "Alterações"
+},
+"w.err.invalid_login": {
+"de": "Benutzername oder Kennwort falsch.",
+"en": "Wrong user name or password.",
+"fr": "Nom d'utilisateur ou mot de passe incorrect.",
+"pt": "Nome de utilizador ou palavra-passe incorretos."
+},
+"w.err.no_vcenter": {
+"de": "Keiner der Server ist erreichbar.",
+"en": "None of the servers is reachable.",
+"fr": "Aucun serveur n'est joignable.",
+"pt": "Nenhum dos servidores está acessível."
+},
+"w.err.too_many_attempts": {
+"de": "Zu viele fehlgeschlagene Anmeldungen. Bitte 10 Minuten warten.",
+"en": "Too many failed sign-ins. Please wait 10 minutes.",
+"fr": "Trop de connexions échouées. Veuillez patienter 10 minutes.",
+"pt": "Demasiados inícios de sessão falhados. Aguarde 10 minutos."
+},
+"w.err.missing_credentials": {
+"de": "Benutzer und Kennwort angeben.",
+"en": "Enter user and password.",
+"fr": "Indiquez l'utilisateur et le mot de passe.",
+"pt": "Indique o utilizador e a palavra-passe."
+},
+"w.err.not_logged_in": {
+"de": "Nicht angemeldet.",
+"en": "Not signed in.",
+"fr": "Non connecté.",
+"pt": "Sem sessão iniciada."
+},
+"w.err.csrf": {
+"de": "Anfrage abgelehnt (CSRF).",
+"en": "Request rejected (CSRF).",
+"fr": "Requête refusée (CSRF).",
+"pt": "Pedido rejeitado (CSRF)."
+},
+"w.err.read_only": {
+"de": "Der Server läuft im Nur-Lesen-Modus.",
+"en": "The server runs in read-only mode.",
+"fr": "Le serveur est en mode lecture seule.",
+"pt": "O servidor está em modo só de leitura."
+},
+"w.err.change_required": {
+"de": "Change-Nummer erforderlich.",
+"en": "Change number required.",
+"fr": "Numéro de change requis.",
+"pt": "Número de change obrigatório."
+},
+"w.err.change_invalid": {
+"de": "Change-Nummer ungültig (erlaubt: Buchstaben, Ziffern, . _ - / # Leerzeichen, max. 64).",
+"en": "Invalid change number (allowed: letters, digits, . _ - / # space, max. 64).",
+"fr": "Numéro de change invalide (autorisé : lettres, chiffres, . _ - / # espace, 64 max.).",
+"pt": "Número de change inválido (permitido: letras, dígitos, . _ - / # espaço, máx. 64)."
+},
+"w.err.bad_size": {
+"de": "Ungültige Größe.",
+"en": "Invalid size.",
+"fr": "Taille invalide.",
+"pt": "Tamanho inválido."
+},
+"w.err.bad_request": {
+"de": "Ungültige Anfrage.",
+"en": "Invalid request.",
+"fr": "Requête invalide.",
+"pt": "Pedido inválido."
+},
+"w.err.query_too_short": {
+"de": "Mindestens 2 Zeichen eingeben.",
+"en": "Enter at least 2 characters.",
+"fr": "Saisissez au moins 2 caractères.",
+"pt": "Introduza pelo menos 2 carateres."
+},
+"w.err.no_such_vcenter": {
+"de": "Server nicht verbunden.",
+"en": "Server not connected.",
+"fr": "Serveur non connecté.",
+"pt": "Servidor não ligado."
+},
+"w.err.no_such_vm": {
+"de": "VM nicht gefunden.",
+"en": "VM not found.",
+"fr": "VM introuvable.",
+"pt": "VM não encontrada."
+},
+"w.err.no_such_role": {
+"de": "Rolle nicht gefunden.",
+"en": "Role not found.",
+"fr": "Rôle introuvable.",
+"pt": "Função não encontrada."
+},
+"w.err.no_cluster": {
+"de": "Die VM gehört zu keinem Cluster ({vm}).",
+"en": "The VM does not belong to a cluster ({vm}).",
+"fr": "La VM n'appartient à aucun cluster ({vm}).",
+"pt": "A VM não pertence a nenhum cluster ({vm})."
+},
+"w.err.hotadd_cpu_off": {
+"de": "vCPU-Hot-Add ist für diese VM nicht aktiv – bitte „Herunterfahren – ändern – starten\" wählen.",
+"en": "vCPU hot-add is not enabled for this VM – choose \"Shut down – change – start\".",
+"fr": "Le hot-add vCPU n'est pas activé pour cette VM – choisir « Arrêter – modifier – démarrer ».",
+"pt": "O hot-add de vCPU não está ativo nesta VM – escolha \"Desligar – alterar – iniciar\"."
+},
+"w.err.hotadd_ram_off": {
+"de": "RAM-Hot-Add ist für diese VM nicht aktiv – bitte „Herunterfahren – ändern – starten\" wählen.",
+"en": "RAM hot-add is not enabled for this VM – choose \"Shut down – change – start\".",
+"fr": "Le hot-add RAM n'est pas activé pour cette VM – choisir « Arrêter – modifier – démarrer ».",
+"pt": "O hot-add de RAM não está ativo nesta VM – escolha \"Desligar – alterar – iniciar\"."
+},
+"w.err.running_decrease": {
+"de": "Online kann nicht verkleinert werden – bitte „Herunterfahren – ändern – starten\" wählen.",
+"en": "Cannot shrink online – choose \"Shut down – change – start\".",
+"fr": "Impossible de réduire à chaud – choisir « Arrêter – modifier – démarrer ».",
+"pt": "Não é possível reduzir online – escolha \"Desligar – alterar – iniciar\"."
+},
+"w.err.tools_unavailable": {
+"de": "Gast-Tools/Integrationsdienste laufen nicht – ein sauberes Herunterfahren ist nicht möglich.",
+"en": "Guest tools/integration services are not running – a clean shutdown is not possible.",
+"fr": "Les outils invité/services d'intégration ne fonctionnent pas – arrêt propre impossible.",
+"pt": "As ferramentas do convidado/serviços de integração não estão a correr – não é possível um encerramento limpo."
+},
+"w.err.not_fit": {
+"de": "Die Änderung passt nicht in den Cluster (N+1).",
+"en": "The change does not fit into the cluster (N+1).",
+"fr": "La modification ne tient pas dans le cluster (N+1).",
+"pt": "A alteração não cabe no cluster (N+1)."
+},
+"w.err.vm_exists": {
+"de": "VM {name} existiert bereits.",
+"en": "VM {name} already exists.",
+"fr": "La VM {name} existe déjà.",
+"pt": "A VM {name} já existe."
+},
+"w.err.resize_failed": {
+"de": "Anpassung fehlgeschlagen: {message}",
+"en": "Resize failed: {message}",
+"fr": "Échec du redimensionnement : {message}",
+"pt": "Falha ao redimensionar: {message}"
+},
+"w.err.deploy_failed": {
+"de": "Deployment fehlgeschlagen: {message}",
+"en": "Deployment failed: {message}",
+"fr": "Échec du déploiement : {message}",
+"pt": "Falha na implementação: {message}"
+},
+"w.err.load_roles_first": {
+"de": "Bitte zuerst die Rollen laden.",
+"en": "Please load the roles first.",
+"fr": "Veuillez d'abord charger les rôles.",
+"pt": "Carregue primeiro as funções."
+},
+"w.err.aff_conflict": {
+"de": "Konflikt mit bestehenden Regeln.",
+"en": "Conflict with existing rules.",
+"fr": "Conflit avec des règles existantes.",
+"pt": "Conflito com regras existentes."
+},
+"w.err.aff_failed": {
+"de": "Affinität fehlgeschlagen: {message}",
+"en": "Affinity failed: {message}",
+"fr": "Échec de l'affinité : {message}",
+"pt": "Falha na afinidade: {message}"
+},
+"w.err.netbox_not_configured": {
+"de": "NetBox ist nicht konfiguriert.",
+"en": "NetBox is not configured.",
+"fr": "NetBox n'est pas configuré.",
+"pt": "O NetBox não está configurado."
+},
+"w.err.netbox_failed": {
+"de": "NetBox-/SCVMM-Fehler: {message}",
+"en": "NetBox/SCVMM error: {message}",
+"fr": "Erreur NetBox/SCVMM : {message}",
+"pt": "Erro NetBox/SCVMM: {message}"
+},
+"w.err.nb_enter": {
+"de": "Bitte Suchwerte eingeben.",
+"en": "Please enter search values.",
+"fr": "Veuillez saisir des valeurs de recherche.",
+"pt": "Introduza valores de pesquisa."
+},
+"w.err.bad_host": {
+"de": "Ungültiger Hostname.",
+"en": "Invalid host name.",
+"fr": "Nom d'hôte invalide.",
+"pt": "Nome de anfitrião inválido."
+},
+"w.err.bad_features": {
+"de": "Ungültige Feature-Liste.",
+"en": "Invalid feature list.",
+"fr": "Liste de fonctionnalités invalide.",
+"pt": "Lista de funcionalidades inválida."
+},
+"w.err.bad_source": {
+"de": "Ungültiger Quellpfad.",
+"en": "Invalid source path.",
+"fr": "Chemin source invalide.",
+"pt": "Caminho de origem inválido."
+},
+"w.err.nothing_selected": {
+"de": "Kein Schritt ausgewählt.",
+"en": "No step selected.",
+"fr": "Aucune étape sélectionnée.",
+"pt": "Nenhum passo selecionado."
+},
+"w.err.server_error": {
+"de": "Serverfehler: {message}",
+"en": "Server error: {message}",
+"fr": "Erreur du serveur : {message}",
+"pt": "Erro do servidor: {message}"
+},
+"w.err.no_such_job": {
+"de": "Auftrag nicht gefunden.",
+"en": "Job not found.",
+"fr": "Tâche introuvable.",
+"pt": "Tarefa não encontrada."
+},
+"w.err.no_such_endpoint": {
+"de": "Unbekannte Funktion.",
+"en": "Unknown function.",
+"fr": "Fonction inconnue.",
+"pt": "Função desconhecida."
+},
+"w.err.no_such_doc": {
+"de": "Dokument nicht gefunden.",
+"en": "Document not found.",
+"fr": "Document introuvable.",
+"pt": "Documento não encontrado."
+},
+"w.platform": {
+"de": "Plattform",
+"en": "Platform",
+"fr": "Plateforme",
+"pt": "Plataforma"
+},
+"w.err.bad_ratio": {
+"de": "Ungültiges Ratio (ganze Zahl 1-50).",
+"en": "Invalid ratio (integer 1-50).",
+"fr": "Ratio invalide (entier 1-50).",
+"pt": "Rácio inválido (inteiro 1-50)."
+},
+"w.err.forbidden_page": {
+"de": "Keine Berechtigung für diese Funktion.",
+"en": "No permission for this function.",
+"fr": "Aucune autorisation pour cette fonction.",
+"pt": "Sem permissão para esta função."
+},
+"w.ph.title": {
+"de": "Diese Funktion ist noch nicht umgesetzt (Platzhalter im Menü).",
+"en": "This function is not implemented yet (placeholder in the menu).",
+"fr": "Cette fonction n'est pas encore implémentée (espace réservé dans le menu).",
+"pt": "Esta função ainda não está implementada (marcador no menu)."
+},
+"w.page.unavailable": {
+"de": "Nicht verfügbar: dafür wird eine verbundene Plattform vom Typ {types} benötigt.",
+"en": "Not available: a connected platform of type {types} is required.",
+"fr": "Indisponible : une plateforme connectée de type {types} est requise.",
+"pt": "Indisponível: é necessária uma plataforma ligada do tipo {types}."
+},
+"w.menu.empty": {
+"de": "Für Ihr Konto ist kein Menüpunkt freigegeben.",
+"en": "No menu item is enabled for your account.",
+"fr": "Aucun élément de menu n'est activé pour votre compte.",
+"pt": "Nenhum item de menu está ativo para a sua conta."
+},
+"w.err.no_platform_right": {
+"de": "Dafür fehlt Ihnen das Recht auf der Plattform ({server}): {cap}.",
+"en": "You lack the platform right for this ({server}): {cap}.",
+"fr": "Le droit nécessaire est absent sur la plateforme ({server}) : {cap}.",
+"pt": "Falta-lhe o direito necessário na plataforma ({server}): {cap}."
+},
+"w.ro.no_platform_right": {
+"de": "Fehlendes Plattform-Recht (roles).",
+"en": "Missing platform right (roles).",
+"fr": "Droit de plateforme manquant (roles).",
+"pt": "Direito de plataforma em falta (roles)."
+}
+}

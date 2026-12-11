@@ -1,0 +1,5 @@
+{
+ "services": {"hv": ["vmms", "vmcompute", "clussvc"], "scvmm": ["vmms", "vmcompute", "clussvc", "scvmmagent"]},
+ "wait_min": 10, "ping_interval": 10, "ping_fail_limit": 3, "poll": 15,
+ "drain_timeout_min": 90, "install_timeout_min": 180, "install_rounds": 3, "reboot_timeout_min": 45, "check_timeout_min": 15
+}

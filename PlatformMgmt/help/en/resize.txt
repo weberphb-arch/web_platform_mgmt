@@ -1,0 +1,11 @@
+RESIZE VM
+
+1. Search for the VM (at least 2 characters) and click it in the list.
+2. Enter the new vCPU/RAM size, "Check" - the check shows whether the change fits into the cluster (N+1) and whether the size matches the T-shirt/vRAM rules.
+3. Enter the change number, "Apply resize", confirm.
+
+RUNNING VMs
+  Online (hot-add): vCenter/SCVMM only, and only if hot-add is enabled; shrinking online is not possible.
+  Shut down - change - start: guest shutdown (VMware Tools or integration services), change, start. Time limit: server option --shutdown-timeout (default 300 s). If the change fails, the VM is started again.
+  Hyper-V: always this procedure (no hot-add).
+There is no "at next reboot" change - use a maintenance window for that.

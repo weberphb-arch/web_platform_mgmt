@@ -1,0 +1,82 @@
+{
+  "_doc": "Zuordnung Plattform-Rechte -> Toolbox-Faehigkeiten (view, resize, deploy, roles, affinity, network, hostsetup, hostupdate, billing). Die Menuepunkte in menu.json verlangen eine Faehigkeit ('needs').",
+  "vcenter": {
+    "_doc": "Faehigkeit gilt, wenn der angemeldete Benutzer ALLE genannten Privilegien am Root-Objekt hat (HasPrivilegeOnEntity).",
+    "resize": [
+      "VirtualMachine.Config.CPUCount",
+      "VirtualMachine.Config.Memory"
+    ],
+    "deploy": [
+      "VirtualMachine.Provisioning.CloneTemplate",
+      "VirtualMachine.Inventory.CreateFromExisting"
+    ],
+    "roles": [
+      "Authorization.ModifyPermissions",
+      "Authorization.ModifyRoles"
+    ],
+    "billing": [
+      "Authorization.ModifyPermissions"
+    ]
+  },
+  "scvmm": {
+    "_doc": "SCVMM-Benutzerrollen-Profil -> Faehigkeiten (Mitgliedschaft des Benutzers oder einer seiner Gruppen in einer Rolle mit diesem Profil).",
+    "Administrator": [
+      "view",
+      "resize",
+      "deploy",
+      "roles",
+      "affinity",
+      "network",
+      "hostsetup",
+      "billing",
+      "hostupdate"
+    ],
+    "FabricAdmin": [
+      "view",
+      "resize",
+      "deploy",
+      "affinity",
+      "network",
+      "hostsetup",
+      "hostupdate"
+    ],
+    "DelegatedAdmin": [
+      "view",
+      "resize",
+      "deploy",
+      "affinity"
+    ],
+    "ReadOnlyAdmin": [
+      "view"
+    ],
+    "TenantAdmin": [
+      "view"
+    ],
+    "SelfServiceUser": [
+      "view"
+    ]
+  },
+  "hv": {
+    "_doc": "Lokale Gruppe (SID) auf den Hyper-V-Knoten -> Faehigkeiten.",
+    "S-1-5-32-544": [
+      "view",
+      "resize",
+      "deploy",
+      "roles",
+      "hostsetup",
+      "billing",
+      "hostupdate"
+    ],
+    "S-1-5-32-578": [
+      "view",
+      "resize",
+      "deploy"
+    ]
+  },
+  "os": {
+    "_doc": "Einteilung der VMs: Windows-Client-Betriebssysteme gehoeren zu VirtualDesktops, alles andere zu VirtualServers. client_name_regex: Ersatz anhand des VM-Namens, wenn das Gast-OS nicht ermittelbar ist (Hyper-V).",
+    "client_os_regex": "windows\\s*(7|8|8\\.1|10|11|xp|vista)\\b|windows(7|8|9|11)_(64)?guest|windows(7|8|9|11)guest|win(7|8|10|11)\\b|windows 10|windows 11",
+    "client_name_regex": "^(vdi|w10|w11|win10|win11|desk)",
+    "default_kind": "server"
+  }
+}

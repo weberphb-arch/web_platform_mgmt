@@ -1,0 +1,23 @@
+ÄNDERUNGEN
+
+2.4.0
+  - ClusterUpdate: rollierendes Host-Update (Drain, Wartung, Treiber/OS-Updates, Prüfung, Dummy-VM-Ping-Beobachtung); neues Recht hostupdate; Stopp bei Fehler, Host bleibt in Wartung
+
+2.3.0
+  - Update-Übersicht: je Kategorie (Firmware, Treiber, OS) eine Tabelle mit fehlenden Updates, CVEs und farbigem CVSS-Score (NVD); Quellen Windows Update, Dell OME, ESXi-Builds
+
+2.2.0
+  - Menü nach Plattform-Rechten (vCenter-Privilegien, SCVMM-Rollenprofile, lokale Hyper-V-Gruppen) statt AD-Gruppen; Server- und Desktop-VMs (Windows-Client) getrennt
+
+2.1.0
+  - Seitenleiste mit Menübaum (menu.json) und Berechtigungen nach AD-Gruppen, serverseitig durchgesetzt
+
+2.0.0
+  - Aus der vCenter Toolbox (Web 1.4.x) wird die Virtualisierungs-Toolbox: zusätzlich SCVMM und Hyper-V (Remote-PowerShell per pypsrp), vCenter unverändert über pyvmomi
+  - Verbindungsliste mit Typ-Präfix (vcenter:/scvmm:/hv:), alte vcenters.txt funktioniert weiter
+  - Kapazität/N+1 für alle Plattformen, neue Host-Reserve (GB RAM je Host)
+  - VM anpassen: Hyper-V immer mit Herunterfahren/Start
+  - Deployment aus VHDX-Vorlage (SCVMM/Hyper-V)
+  - Rollen: SCVMM-Benutzerrollen, lokale Hyper-V-Gruppen
+  - Neu: Affinität (SCVMM), NetBox → SCVMM, Node Setup
+  - Server-Version der Oberfläche mit Tests im Demo-Modus

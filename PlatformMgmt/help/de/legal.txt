@@ -1,0 +1,5 @@
+RECHTLICHES
+
+Diese Toolbox wird ohne Gewährleistung bereitgestellt ("wie besehen"). Die Nutzung erfolgt auf eigenes Risiko. Es wird keine Haftung für Schäden übernommen, die durch den Einsatz entstehen, insbesondere durch das Anlegen, Ändern oder Löschen von VMs, Rollen, Berechtigungen, Netzwerken oder Hosts. Änderungen sollten zuerst in einer Testumgebung geprüft werden.
+
+Die Anbindung an echte vCenter-, SCVMM- und Hyper-V-Umgebungen wurde im Rahmen der Entwicklung nicht getestet (siehe README).

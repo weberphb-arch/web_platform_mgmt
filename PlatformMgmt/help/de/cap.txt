@@ -1,0 +1,10 @@
+KAPAZITÄT / VM-PLACEMENT (N+1)
+
+Bedarf (vCPU, RAM, Anzahl) eingeben - die Tabelle zeigt je Cluster, ob die neuen VMs passen, wenn der größte Host ausfällt (N+1).
+
+RATIO pCPU:vCPU nach Clustertyp im Namen: HANA/MAX 1:1, PERF 1:2, STD 1:5, sonst 1:1. Ein Klick auf das Ratio setzt einen manuellen Wert (gilt für alle Admins; leer = zurück zum Standard). Hyper-V-Cluster haben meist keinen Typ im Namen - hier das Ratio manuell setzen.
+OVERCOMMIT: Faktor auf die vCPU-Kapazität. HYPERTHREADING: Threads statt Kerne zählen. AUSGESCHALTETE VMs mitzählen: berücksichtigt auch ausgeschaltete VMs in der Belegung.
+RESERVE je Host (GB): RAM für das Host-Betriebssystem (Hyper-V/SCVMM); wird vom N+1-RAM abgezogen.
+WORKLOAD: Cluster mit WIN/UNIX/VDI im Namen sind für den jeweiligen Workload bevorzugt. MIR im Namen = gespiegelt (N+1 je Brandabschnitt).
+PASST? yes = passt, limited = nur auf einzelne Hosts bzw. knapp, no = passt nicht.
+T-Shirt-Sizes und vRAM-Ratios (1:4, 1:8, 1:32) werden geprüft; abweichende Größen werden mit Hinweis angezeigt.

@@ -1,0 +1,9 @@
+ROLLEN
+
+"Aktualisieren" liest die Rollen aller verbundenen Server. Ein Klick auf eine Zeile zeigt Details und erlaubt das Zuweisen/Entfernen von AD-Gruppen.
+
+vCenter: Rollen nach Matrix (matrix.json) - fehlende Rollen anlegen, abweichende Privilegien angleichen. Zuweisung am Root-Objekt (optional vererbend).
+SCVMM: Benutzerrollen <Kürzel>_Role_<Funktion> mit Profil (z. B. Administrator, FabricAdmin) laut roles_hv.json. Rollen ohne Geltungsbereich bekommen "All Hosts". Das Profil einer bestehenden Rolle lässt sich in SCVMM nicht ändern - in dem Fall Rolle manuell löschen und neu anlegen.
+Hyper-V: lokale Gruppen (Administratoren, Hyper-V-Administratoren, Leistungsüberwachung, Ereignisprotokoll) auf allen Cluster-Knoten; "Abweichend" = Knoten haben unterschiedliche Mitglieder. Zuweisen/Entfernen wirkt auf allen Knoten.
+
+"AD-Gruppe auf allen Servern zuweisen": Funktion wählen, Gruppe angeben, Vorschau, dann ausführen (vCenter und SCVMM; Hyper-V-Gruppen werden einzeln gepflegt).

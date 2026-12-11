@@ -1,0 +1,9 @@
+DEPLOYMENT
+
+Choose server and cluster, set template, storage and network, enter size and names, "Check". Only when no problems are reported is "Create VMs" enabled.
+
+vCenter: clone from template; VM folder, spec, thin provisioning.
+SCVMM / Hyper-V: template = VHDX file in the template folder (server option --tpl-folder or the field "VHDX template folder"); the VM is created from a copy of the VHDX (generation 1/2). "Highly available" adds it as a cluster role (only if the connection is a cluster). The target node is the one with the most free RAM.
+
+Checks include: names (duplicate, >15 characters NetBIOS, existing), host RAM, free space, DRS, capacity (N+1), placement by workload, T-shirt size.
+Several VMs: prefix, start number and count -> "Generate names". Each VM is created and reported individually.

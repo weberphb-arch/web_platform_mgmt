@@ -1,0 +1,20 @@
+VIRTUALISIERUNGS-TOOLBOX - ÜBERSICHT
+
+Eine Oberfläche für vCenter (VMware), SCVMM und Hyper-V. Oben stehen die Verbindungen (grün = verbunden, durchgestrichen = nicht erreichbar). Die Anmeldung erfolgt mit Ihrem Admin-Konto; das Kennwort wird nicht gespeichert.
+
+SEITEN
+  Kapazität      N+1-Kapazität und Platzierung je Cluster (alle Plattformen)
+  VM anpassen    vCPU/RAM einer VM prüfen und ändern
+  Deployment     VMs aus Vorlage erstellen (vCenter-Template bzw. VHDX-Vorlage)
+  Rollen         vCenter-Rollen, SCVMM-Benutzerrollen, lokale Hyper-V-Gruppen
+  Affinität      VM-Affinität in SCVMM (Availability Set / Cluster-Regel)
+  NetBox → SCVMM Netzwerke aus NetBox-VLANs in SCVMM anlegen
+  Node Setup     neuen Hyper-V-Host einrichten
+
+ÄNDERUNGEN
+Jede Änderung verlangt eine Change-Nummer (Pflichtfeld). Sie steht zusammen mit Ihrem Benutzernamen im Audit-Log des Servers. Im Nur-Lesen-Modus (Server-Option --read-only) sind alle Änderungen gesperrt.
+
+PLATTFORM-UNTERSCHIEDE
+  vCenter: Hot-Add online, sonst Herunterfahren; Rollen = Privilegien + Berechtigungen am Root.
+  SCVMM:   Rollen = Benutzerrollen (Profil + Geltungsbereich "All Hosts"); Affinität und NetBox nur hier.
+  Hyper-V: kein Hot-Add - Änderungen immer mit Herunterfahren und Start; Rollen = lokale Gruppen auf allen Cluster-Knoten.

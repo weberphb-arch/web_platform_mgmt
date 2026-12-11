@@ -1,0 +1,23 @@
+CLUSTER UPDATE (rolling host update)
+
+Menu: HypervisorHosts > HypervisorHostUpdates > ClusterUpdate. Right: "hostupdate" (SCVMM: Administrator/FabricAdmin, Hyper-V: local administrators).
+Platforms: Hyper-V clusters and SCVMM-managed clusters with at least two nodes. vCenter/ESXi is not included.
+
+Per host (one after the other, in the chosen order):
+  1. Live-migrate the VMs away and put the host into maintenance (SCVMM: Disable-SCVMHost -MoveWithinCluster, Hyper-V: Suspend-ClusterNode -Drain)
+  2. Install updates through Windows Update in this order: drivers, then operating system. After a reboot it searches again (up to 3 rounds) until nothing is pending.
+  3. Check: hypervisor services running (Hyper-V: vmms, vmcompute, clussvc; SCVMM additionally scvmmagent and state "Responding"), node state, no critical events in the cluster log since the reboot. Non-critical error events are only shown.
+  4. End maintenance (no automatic failback) and migrate the dummy VM to the host.
+  5. Observation (default 10 min): ping the dummy VM every 10 s; more than 2 failed attempts in a row stop the run; about once a minute services and node state are checked again.
+  6. Only then the next host.
+
+On ANY error or cancel the run stops. A host that is in maintenance STAYS in maintenance (no automatic roll-back).
+Then clarify manually and end maintenance (Hyper-V: Resume-ClusterNode, SCVMM: Enable-SCVMHost).
+The "Cancel" button takes effect after the current step.
+
+Dummy VM: a small VM in the cluster that only has to answer ping (name in the field, ping target = name or IP). It must be running and pingable before the start.
+Dry run (default): only checks node state, dummy VM, ping, services and shows the pending updates per host. It changes nothing and needs no change number.
+Real run: change number mandatory, logged in the audit log. At least one node always stays without update.
+
+Not included: firmware is not installed automatically (see the update overview). Please install firmware before or after, e.g. through a Dell OME baseline.
+Times and services can be changed with --hostupdate-config (hostupdate.json.example).

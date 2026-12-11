@@ -1,0 +1,13 @@
+[Unit]
+Description=Virtualisierungs-Toolbox (Web)
+After=network.target
+
+[Service]
+User=toolbox
+WorkingDirectory=/opt/toolbox
+EnvironmentFile=/etc/toolbox/secrets.env     # HV_PASSWORD=...  NETBOX_TOKEN=...  (chmod 600)
+ExecStart=/usr/bin/python3 /opt/toolbox/server.py --connections /opt/toolbox/connections.txt --cert /etc/toolbox/server.crt --key /etc/toolbox/server.key --verify-ssl --ps-auth credssp --log-file /var/log/toolbox.log
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

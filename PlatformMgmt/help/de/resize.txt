@@ -1,0 +1,11 @@
+VM ANPASSEN
+
+1. VM suchen (mind. 2 Zeichen) und in der Liste anklicken.
+2. Neue vCPU/RAM-Größe eintragen, "Prüfen" - die Prüfung zeigt, ob die Änderung in den Cluster passt (N+1) und ob die Größe zu den T-Shirt-Sizes/vRAM-Regeln passt.
+3. Change-Nummer eintragen, "Anpassung durchführen", bestätigen.
+
+LAUFENDE VMs
+  Online (Hot-Add): nur vCenter/SCVMM und nur bei aktiviertem Hot-Add; Verkleinern online ist nicht möglich.
+  Herunterfahren - ändern - starten: Gast-Shutdown (VMware Tools bzw. Integrationsdienste), Änderung, Start. Zeitlimit: Server-Option --shutdown-timeout (Standard 300 s). Schlägt die Änderung fehl, wird die VM wieder gestartet.
+  Hyper-V: immer dieser Weg (kein Hot-Add).
+Eine Änderung "beim nächsten Neustart" gibt es nicht - dafür ein Wartungsfenster nutzen.

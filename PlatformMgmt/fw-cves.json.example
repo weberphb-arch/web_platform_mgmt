@@ -1,0 +1,4 @@
+[
+ {"match": "^BIOS$", "cves": ["CVE-0000-00000"]},
+ {"match": "iDRAC", "cves": []}
+]

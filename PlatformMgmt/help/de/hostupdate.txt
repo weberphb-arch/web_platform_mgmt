@@ -1,0 +1,23 @@
+CLUSTERUPDATE (rollierendes Host-Update)
+
+Menü: HypervisorHosts > HypervisorHostUpdates > ClusterUpdate. Recht: "hostupdate" (SCVMM: Administrator/FabricAdmin, Hyper-V: lokale Administratoren).
+Plattformen: Hyper-V-Cluster und SCVMM-verwaltete Cluster mit mindestens zwei Knoten. vCenter/ESXi ist nicht enthalten.
+
+Ablauf je Host (Hosts nacheinander, in der gewählten Reihenfolge):
+  1. VMs per Live-Migration wegmigrieren und den Host in Wartung nehmen (SCVMM: Disable-SCVMHost -MoveWithinCluster, Hyper-V: Suspend-ClusterNode -Drain)
+  2. Updates über Windows Update einspielen, in dieser Reihenfolge: Treiber, danach Betriebssystem. Nach einem Neustart wird erneut gesucht (bis zu 3 Runden), bis nichts mehr aussteht.
+  3. Prüfen: Hypervisor-Dienste laufen (Hyper-V: vmms, vmcompute, clussvc; SCVMM zusätzlich scvmmagent und Status "Responding"), Knotenstatus, keine kritischen Ereignisse im Cluster-Log seit dem Neustart. Fehlerereignisse ohne "kritisch" werden nur angezeigt.
+  4. Wartung beenden (ohne automatisches Failback) und die Dummy-VM auf den Host migrieren.
+  5. Beobachtung (Standard 10 min): alle 10 s Ping auf die Dummy-VM; mehr als 2 Fehlversuche hintereinander stoppen den Lauf; etwa jede Minute werden Dienste und Knotenstatus erneut geprüft.
+  6. Erst danach der nächste Host.
+
+Bei JEDEM Fehler oder Abbruch stoppt der Lauf. Ein Host, der in Wartung ist, BLEIBT in Wartung (kein automatisches Zurücknehmen).
+Danach manuell klären und die Wartung beenden (Hyper-V: Resume-ClusterNode, SCVMM: Enable-SCVMHost).
+Der Knopf "Abbrechen" wirkt nach dem laufenden Schritt.
+
+Dummy-VM: eine kleine VM im Cluster, die nur auf Ping antworten muss (Name im Feld, Ping-Ziel = Name oder IP). Sie muss vor dem Start laufen und pingbar sein.
+Probelauf (Standard): prüft nur Knotenstatus, Dummy-VM, Ping, Dienste und zeigt die ausstehenden Updates je Host. Er ändert nichts und braucht keine Change-Nummer.
+Echter Lauf: Change-Nummer Pflicht, Protokoll im Audit-Log. Mindestens ein Knoten bleibt immer ohne Update.
+
+Nicht enthalten: Firmware wird nicht automatisch eingespielt (siehe Update-Übersicht). Bitte Firmware vorher oder nachher z. B. über die Dell-OME-Baseline einspielen.
+Zeiten und Dienste lassen sich mit --hostupdate-config anpassen (hostupdate.json.example).

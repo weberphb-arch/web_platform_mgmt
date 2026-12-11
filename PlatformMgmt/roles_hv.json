@@ -1,0 +1,172 @@
+{
+ "hv_group_sids": [
+  "S-1-5-32-544",
+  "S-1-5-32-578",
+  "S-1-5-32-558",
+  "S-1-5-32-573"
+ ],
+ "hv_group_names": {
+  "S-1-5-32-544": "Administrators",
+  "S-1-5-32-578": "Hyper-V Administrators",
+  "S-1-5-32-558": "Performance Monitor Users",
+  "S-1-5-32-573": "Event Log Readers"
+ },
+ "_note": "Vorschlag - an das eigene Berechtigungskonzept anpassen. profile = SCVMM User Role Profile (Administrator|FabricAdmin|ReadOnlyAdmin), hv_groups = lokale Gruppen (SID) bei direkter Hyper-V-Anbindung.",
+ "roles": [
+  {
+   "name": "Platform Admin",
+   "profile": "Administrator",
+   "hv_groups": [
+    "S-1-5-32-544"
+   ]
+  },
+  {
+   "name": "Windows Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "Linux Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "Database Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "Automation Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "Backup Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "SAN Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "SAP Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "UAM Admin",
+   "profile": "ReadOnlyAdmin",
+   "hv_groups": [
+    "S-1-5-32-558",
+    "S-1-5-32-573"
+   ]
+  },
+  {
+   "name": "Citrix Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "Network Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "Monitoring Admin",
+   "profile": "ReadOnlyAdmin",
+   "hv_groups": [
+    "S-1-5-32-558",
+    "S-1-5-32-573"
+   ]
+  },
+  {
+   "name": "Client Management Admin",
+   "profile": "ReadOnlyAdmin",
+   "hv_groups": [
+    "S-1-5-32-558",
+    "S-1-5-32-573"
+   ]
+  },
+  {
+   "name": "SOC Admin",
+   "profile": "ReadOnlyAdmin",
+   "hv_groups": [
+    "S-1-5-32-558",
+    "S-1-5-32-573"
+   ]
+  },
+  {
+   "name": "Workload Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "Azubi Admin",
+   "profile": "ReadOnlyAdmin",
+   "hv_groups": [
+    "S-1-5-32-558",
+    "S-1-5-32-573"
+   ]
+  },
+  {
+   "name": "Groupware Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "Field Service Admin",
+   "profile": "FabricAdmin",
+   "hv_groups": [
+    "S-1-5-32-578"
+   ]
+  },
+  {
+   "name": "OPS Center Admin",
+   "profile": "ReadOnlyAdmin",
+   "hv_groups": [
+    "S-1-5-32-558",
+    "S-1-5-32-573"
+   ]
+  },
+  {
+   "name": "Read Only",
+   "profile": "ReadOnlyAdmin",
+   "hv_groups": [
+    "S-1-5-32-558",
+    "S-1-5-32-573"
+   ]
+  },
+  {
+   "name": "Vulnerability Admin",
+   "profile": "ReadOnlyAdmin",
+   "hv_groups": [
+    "S-1-5-32-558",
+    "S-1-5-32-573"
+   ]
+  }
+ ]
+}

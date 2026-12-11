@@ -1,0 +1,20 @@
+VIRTUALIZATION TOOLBOX - OVERVIEW
+
+One interface for vCenter (VMware), SCVMM and Hyper-V. The connections are shown at the top (green = connected, struck through = unreachable). You sign in with your admin account; the password is not stored.
+
+PAGES
+  Capacity       N+1 capacity and placement per cluster (all platforms)
+  Resize VM      check and change vCPU/RAM of a VM
+  Deployment     create VMs from a template (vCenter template or VHDX template)
+  Roles          vCenter roles, SCVMM user roles, local Hyper-V groups
+  Affinity       VM affinity in SCVMM (availability set / cluster rule)
+  NetBox → SCVMM create networks in SCVMM from NetBox VLANs
+  Node setup     set up a new Hyper-V host
+
+CHANGES
+Every change requires a change number (mandatory). It is written to the server's audit log together with your user name. In read-only mode (server option --read-only) all changes are blocked.
+
+PLATFORM DIFFERENCES
+  vCenter: hot-add online, otherwise shut down; roles = privileges + permissions at the root.
+  SCVMM:   roles = user roles (profile + scope "All Hosts"); affinity and NetBox only here.
+  Hyper-V: no hot-add - changes always with shutdown and start; roles = local groups on all cluster nodes.

@@ -1,0 +1,12 @@
+# Ein Eintrag pro Zeile:  [vcenter:|scvmm:|hv:]host      (# = Kommentar; ohne Praefix = vCenter)
+# Das ERSTE vCenter entscheidet ueber Benutzername/Kennwort (wird vor den anderen Eintraegen versucht).
+vcenter01.example.local
+vcenter:vcenter02.example.local
+
+# SCVMM-Server: die PowerShell-Skripte laufen direkt auf diesem Server (Modul VirtualMachineManager)
+scvmm:vmm01.example.local
+
+# Hyper-V-Cluster oder einzelner Host (ohne SCVMM-Verwaltung). Erreichbar ueber den Verwaltungs-Host (--hv-gateway,
+# Standard: der erste scvmm:-Eintrag), von dem aus per Invoke-Command auf die Knoten zugegriffen wird.
+hv:hvcluster01.example.local
+hv:hvhost05.example.local

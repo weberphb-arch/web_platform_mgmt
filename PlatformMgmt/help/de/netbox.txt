@@ -1,0 +1,7 @@
+NETBOX → SCVMM
+
+Liest VLANs und IPv4-Prefixe aus NetBox (nur lesend) und legt je VLAN in SCVMM an: Logical Network (LN_<Tenant>_<Name>_<VID>), Network Site (NETSITE_...), VM-Netzwerk mit Subnetz (VMNET_...) und IP-Pool (IP_...). Optional wird das VLAN an Uplink-Port-Profile gebunden.
+
+NetBox-URL und Token liegen auf dem Server (Option --netbox-url, Umgebungsvariable NETBOX_TOKEN oder --netbox-token-file); der Token erscheint nie im Browser. Die Zuordnung NetBox-Tenant -> Kürzel steht in --netbox-tenant-map (JSON).
+
+Ablauf: Suchwerte (VLAN-ID, NetBox-ID oder Name) -> "VLANs laden" -> Zeilen wählen -> "Auf Bestand prüfen" -> Change-Nummer -> "Ausgewählte anlegen". Zeilen ohne IPv4-Prefix oder Tenant sind nicht auswählbar; bei mehreren Prefixen wird der erste verwendet, IPv6 wird ignoriert. Bereits vorhandene Logical Networks werden übersprungen.
